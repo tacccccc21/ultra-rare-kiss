@@ -409,7 +409,7 @@ header .ib{width:40px;height:40px;flex:none}
 .mc .card.oshi,.mc .card.top1{box-shadow:none}
 .mc .card.oshi::after{content:"";position:absolute;inset:0;z-index:9;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px #ff6fa3}
 .mc .card.top1::after{box-shadow:inset 0 0 0 2px #ffd36a,inset 0 0 0 4px #ff6fa3}
-.coltabs,.gtabs{margin-bottom:12px}
+.coltabs,.gtabs{margin-bottom:8px}.grar{margin-bottom:14px}
 /* カード一覧 */
 .colbtn{display:flex;align-items:baseline;gap:6px;margin:14px auto 0;padding:9px 16px;border-radius:99px;border:1px solid rgba(233,207,143,.45);background:rgba(255,255,255,.05);font:700 13px var(--maru);color:var(--ink)}
 .colbtn b{font:700 18px/1 var(--serif);color:var(--yel)}.colbtn small{font:600 11px var(--serif);color:var(--sub);letter-spacing:.06em}
@@ -419,7 +419,14 @@ header .ib{width:40px;height:40px;flex:none}
 .colrar{margin-bottom:14px}.colrar .chip{padding:6px 12px;min-height:34px}
 .pick.view .pscore{color:var(--sub)}
 .pick .pscore{display:block;margin-top:4px;font:700 11px var(--serif);color:var(--sub);text-align:center}
-.pick.inuse{opacity:.45}
+.pick .mc{position:relative}
+/* すでにグループにいる人：暗く沈ませて、枠とマークで見分ける */
+.pick.inuse .mc::after,.pick.same .mc::after{content:"";position:absolute;inset:0;z-index:20;border-radius:10px;pointer-events:none;background:rgba(18,8,24,.5)}
+.pick.inuse .mc::after{box-shadow:inset 0 0 0 2.5px #ffd36a}
+.pick.same .mc::after{box-shadow:inset 0 0 0 2px #7ee8de;background:rgba(18,8,24,.42)}
+.pick .pin{position:absolute;left:50%;top:38%;translate:-50% -50%;z-index:21;white-space:nowrap;font:700 10.5px/1 var(--maru);letter-spacing:.04em;padding:5px 8px;border-radius:99px;color:#3a2200;background:linear-gradient(90deg,#ffe9a8,#ffc84a);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pick .pin.sw{color:#0d3a36;background:linear-gradient(90deg,#c9fff2,#7ee8de)}
+.pick.inuse .pscore{color:#ffd36a}.pick.same .pscore{color:#7ee8de}
 .gact{display:flex;gap:10px;margin-top:14px}.gact .btn{flex:1;min-height:50px;font-size:15px}
 .more{width:100%;min-height:48px;margin-top:12px}
 .empty{text-align:center;color:var(--sub);padding:30px 0}
@@ -1174,9 +1181,9 @@ function gScore(g){
   return{total:Math.round(base*mul),items};
 }
 function miniHTML(e,extra=''){return `<div class="mc"${extra}>${cardHTML({c:e.c,fin:e.fin,coll:1,cnt:e.cnt,oshi:st.oshi[e.c.g.id]===e.c.n,top1:st.top===e.c.n})}</div>`}
-let gView={mode:'list',id:null,tab:'all',lim:48,sel:null};
+let gView={mode:'list',id:null,tab:'all',r:'all',lim:48,sel:null};
 const newId=()=>Math.random().toString(36).slice(2,9);
-function openGroups(){gView={mode:'list',id:null,tab:'all',lim:48,sel:null};renderG();$('shGrp').classList.add('on')}
+function openGroups(){gView={mode:'list',id:null,tab:'all',r:'all',lim:48,sel:null};renderG();$('shGrp').classList.add('on')}
 function renderG(){
   st.groups=st.groups||[];const P=$('grpPanel');
   if(gView.mode==='list'){
@@ -1213,14 +1220,16 @@ function renderG(){
   }
   // pick
   const inG=new Map(g.cards.map(k=>[ownEntry(k)?.c.n,k]));
-  let L=ownedList().filter(e=>gView.tab==='all'||e.c.g.id===gView.tab).sort((a,b)=>cScore(b)-cScore(a));
+  let L=ownedList().filter(e=>(gView.tab==='all'||e.c.g.id===gView.tab)&&(gView.r==='all'||e.c.r===gView.r)).sort((a,b)=>cScore(b)-cScore(a));
   P.innerHTML=`<div class="ghead"><button class="ib sm" type="button" id="gBack" aria-label="もどる">‹</button><h2 style="margin:0">カードを選ぶ</h2></div>
     <p>同じ人は1人まで。すでにいる人のカードを選ぶと入れ替わります。</p>
     <div class="chips gtabs">${[{id:'all',name:'すべて'},...GROUPS].map(x=>`<button type="button" class="chip" data-t="${x.id}" aria-pressed="${gView.tab===x.id}">${x.name}</button>`).join('')}</div>
-    ${L.length?`<div class="pgrid">${L.slice(0,gView.lim).map(e=>{const cur=inG.get(e.c.n);return `<button type="button" class="pick${cur===e.key?' inuse':''}" data-k="${esc(e.key)}">${miniHTML(e)}<span class="pscore">${cScore(e)}${cur===e.key?'・在籍中':cur?'・入替':''}</span></button>`}).join('')}</div>
-      ${L.length>gView.lim?'<button class="btn glass more" type="button" id="gMore">もっと見る</button>':''}`:'<p class="empty">まだカードがありません。ガチャを引いてみよう！</p>'}`;
+    <div class="chips colrar grar">${['all',...ORDER].map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${gView.r===r}">${r==='all'?'全レア':r}</button>`).join('')}</div>
+    ${L.length?`<div class="pgrid">${L.slice(0,gView.lim).map(e=>{const cur=inG.get(e.c.n);const st2=cur===e.key?'inuse':cur?'same':'';return `<button type="button" class="pick${st2?' '+st2:''}" data-k="${esc(e.key)}" aria-label="${esc(e.c.n+'『'+e.c.s+'』'+(st2==='inuse'?'（在籍中）':st2==='same'?'（入れ替え）':''))}">${st2==='inuse'?'<span class="pin">✓ 在籍中</span>':st2==='same'?'<span class="pin sw">⇄ 入れ替え</span>':''}${miniHTML(e)}<span class="pscore">${cScore(e)}</span></button>`}).join('')}</div>
+      ${L.length>gView.lim?'<button class="btn glass more" type="button" id="gMore">もっと見る</button>':''}`:`<p class="empty">${ownedList().length?'この条件のカードはまだありません':'まだカードがありません。ガチャを引いてみよう！'}</p>`}`;
   $('gBack').onclick=()=>{gView.mode='edit';renderG()};
   P.querySelectorAll('.gtabs .chip').forEach(b=>b.onclick=()=>{gView.tab=b.dataset.t;gView.lim=48;renderG()});
+  P.querySelectorAll('.grar .chip').forEach(b=>b.onclick=()=>{gView.r=b.dataset.r;gView.lim=48;renderG()});
   if($('gMore'))$('gMore').onclick=()=>{gView.lim+=48;renderG()};
   P.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const k=b.dataset.k,e=ownEntry(k),old=inG.get(e.c.n);
     if(old===k){gView.mode='edit';return renderG()}
