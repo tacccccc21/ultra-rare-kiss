@@ -93,7 +93,15 @@ header{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
 .pkdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,width .3s}
 .pkdots i.on{width:16px;border-radius:99px;background:var(--pc,#fff)}
 .meta{margin-top:18px;width:min(78vw,300px);text-align:center}
-@media(max-height:720px){.pkcar{--pw:min(40vw,150px,19vh)}.pkname{margin-top:6px}.pkname b{font-size:15px}.pkdots{display:none}.meta{margin-top:10px}.colbtn{margin-top:10px;padding:7px 14px}.oshis{margin-top:10px}}
+/* 天井の表示：ホームのヘッダー下と、開封画面の上に常に出す */
+.pitytop{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;margin:12px auto 0;padding:6px 14px 6px 15px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.045);font:700 11px var(--maru);color:var(--sub);letter-spacing:.06em;white-space:nowrap}
+.pitytop b{font:700 17px/1 var(--serif);color:var(--yel);margin:0 2px;letter-spacing:0}
+.pitytop .pb{width:64px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.pitytop .pb i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--rose),var(--gold),var(--mint));box-shadow:0 0 8px var(--gold);transition:width .6s}
+.pitytop.near{border-color:rgba(255,211,106,.7);box-shadow:0 0 14px -3px rgba(255,200,90,.8)}
+.show .pitytop{margin-top:calc(12px + 2px)}
+.pkcar{margin-top:26px}
+@media(max-height:720px){.pkcar{--pw:min(40vw,150px,17.5vh)}.meta{width:min(94vw,340px)}.oshis{gap:5px;flex-wrap:nowrap}.oc{font-size:11px;padding:4px 9px 4px 6px;gap:5px}.pkname{margin-top:6px}.pkname b{font-size:15px}.pkdots{display:none}.meta{margin-top:10px}.pkcar{margin-top:20px}.pitytop{margin-top:8px}.colbtn{margin-top:10px;padding:7px 14px}.oshis{margin-top:10px}}
 .pity{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--sub);letter-spacing:.06em}
 .pity b{font:700 22px/1 var(--serif);color:var(--yel)!important;color:var(--ink);letter-spacing:0;margin:0 3px}
 .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
@@ -203,6 +211,8 @@ body.showing .stage *{animation-play-state:paused}
 .cback b{border:1.5px solid rgba(255,255,255,.9);border-radius:99px;padding:.4em .8em;font:700 clamp(10px,3vw,16px)/1 system-ui;letter-spacing:.12em;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(2px)}
 .cback.aUR{overflow:visible;box-shadow:0 0 0 2px rgba(255,255,255,.9) inset,0 0 14px 3px rgba(255,200,58,.95),0 0 40px rgba(255,190,40,.75);animation:auraG2 1s ease-in-out infinite alternate}
 .cback.aC{overflow:visible;animation:auraC2 1.6s linear infinite}
+.cback.aSSR{overflow:visible;box-shadow:0 0 0 2px #fff inset,0 0 8px 2px rgba(255,255,255,.75),0 0 22px 4px rgba(255,130,195,.6);animation:auraS 1.3s ease-in-out infinite alternate}
+@keyframes auraS{to{box-shadow:0 0 0 2.5px #fff inset,0 0 12px 3px rgba(255,255,255,.95),0 0 32px 6px rgba(255,140,205,.75)}}
 @keyframes auraG2{to{box-shadow:0 0 0 3px #fff inset,0 0 22px 6px rgba(255,215,90,1),0 0 60px rgba(255,190,40,.9)}}
 @keyframes auraC2{0%{box-shadow:0 0 0 3px #fff inset,0 0 20px 5px #ff8ab6,0 0 50px #ff8ab6}25%{box-shadow:0 0 0 3px #fff inset,0 0 20px 5px #ffe36e,0 0 50px #ffe36e}50%{box-shadow:0 0 0 3px #fff inset,0 0 20px 5px #7ee8de,0 0 50px #7ee8de}75%{box-shadow:0 0 0 3px #fff inset,0 0 20px 5px #9bb8ff,0 0 50px #9bb8ff}100%{box-shadow:0 0 0 3px #fff inset,0 0 20px 5px #ff8ab6,0 0 50px #ff8ab6}}
 .cback.charge{animation:shk .45s 2}
@@ -527,13 +537,12 @@ ul.rules li{margin:5px 0}
     <button class="ib" id="bGrp" type="button" aria-label="マイグループ"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M10.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/></svg></button>
     <button class="ib" id="bRate" type="button" aria-label="排出率"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></button>
   </header>
+  <div class="pitytop" id="pityHome" role="status"></div>
   <main class="home">
     <div class="pkcar" id="pkcar" role="group" aria-label="パックの種類（左右にスワイプで切り替え）"></div>
     <div class="pkname"><button class="ib" id="pkPrev" type="button" aria-label="前のパック"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="pkName"></b><button class="ib" id="pkNext" type="button" aria-label="次のパック"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="pkdots" id="pkDots"></div>
     <div class="meta">
-      <div class="pity"><span>天井（C確定）まで</span><span>あと<b id="pityN">100</b>回</span></div>
-      <div class="bar"><i id="pityBar" style="width:0"></i></div>
       <div class="oshis" id="oshis"></div>
       <button class="colbtn" id="bCol" type="button">カード一覧<b id="colN">0</b><small>/ 0種</small></button>
     </div>
@@ -545,7 +554,7 @@ ul.rules li{margin:5px 0}
   <p class="foot">ファンメイドの非公式ゲーム。カードの絵柄はイメージで、実在の写真・グッズとは関係ありません。</p>
 </div>
 
-<section class="show" id="show" aria-live="polite"><div class="phase" id="phase"></div><div class="sbar" id="sbar"></div></section>
+<section class="show" id="show" aria-live="polite"><div class="pitytop" id="pityShow" role="status"></div><div class="phase" id="phase"></div><div class="sbar" id="sbar"></div></section>
 <div class="flash" id="flash"></div>
 <div class="urp" id="urp" role="dialog" aria-label="ウルトラレアカード"></div>
 <div class="hero" id="hero" role="dialog" aria-label="センターカード"></div>
@@ -806,7 +815,7 @@ function one(force,pool=MEMS){let c;if(st.pity+1>=PITY){const hc=pool.filter(m=>
   else c=cardFor(pick(pool),force?wpick(RATES.filter(x=>isHigh(x[0]))):wpick(RATES));st.pity=c.r==='C'?0:st.pity+1;return c}
 function draw(n,pk){
   const pool=poolOf(pk),out=[];for(let i=0;i<n;i++)out.push({c:one(n===10&&i===9&&!out.some(o=>isHigh(o.c.r)),pool)});
-  out.forEach(o=>{o.fin=rollFin(o.c.r);const key=o.c.id+(o.fin?'|'+o.fin:'');o.before=st.own[key]||0;st.own[key]=o.before+1;o.cnt=st.own[key];o.oshi=st.oshi[o.c.g.id]===o.c.n;o.top1=o.oshi&&st.top===o.c.n;const q=Math.random();o.promo=isTop(o.c.r)&&q<.3;o.stealth=isTop(o.c.r)&&q>=.3&&q<.5});
+  out.forEach(o=>{o.fin=rollFin(o.c.r);const key=o.c.id+(o.fin?'|'+o.fin:'');o.before=st.own[key]||0;st.own[key]=o.before+1;o.cnt=st.own[key];o.oshi=st.oshi[o.c.g.id]===o.c.n;o.top1=o.oshi&&st.top===o.c.n;const q=Math.random();o.promo=isTop(o.c.r)&&q<.2;o.stealth=isTop(o.c.r)&&q>=.2&&q<.3});
   save();return out;
 }
 const pad=n=>String(n).padStart(4,'0');
@@ -906,9 +915,13 @@ function layoutCar(anim=true){
   $('pkDots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k));
   $('pkDots').style.setProperty('--pc',g?GC[g.id]:'#fff');
 }
+// 天井表示（v＝いまのカウント）
+function setPity(id,v){const el=$(id),left=PITY-v;el.classList.toggle('near',left<=10);
+  el.innerHTML=`天井（C確定）まで あと<b>${left}</b>回<span class="pb"><i style="width:${v/PITY*100}%"></i></span>`;
+  el.setAttribute('aria-label',`天井まであと${left}回`)}
 /* ---------- home ---------- */
 function renderHome(){
-  $('pityN').textContent=PITY-st.pity;$('pityBar').style.width=(st.pity/PITY*100)+'%';
+  setPity('pityHome',st.pity);
   const os=GROUPS.filter(g=>st.oshi[g.id]);
   os.sort((a,b)=>(st.oshi[b.id]===st.top)-(st.oshi[a.id]===st.top));
   $('oshis').innerHTML=os.length?os.map(g=>{const n=st.oshi[g.id];return `<span class="oc${n===st.top?' t1':''}">${n===st.top?'<em>♛</em>':''}<span class="dots">${colors(n).map(c=>`<i style="background:${c};color:${c}"></i>`).join('')}</span>${esc(n)}</span>`}).join('')
@@ -924,10 +937,11 @@ const packFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return g
   :`<div class="face"><span class="vol">Vol. 01</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div>`};
 const packHTML=pk=>`<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i>${packFace(pk)}<i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i>`;
 function start(n){
-  const pk=PACKS.some(x=>x.id===st.pack)?st.pack:'all',out=draw(n,pk);cur={n,out,pack:pk,opened:0,run:++runN};showQ=Promise.resolve();renderHome();
+  const pk=PACKS.some(x=>x.id===st.pack)?st.pack:'all';setPity('pityShow',st.pity);const out=draw(n,pk);cur={n,out,pack:pk,opened:0,run:++runN};showQ=Promise.resolve(); // renderHome()はとじるときに呼ぶ（開封中に天井の数字でCがバレないように）
   $('show').classList.add('on');document.body.classList.add('showing');dealStrip();
 }
-const aura=o=>isTop(o.c.r)&&!o.promo&&!o.stealth?o.c.r:'';
+const aura=o=>isTop(o.c.r)&&!o.promo&&!o.stealth?o.c.r:''; // パックの予告（UR・Cだけ）
+const backAura=o=>o.c.r==='SSR'?'SSR':aura(o); // カード裏のオーラ（SSRはやわらかいピンク）
 let chaining=false;
 function dealStrip(){
   const {out}=cur,ph=$('phase');
@@ -962,7 +976,7 @@ async function chain(){
 }
 function dealCards(){
   const {n,out}=cur,ph=$('phase');$('sbar').style.flexWrap='';
-  ph.innerHTML=`<div class="grid n${n}" id="grid">${out.map((o,i)=>{const a=aura(o);return `<button class="slot" type="button" data-i="${i}" style="animation-delay:${i*60}ms" aria-label="カード${i+1}をめくる">
+  ph.innerHTML=`<div class="grid n${n}" id="grid">${out.map((o,i)=>{const a=backAura(o);return `<button class="slot" type="button" data-i="${i}" style="animation-delay:${i*60}ms" aria-label="カード${i+1}をめくる">
     <div class="flip"><div class="side cback${a?' a'+a:''}"><b>= ≠ ≒</b></div><div class="side cfront">${cardHTML({...o,fin:''})}</div></div></button>`}).join('')}</div>
     <p class="sum" id="sum">${n===10?'タップ or なぞってめくろう':'タップしてめくろう'}</p>`;
   $('grid').querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('open')){if(Date.now()-(+b.dataset.t||0)>500&&$('grid').dataset.sw!=='1')zoom(cur.out[i])}else flipOne(i)});
@@ -1031,7 +1045,7 @@ async function finish(){
     }
     if(cur!==C)return;await wait(300);$('sbar').style.visibility='';
   }
-  C.finShown=true;
+  C.finShown=true;setPity('pityShow',st.pity);
   $('sum').innerHTML=`NEW<b>${nw}</b>${top?`　UR+<b>${top}</b>`:''}${os?`　推し<b>${os}</b>`:''}${ry?`　ROYAL<b>${ry}</b>`:''}${sh?`　SHINE<b>${sh}</b>`:''}　<span style="opacity:.7">タップで拡大</span>`;
   $('sbar').innerHTML=`<button class="btn glass" id="close" type="button">とじる</button><button class="btn gold" id="again" type="button">もう一度${C.n===10?'10連':'1回'}</button>`;
   $('close').onclick=closeShow;$('again').onclick=()=>start(C.n);
@@ -1103,12 +1117,12 @@ function kojo(o,fast){
     el.innerHTML=`<div class="hd">♛ GACHIKOI CALL</div><div class="tap">TAP TO SKIP</div>`;el.classList.add('on');
     let skip=false,done=false;el.onclick=()=>{skip=true;end()};
     const end=()=>{if(done)return;done=true;el.onclick=null;el.classList.remove('on');el.innerHTML='';res()};
-    const step=RM?40:fast?170:430;
+    const step=RM?40:fast?220:560;
     for(let i=0;i<L.length&&!skip;i++){
       el.querySelectorAll('.ln').forEach((x,k,a)=>{x.classList.add('old');if(a.length-k>3)x.remove()});
       const d=document.createElement('div');d.className='ln'+(i===L.length-1?' fin':'');d.textContent=L[i];el.appendChild(d);
       if(i===L.length-1){el.querySelectorAll('.ln.old').forEach(x=>x.remove());flash('rgba(255,200,230,.8)');burstHearts(cs);burst('C');setTimeout(()=>burstHearts(cs),500)}
-      await wait(i===L.length-1?(fast?900:2200):step);
+      await wait(i===L.length-1?(fast?1100:2600):step);
     }
     end();
   });
