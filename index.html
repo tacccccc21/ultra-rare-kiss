@@ -937,9 +937,19 @@ const packFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return g
   :`<div class="face"><span class="vol">Vol. 01</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div>`};
 const packHTML=pk=>`<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i>${packFace(pk)}<i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i>`;
 function start(n){
-  const pk=PACKS.some(x=>x.id===st.pack)?st.pack:'all';setPity('pityShow',st.pity);const out=draw(n,pk);cur={n,out,pack:pk,opened:0,run:++runN};showQ=Promise.resolve(); // renderHome()はとじるときに呼ぶ（開封中に天井の数字でCがバレないように）
+  const pk=PACKS.some(x=>x.id===st.pack)?st.pack:'all',pb=st.pity;const out=draw(n,pk);
+  // 開封途中でリロードしても続きから再開できるよう、引いた結果を保存しておく（finish()で消す）
+  st.pending={n,pack:pk,pb,out:out.map(o=>({k:o.c.id,fin:o.fin,before:o.before,cnt:o.cnt,oshi:o.oshi,top1:o.top1,promo:o.promo,stealth:o.stealth}))};save();
+  openShow(n,pk,pb,out);
+}
+function openShow(n,pk,pb,out){
+  setPity('pityShow',pb);cur={n,out,pack:pk,opened:0,run:++runN};showQ=Promise.resolve(); // renderHome()はとじるときに呼ぶ（開封中に天井の数字でCがバレないように）
   $('show').classList.add('on');document.body.classList.add('showing');dealStrip();
 }
+// 開封の途中で閉じた／リロードした分を、パックを開けるところから再開する
+function resumePending(){const p=st.pending;if(!p||!Array.isArray(p.out))return false;
+  const out=p.out.map(x=>({...x,c:CMAP[x.k]})).filter(o=>o.c);if(!out.length){st.pending=null;save();return false}
+  openShow(p.n,PACKS.some(x=>x.id===p.pack)?p.pack:'all',typeof p.pb==='number'?p.pb:st.pity,out);return true}
 const aura=o=>isTop(o.c.r)&&!o.promo&&!o.stealth?o.c.r:''; // パックの予告（UR・Cだけ）
 const backAura=o=>o.c.r==='SSR'?'SSR':aura(o); // カード裏のオーラ（SSRはやわらかいピンク）
 let chaining=false;
@@ -1045,7 +1055,7 @@ async function finish(){
     }
     if(cur!==C)return;await wait(300);$('sbar').style.visibility='';
   }
-  C.finShown=true;setPity('pityShow',st.pity);
+  C.finShown=true;setPity('pityShow',st.pity);st.pending=null;save();
   $('sum').innerHTML=`NEW<b>${nw}</b>${top?`　UR+<b>${top}</b>`:''}${os?`　推し<b>${os}</b>`:''}${ry?`　ROYAL<b>${ry}</b>`:''}${sh?`　SHINE<b>${sh}</b>`:''}　<span style="opacity:.7">タップで拡大</span>`;
   $('sbar').innerHTML=`<button class="btn glass" id="close" type="button">とじる</button><button class="btn gold" id="again" type="button">もう一度${C.n===10?'10連':'1回'}</button>`;
   $('close').onclick=closeShow;$('again').onclick=()=>start(C.n);
@@ -1273,7 +1283,7 @@ $('b1').onclick=()=>start(1);$('b10').onclick=()=>start(10);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('zoom').classList.contains('on'))$('zoom').classList.remove('on');else document.querySelectorAll('.sheet.on').forEach(s=>{if(s.id==='shOshi'){st.asked=true;save()}s.classList.remove('on')})}});
 buildCar();
 renderHome();
-if(!st.asked)openOshi();
+if(!resumePending()&&!st.asked)openOshi();
 }
 </script>
 </body>
