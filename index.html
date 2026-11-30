@@ -56,7 +56,6 @@ header{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
  background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.22) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#ffe2ee,transparent 60%),radial-gradient(90% 60% at 90% 90%,#fff0c2,transparent 60%),linear-gradient(160deg,#ffc8df 0%,#f6d4ff 35%,#c9ecff 62%,#d8fff3 80%,#fff1c9 100%);
  box-shadow:0 0 0 .7cqw rgba(255,255,255,.95) inset,0 0 0 1.4cqw rgba(255,255,255,.35) inset,0 30px 60px -26px rgba(255,120,180,.7),0 0 80px rgba(200,170,255,.25)}
 .pack.idle{animation:bob 3.4s ease-in-out infinite}
-#homePack{width:min(40vw,165px,24vh)}
 @keyframes bob{50%{translate:0 -10px;rotate:-1.5deg}}
 .pack::after{content:"";position:absolute;inset:0;background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.6),transparent 40%),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) 0 0/300% 100%;animation:sweep 3s linear infinite;mix-blend-mode:soft-light;pointer-events:none}
 @keyframes sweep{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
@@ -70,7 +69,29 @@ header{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
 .pack .crimp.t{top:0}.pack .crimp.b{bottom:0}
 .pack .notch{position:absolute;top:8.5%;left:4%;right:4%;border-top:max(1px,.5cqw) dashed rgba(120,60,110,.35)}
 .pack .star{position:absolute;color:#fff;font-size:7cqw;font-style:normal;opacity:.9;text-shadow:0 0 8px rgba(255,255,255,.9)}
-.meta{margin-top:26px;width:min(78vw,300px);text-align:center}
+/* パックの種類（グループ別の配色） */
+.pack.pk-el{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.22) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#fff0f6,transparent 60%),linear-gradient(160deg,#ffc6de 0%,#ff9cc6 45%,#ffb8d6 75%,#ffe6f0 100%);box-shadow:0 0 0 .7cqw rgba(255,255,255,.95) inset,0 0 0 1.4cqw rgba(255,255,255,.35) inset,0 30px 60px -26px rgba(255,95,162,.8),0 0 80px rgba(255,120,180,.28)}
+.pack.pk-nm{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.22) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#eefaff,transparent 60%),linear-gradient(160deg,#c6ecff 0%,#8fd3f7 45%,#b3e3ff 75%,#e8f8ff 100%);box-shadow:0 0 0 .7cqw rgba(255,255,255,.95) inset,0 0 0 1.4cqw rgba(255,255,255,.35) inset,0 30px 60px -26px rgba(56,182,240,.8),0 0 80px rgba(120,200,255,.28)}
+.pack.pk-nj{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.24) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#fffbe6,transparent 60%),linear-gradient(160deg,#fff0a6 0%,#ffd95a 45%,#ffe58a 75%,#fff8d8 100%);box-shadow:0 0 0 .7cqw rgba(255,255,255,.95) inset,0 0 0 1.4cqw rgba(255,255,255,.35) inset,0 30px 60px -26px rgba(255,194,26,.8),0 0 80px rgba(255,214,90,.28)}
+.pack .mk.one{font-size:24cqw;margin:1cqw 0 1.6cqw}
+.pack.pk-el .vol{color:#e0457f}.pack.pk-nm .vol{color:#2a8fc4}.pack.pk-nj .vol{color:#c48a00}
+/* ホームのパック選択（左右スワイプ） */
+.pkcar{--pw:min(40vw,165px,24vh);flex:none;position:relative;width:100%;max-width:420px;height:calc(var(--pw)*1.72);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pkslot{position:absolute;left:50%;top:0;width:var(--pw);margin-left:calc(var(--pw)/-2);transition:translate .45s cubic-bezier(.2,.9,.3,1),scale .45s cubic-bezier(.2,.9,.3,1),opacity .35s;cursor:pointer}
+.pkslot .pack{width:100%}
+.pkslot:not(.on) .pack{animation:none}
+.pkslot:not(.on) .pack::after{display:none}
+.pkslot:not(.on) .pack .face{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.85)}
+.pkname{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.pkname .ib{width:34px;height:34px}
+.pkname .ib svg{width:16px;height:16px}
+.pkname b{display:block;min-width:9.5em;text-align:center;font:900 16px var(--maru);letter-spacing:.06em}
+.pkname b small{display:block;font:600 10px var(--serif);letter-spacing:.24em;color:var(--sub);margin-top:2px}
+.pkdots{flex:none;display:flex;gap:6px;justify-content:center;margin-top:8px}
+.pkdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,width .3s}
+.pkdots i.on{width:16px;border-radius:99px;background:var(--pc,#fff)}
+.meta{margin-top:18px;width:min(78vw,300px);text-align:center}
+@media(max-height:720px){.pkcar{--pw:min(40vw,150px,19vh)}.pkname{margin-top:6px}.pkname b{font-size:15px}.pkdots{display:none}.meta{margin-top:10px}.colbtn{margin-top:10px;padding:7px 14px}.oshis{margin-top:10px}}
 .pity{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--sub);letter-spacing:.06em}
 .pity b{font:700 22px/1 var(--serif);color:var(--yel)!important;color:var(--ink);letter-spacing:0;margin:0 3px}
 .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
@@ -505,8 +526,9 @@ ul.rules li{margin:5px 0}
     <button class="ib" id="bRate" type="button" aria-label="排出率"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg></button>
   </header>
   <main class="home">
-    <div class="pack idle" id="homePack" aria-hidden="true"><i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i>
-      <div class="face"><span class="vol">Vol. 01</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div><i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i><i class="star" style="right:10%;top:18%;font-size:5cqw">✦</i></div>
+    <div class="pkcar" id="pkcar" role="group" aria-label="パックの種類（左右にスワイプで切り替え）"></div>
+    <div class="pkname"><button class="ib" id="pkPrev" type="button" aria-label="前のパック"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="pkName"></b><button class="ib" id="pkNext" type="button" aria-label="次のパック"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="pkdots" id="pkDots"></div>
     <div class="meta">
       <div class="pity"><span>天井（C確定）まで</span><span>あと<b id="pityN">100</b>回</span></div>
       <div class="bar"><i id="pityBar" style="width:0"></i></div>
@@ -540,11 +562,12 @@ ul.rules li{margin:5px 0}
 <div class="sheet" id="shCol" role="dialog" aria-label="カード一覧"><div class="panel tall" id="colPanel"></div></div>
 <div class="sheet" id="shRate" role="dialog" aria-label="排出率"><div class="panel">
   <span class="en">Drop Rates</span><h2>排出率</h2>
-  <p>全<span id="cardTotal"></span>種。まず33人から1人を均等に選び、次にレア、最後にその人のそのレアのカードを選びます。</p>
+  <p>全<span id="cardTotal"></span>種。<span id="rateNote"></span></p>
   <table id="rateTbl"></table>
   <ul class="rules">
     <li>10連は、1〜9枚目にSSR以上がなければ10枚目がSSR以上になります。</li>
     <li>Cが出ないまま100回引くと、100回目はC確定。Cが出たらカウントは0に戻ります。</li>
+    <li>天井のカウントは全パック共通です。グループのパックで天井になったときは、そのグループのメンバーのCが出ます。</li>
     <li>C＝実際にセンターを務めた曲。N〜URは参加曲で、各グループの曲を人気順に5等分（人気順は一部推定）。</li>
     <li>加工：N〜SRは10%でシャイン。SSR以上は15%でシャイン、3%でロイヤル。加工違いは別のカードとして扱います（NEWになります）。</li>
     <li>そのレアのカードがないとき（例：髙橋舞さんのC）は1つ下のレアになります。</li>
@@ -748,6 +771,8 @@ const ORN='<svg viewBox="0 0 40 40"><path d="M3 38V15Q3 3 15 3H38" fill="none" s
 const LUX='<i class="bevel"></i>'+['tl','tr','bl','br'].map(k=>`<i class="orn ${k}">${ORN}</i>`).join('')+['gt1','gb1','gl1','gr1'].map(k=>`<i class="gem ${k}"></i>`).join('');
 const CROWN='<svg class="crown" viewBox="0 0 64 40"><path d="M6 32L4 10l15 11L32 4l13 17 15-11-2 22z" fill="#ffe08a" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="32" width="52" height="6" rx="2" fill="#ffcf4d" stroke="#fff" stroke-width="2"/><circle cx="32" cy="18" r="3.6" fill="#ff5fa2"/><circle cx="18" cy="24" r="2.6" fill="#38b6f0"/><circle cx="46" cy="24" r="2.6" fill="#38b6f0"/></svg>';
 const GC={el:'#ff5fa2',nm:'#38b6f0',nj:'#ffc21a'}; // 公式のグループカラー：=LOVEピンク・≠ME水色・≒JOY黄色
+// パックの種類：all＝全体、el/nm/nj＝そのグループのメンバーだけ
+const PACKS=[{id:'all',ja:'全体パック',en:'ALL MEMBERS'},{id:'el',ja:'イコラブパック',en:'=LOVE'},{id:'nm',ja:'ノイミーパック',en:'≠ME'},{id:'nj',ja:'ニアジョイパック',en:'≒JOY'}];
 const BARS='<rect x="12" y="30" width="76" height="11" rx="5"/><rect x="12" y="59" width="76" height="11" rx="5"/>';
 const SYM={el:BARS,nm:BARS+'<rect x="44" y="8" width="11" height="84" rx="5" transform="rotate(28 50 50)"/>',nj:BARS+'<circle cx="24" cy="14" r="7"/><circle cx="76" cy="86" r="7"/>'};
 const sp=x=>x?x.split('・').filter(Boolean):[];
@@ -762,8 +787,9 @@ GROUPS.forEach(g=>{
   });
 });
 const MEMS=GROUPS.flatMap(g=>g.m.map(n=>({g,n}))),HASC=MEMS.filter(m=>BY[m.g.id+'|'+m.n+'|C']);
+const poolOf=pk=>pk&&pk!=='all'?MEMS.filter(m=>m.g.id===pk):MEMS;
 const KEY='iconoijoy-gacha-v2';
-let st={own:{},oshi:{},top:'',asked:false,pity:0,groups:[]};
+let st={own:{},oshi:{},top:'',asked:false,pity:0,groups:[],pack:'all'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.own)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -774,10 +800,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,RM?Math.min(ms,60):ms));
 const isHigh=r=>r==='C'||r==='UR'||r==='SSR',isTop=r=>r==='C'||r==='UR';
 function wpick(list){const t=list.reduce((a,x)=>a+x[1],0);let v=Math.random()*t;for(const[r,p]of list){if(v<p)return r;v-=p}return list[list.length-1][0]}
 function cardFor(m,r){for(let i=ORDER.indexOf(r);i<ORDER.length;i++){const a=BY[m.g.id+'|'+m.n+'|'+ORDER[i]];if(a)return pick(a)}return pick(BY[m.g.id+'|'+m.n+'|N'])}
-function one(force){let c;if(st.pity+1>=PITY){const m=pick(HASC);c=pick(BY[m.g.id+'|'+m.n+'|C'])}
-  else c=cardFor(pick(MEMS),force?wpick(RATES.filter(x=>isHigh(x[0]))):wpick(RATES));st.pity=c.r==='C'?0:st.pity+1;return c}
-function draw(n){
-  const out=[];for(let i=0;i<n;i++)out.push({c:one(n===10&&i===9&&!out.some(o=>isHigh(o.c.r)))});
+function one(force,pool=MEMS){let c;if(st.pity+1>=PITY){const hc=pool.filter(m=>HASC.includes(m)),m=pick(hc.length?hc:HASC);c=pick(BY[m.g.id+'|'+m.n+'|C'])}
+  else c=cardFor(pick(pool),force?wpick(RATES.filter(x=>isHigh(x[0]))):wpick(RATES));st.pity=c.r==='C'?0:st.pity+1;return c}
+function draw(n,pk){
+  const pool=poolOf(pk),out=[];for(let i=0;i<n;i++)out.push({c:one(n===10&&i===9&&!out.some(o=>isHigh(o.c.r)),pool)});
   out.forEach(o=>{o.fin=rollFin(o.c.r);const key=o.c.id+(o.fin?'|'+o.fin:'');o.before=st.own[key]||0;st.own[key]=o.before+1;o.cnt=st.own[key];o.oshi=st.oshi[o.c.g.id]===o.c.n;o.top1=o.oshi&&st.top===o.c.n;const q=Math.random();o.promo=isTop(o.c.r)&&q<.3;o.stealth=isTop(o.c.r)&&q>=.3&&q<.5});
   save();return out;
 }
@@ -828,7 +854,33 @@ function tilt(el,amp){
     el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.setProperty('--ry',(x-.5)*amp+'deg');el.style.setProperty('--rx',(.5-y)*amp+'deg')};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
 }
-tilt($('homePack'),16);
+/* ホームのパック選択 */
+function packIdx(){const i=PACKS.findIndex(x=>x.id===st.pack);return i<0?0:i}
+function buildCar(){
+  $('pkcar').innerHTML=PACKS.map((x,i)=>`<div class="pkslot" data-i="${i}"><div class="pack${x.id==='all'?'':' pk-'+x.id}">${packHTML(x.id)}<i class="star" style="right:10%;top:18%;font-size:5cqw">✦</i></div></div>`).join('');
+  $('pkDots').innerHTML=PACKS.map(()=>'<i></i>').join('');
+  $('pkcar').querySelectorAll('.pack').forEach(p=>tilt(p,16));
+  $('pkcar').querySelectorAll('.pkslot').forEach(el=>el.onclick=()=>{if(moved)return;const i=+el.dataset.i;if(i!==packIdx())setPack(i)});
+  let x0=null,y0=0,moved=false;const car=$('pkcar');
+  car.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;moved=false});
+  car.addEventListener('pointermove',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>10)moved=true});
+  const up=e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))setPack(packIdx()+(dx<0?1:-1));setTimeout(()=>moved=false,0)};
+  car.addEventListener('pointerup',up);car.addEventListener('pointercancel',()=>{x0=null});
+  $('pkPrev').onclick=()=>setPack(packIdx()-1);$('pkNext').onclick=()=>setPack(packIdx()+1);
+  car.tabIndex=0;car.onkeydown=e=>{if(e.key==='ArrowLeft')setPack(packIdx()-1);if(e.key==='ArrowRight')setPack(packIdx()+1)};
+  layoutCar();
+}
+function setPack(i){i=(i+PACKS.length)%PACKS.length;st.pack=PACKS[i].id;save();layoutCar()}
+function layoutCar(){
+  const k=packIdx(),N=PACKS.length;
+  $('pkcar').querySelectorAll('.pkslot').forEach(el=>{let d=+el.dataset.i-k;if(d>N/2)d-=N;if(d<-N/2)d+=N;
+    el.classList.toggle('on',d===0);el.querySelector('.pack').classList.toggle('idle',d===0);
+    el.style.translate=`${d*72}% ${d?14:0}px`;el.style.scale=d?'.74':'1';el.style.opacity=Math.abs(d)>1?'0':d?'.55':'1';el.style.zIndex=10-Math.abs(d);el.style.pointerEvents=Math.abs(d)>1?'none':''});
+  const P=PACKS[k],g=GROUPS.find(x=>x.id===P.id);
+  $('pkName').innerHTML=`${P.ja}<small>${P.en}</small>`;
+  $('pkDots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k));
+  $('pkDots').style.setProperty('--pc',g?GC[g.id]:'#fff');
+}
 /* ---------- home ---------- */
 function renderHome(){
   $('pityN').textContent=PITY-st.pity;$('pityBar').style.width=(st.pity/PITY*100)+'%';
@@ -842,16 +894,19 @@ function renderHome(){
 /* ---------- show ---------- */
 let cur=null,revealing=false;const flipping=new Set();
 function flash(c){const f=$('flash');f.style.setProperty('--fc',c);f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
-const packHTML=`<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i><div class="face"><span class="vol">Vol. 01</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div><i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i>`;
+const packFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return g
+  ?`<div class="face"><span class="vol">Vol. 01</span><span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="tt">${g.name}</span><span class="sm">MEMBER CARD</span></div>`
+  :`<div class="face"><span class="vol">Vol. 01</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div>`};
+const packHTML=pk=>`<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i>${packFace(pk)}<i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i>`;
 function start(n){
-  const out=draw(n);cur={n,out,opened:0,run:++runN};showQ=Promise.resolve();renderHome();
+  const pk=PACKS.some(x=>x.id===st.pack)?st.pack:'all',out=draw(n,pk);cur={n,out,pack:pk,opened:0,run:++runN};showQ=Promise.resolve();renderHome();
   $('show').classList.add('on');document.body.classList.add('showing');dealStrip();
 }
 const aura=o=>isTop(o.c.r)&&!o.promo&&!o.stealth?o.c.r:'';
 let chaining=false;
 function dealStrip(){
   const {out}=cur,ph=$('phase');
-  ph.innerHTML=`<div class="stack" id="stk" role="button" tabindex="0" aria-label="パックを開ける"><i class="stkfx"></i>${out.map((o,i)=>{const a=aura(o);return `<div class="spack${a?' a'+a:''}${i?'':' first'}" style="--k:${i};z-index:${100-i}"><div class="pack top">${packHTML}</div><div class="pack bod">${packHTML}</div></div>`}).join('')}</div>
+  ph.innerHTML=`<div class="stack" id="stk" role="button" tabindex="0" aria-label="パックを開ける"><i class="stkfx"></i>${out.map((o,i)=>{const a=aura(o);return `<div class="spack${a?' a'+a:''}${i?'':' first'}" style="--k:${i};z-index:${100-i}"><div class="pack top${cur.pack!=='all'?' pk-'+cur.pack:''}">${packHTML(cur.pack)}</div><div class="pack bod${cur.pack!=='all'?' pk-'+cur.pack:''}">${packHTML(cur.pack)}</div></div>`}).join('')}</div>
     <p class="count" id="cnt">${cur.n===10?'のこり <b>10</b> パック':'&nbsp;'}</p>`;
   const stk=$('stk');stk.onclick=chain;stk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chain()}};
   $('sbar').innerHTML=`<p class="tapcue">${cur.n===10?'タップで10パック一気に開封！':'パックをタップして開封'}</p><button class="btn glass" id="skip" type="button">スキップ</button>`;
@@ -1163,8 +1218,9 @@ function openOshi(){
 }
 $('oshiOk').onclick=()=>{st.oshi=tmp;st.top=tmpTop;st.asked=true;save();$('shOshi').classList.remove('on');renderHome()};
 function openRate(){
-  const M=MEMS.length,cnt={};CARDS.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
-  $('cardTotal').textContent=CARDS.length.toLocaleString();
+  const P=PACKS[packIdx()],pool=poolOf(P.id),M=pool.length,cnt={};CARDS.filter(c=>pool.some(m=>m.g===c.g&&m.n===c.n)).forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);
+  $('rateNote').textContent=`${P.ja}：${M}人から1人を均等に選び、次にレア、最後にその人のそのレアのカードを選びます。`;
+  $('cardTotal').textContent=Object.values(cnt).reduce((a,b)=>a+b,0).toLocaleString();
   $('rateTbl').innerHTML=`<thead><tr><th>レア</th><th class="n">排出率</th><th class="n">種類</th><th class="n">推し1人あたり</th></tr></thead><tbody>${
     RATES.map(([r,p])=>`<tr><td><span class="rt ${r}">${r}</span></td><td class="n">${p}%</td><td class="n">${cnt[r]}</td><td class="n">${(p/M).toFixed(3)}%</td></tr>`).join('')}</tbody>`;
   $('shRate').classList.add('on');
@@ -1176,6 +1232,7 @@ let rs=0;$('resetOwn').onclick=()=>{const b=$('resetOwn');if(!rs){rs=1;b.textCon
 $('bOshi').onclick=openOshi;$('bCol').onclick=openCol;$('bRate').onclick=openRate;$('bGrp').onclick=openGroups;
 $('b1').onclick=()=>start(1);$('b10').onclick=()=>start(10);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('zoom').classList.contains('on'))$('zoom').classList.remove('on');else document.querySelectorAll('.sheet.on').forEach(s=>{if(s.id==='shOshi'){st.asked=true;save()}s.classList.remove('on')})}});
+buildCar();
 renderHome();
 if(!st.asked)openOshi();
 }
