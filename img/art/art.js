@@ -49,7 +49,7 @@ window.ART={
 "img/art/nj/山野愛月/yamano_arisu.webp"
 ],
 "nj|市原愛弓": [
-"img/art/nj/市原愛弓/ichihara_ayumi.webp"
+"img/art/nj/市原愛弓/ichihara_atumi.webp"
 ],
 "nj|村山結香": [
 "img/art/nj/村山結香/murayama_yuuka.webp"
@@ -94,7 +94,7 @@ window.ART={
 "img/art/nm/蟹沢萌子/kanisawa_moeko.webp"
 ],
 "nm|谷崎早耶": [
-"img/art/nm/谷崎早耶/nanizaki_saya.webp"
+"img/art/nm/谷崎早耶/tanizaki_saya.webp"
 ],
 "nm|鈴木瞳美": [
 "img/art/nm/鈴木瞳美/suzuki_hitomi.webp"
