@@ -489,7 +489,16 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
 .card.has-art .art::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
  background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.8),transparent 45%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 48%,transparent 60%) 0 0/260% 100%;animation:sweep2 2.8s linear infinite}
 .card.has-art.fin-R .art::before{mix-blend-mode:overlay;background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.95),transparent 38%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 46%,transparent 58%) 0 0/260% 100%;animation-duration:2.2s}
-.slot:not(.settled) .card.has-art .art::before,.mc .card.has-art .art::before,.grid.n100 .card.has-art .art::before{display:none} /* めくる途中・小さいカード・100枚では出さない（ちらつき・重さ対策） */
+.slot:not(.settled) .card.has-art .art::before,.mc .card.has-art .art::before,.grid.n100 .card.has-art .art::before{display:none}
+/* センターレア：人物をプレート（名前・曲名の白い枠）より手前に。プレートの中に同じ絵をもう1枚、カードの絵とぴったり重なる位置に置く。
+   重なり：プレートの白 → 人物 → 白いベール → 文字。位置は .card.has-art.lux .plate（left/right:7, bottom:6.5, 枠.5）と .lux .art（inset:5.2）から計算 */
+.card.has-art.r-C .plate .popw{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.card.has-art.r-C .plate .pop{position:absolute;left:-2.3cqw;bottom:-1.8cqw;width:89.6cqw;height:129.6cqw;max-width:none;object-fit:cover;object-position:50% 0;
+ scale:1.22;transform-origin:50% 6%;translate:0 -11cqw;-webkit-user-drag:none;user-select:none;
+ -webkit-mask:linear-gradient(#000 84%,transparent 96%);mask:linear-gradient(#000 84%,transparent 96%)} /* 下の行（グループ名・No.）にかかる所は薄く */
+.card.has-art.r-C .plate>div{position:relative} /* 文字を人物より手前に */
+.card.has-art.r-C .plate .popw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.62) 42%,rgba(255,255,255,.72))} /* 人物の上に、下ほど濃い白いベール（上の端は人物がはっきり、文字のあたりは読みやすく） */
+:is(.slot.settled,.zc,.hero .hc.lit) .card.has-art.r-C .plate .pop{translate:calc(var(--tx,0)*-3cqw) calc(-11cqw + var(--ty,0)*-3cqw);transition:translate .25s ease-out} /* プレートが傾きで動く分を打ち消して、絵とずれないように */ /* めくる途中・小さいカード・100枚では出さない（ちらつき・重さ対策） */
 .card.fin-R .plate{border-color:transparent;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)) padding-box,linear-gradient(115deg,var(--rb)) border-box}
 .card.fin-R{--nmA:color-mix(in srgb,var(--c1) 70%,#2a0f3a);--nmB:color-mix(in srgb,var(--c2) 70%,#2a0f3a)} /* 名前の文字もメンバーカラー（白などでも読めるよう少し濃く） */
 .card.fin-R .nm{background:linear-gradient(90deg,var(--nmA),#c8961c 50%,var(--nmB));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1152,7 +1161,7 @@ function cardHTML(o){
   ${o.mini?'':'<i class="holo"></i>'}
   <span class="rar"><b>${RN(c.r)}</b>${c.r==='C'?'':`<i>${'★'.repeat(STARS[c.r])}</i>`}</span>
   <span class="bd">${o.coll?(o.cnt>1?`<span class="dp">×${o.cnt}</span>`:''):o.before?`<span class="dp">×${o.cnt}</span>`:'<span class="nw">NEW</span>'}${o.fin?`<span class="fs ${o.fin}">${FINNAME[o.fin]}</span>`:''}${o.top1?'<span class="os t1">♛ 最推し</span>':o.oshi?'<span class="os">推し</span>':''}</span>
-  <div class="plate">${top?`<span class="tab">${c.sp?'COMPLETE':c.r==='C'?'CENTER':'ULTRA RARE'}</span>`:''}<div class="song">『${esc(c.s)}』</div><div class="nm">${esc(c.n)}</div><div class="gp"><span class="gt">${c.g.name}</span><span>No.${pad(c.no)}</span></div></div>
+  <div class="plate">${c.r==='C'&&art?`<i class="popw"><img class="pop" src="${art}" alt="" loading="lazy" decoding="async" draggable="false"></i>`:''}${top?`<span class="tab">${c.sp?'COMPLETE':c.r==='C'?'CENTER':'ULTRA RARE'}</span>`:''}<div class="song">『${esc(c.s)}』</div><div class="nm">${esc(c.n)}</div><div class="gp"><span class="gt">${c.g.name}</span><span>No.${pad(c.no)}</span></div></div>
   <i class="shine"></i></div>`;
 }
 /* ---------- particles ---------- */
