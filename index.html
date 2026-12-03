@@ -480,6 +480,9 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
 .card.fin-R .art .fin b:nth-child(7){left:56%;top:66%;animation-delay:-1.3s;animation-duration:1.25s;width:13cqw}
 @keyframes twk{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .card.fin-R .shine{mix-blend-mode:overlay;background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.95),transparent 38%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 46%,transparent 58%) 0 0/260% 100%;animation:sweep2 2.2s linear infinite}
+/* イラストのあるカード：カード全体にかかる光沢（.shine）は絵の上に来るので弱める（ROYALで顔が白くかすむため）。箔そのものは絵の後ろ（.art .fin）で見える */
+.card.has-art .shine{opacity:.35}
+.card.has-art.fin-R .shine{opacity:.28;mix-blend-mode:soft-light}
 .card.fin-R .plate{border-color:transparent;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)) padding-box,linear-gradient(115deg,var(--rb)) border-box}
 .card.fin-R{--nmA:color-mix(in srgb,var(--c1) 70%,#2a0f3a);--nmB:color-mix(in srgb,var(--c2) 70%,#2a0f3a)} /* 名前の文字もメンバーカラー（白などでも読めるよう少し濃く） */
 .card.fin-R .nm{background:linear-gradient(90deg,var(--nmA),#c8961c 50%,var(--nmB));-webkit-background-clip:text;background-clip:text;color:transparent}
