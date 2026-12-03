@@ -559,10 +559,10 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 .bfi{inset:0;transform:translateZ(16.8cqw)}
 .bri{left:19cqw;width:34cqw;height:52cqw;transform:rotateY(90deg) translateZ(35.8cqw)}
 /* 中に並んだパック（2列×5） */
-.bpk{position:absolute;left:3cqw;width:66cqw;height:30cqw;top:5cqw;display:flex;gap:1.4cqw;justify-content:center;transform-style:preserve-3d;transition:translate .7s cubic-bezier(.3,1.3,.5,1)}
-.bpk.r1{transform:translateZ(7cqw)}.bpk.r2{transform:translateZ(-7cqw);transition-delay:.12s}
-.bpk i{width:11.4cqw;height:100%;border-radius:1cqw;background:linear-gradient(180deg,#fff 0 12%,var(--b) 12% 14%,transparent 14%),linear-gradient(160deg,var(--a),var(--b) 60%,var(--c));box-shadow:0 0 0 .4cqw rgba(255,255,255,.8) inset}
-.box100.open .bpk{translate:0 -16cqw}
+.bpk{position:absolute;left:4cqw;width:64cqw;height:40cqw;top:4cqw;display:flex;gap:2cqw;justify-content:center;transform-style:preserve-3d;transition:translate .7s cubic-bezier(.3,1.3,.5,1);transition-delay:calc(var(--d)*70ms)}
+.bpk{transform:translateZ(var(--z))}
+.bpk i{width:30cqw;height:100%;border-radius:1cqw;background:linear-gradient(180deg,#fff 0 9%,var(--b) 9% 10.5%,transparent 10.5%),radial-gradient(60% 40% at 50% 45%,rgba(255,255,255,.75),transparent 70%),linear-gradient(160deg,var(--a),var(--b) 60%,var(--c));box-shadow:0 0 0 .4cqw rgba(255,255,255,.85) inset,0 -1cqw 2cqw rgba(0,0,0,.18)}
+.box100.open .bpk{translate:0 -14cqw}
 /* ふた（奥の辺がちょうつがい） */
 .blid{position:absolute;left:0;top:0;width:72cqw;height:34cqw;transform-origin:50% 0;transform-style:preserve-3d;
  transform:translateZ(-17cqw) rotateX(90deg);transition:transform .8s cubic-bezier(.35,1.25,.45,1)}
@@ -587,7 +587,11 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 .box100.open .bxglow{opacity:1;transform:scale(1.6)}
 .sum{margin:18px 0 0;text-align:center;font:700 13px var(--maru);letter-spacing:.06em;color:var(--sub);min-height:22px}
 .sum b{font:700 20px var(--serif);color:var(--ink);margin:0 2px}
-.sbar{display:flex;gap:10px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+/* 下のボタン列：UR・C・ペンライトの演出中も押せるように、演出より手前（口上・コンプ演出よりは奥）に固定 */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:32;display:none;gap:10px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+body.showing .sbar{display:flex}
+.show{padding-bottom:var(--sbh,90px)}
+.hero .tap{bottom:calc(var(--sbh,90px) + 4px)!important}
 .sbar .btn{min-height:54px;flex:1;max-width:220px;font-size:16px}
 /* UR：めくったカードが中央で大きくなって、金色に強く光る（文字は重ねない） */
 .urp{position:fixed;inset:0;z-index:30;display:none;overflow:hidden}
@@ -642,7 +646,7 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 /* penlights */
 .pl{position:fixed;inset:0;z-index:28;pointer-events:none;display:none}
 .pl.on{display:block}
-.pl .stick{position:absolute;bottom:-40px;width:11px;height:130px;border-radius:7px;background:linear-gradient(#fff 0,var(--c) 18%,var(--c));box-shadow:0 0 14px var(--c),0 0 40px var(--c),0 0 80px color-mix(in srgb,var(--c) 50%,transparent);transform-origin:50% 100%;animation:wave .5s ease-in-out infinite alternate,rise .5s cubic-bezier(.2,1.3,.4,1) backwards}
+.pl .stick{position:absolute;bottom:calc(var(--sbh,90px) - 50px);width:11px;height:130px;border-radius:7px;background:linear-gradient(#fff 0,var(--c) 18%,var(--c));box-shadow:0 0 14px var(--c),0 0 40px var(--c),0 0 80px color-mix(in srgb,var(--c) 50%,transparent);transform-origin:50% 100%;animation:wave .5s ease-in-out infinite alternate,rise .5s cubic-bezier(.2,1.3,.4,1) backwards}
 .pl .stick::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-16px;height:40px;border-radius:5px;background:linear-gradient(90deg,#222,#444,#222)}
 .pl .msg{position:absolute;top:12%;left:0;right:0;text-align:center;animation:pop .45s}
 .pl .msg small{display:block;font:700 18px var(--serif);letter-spacing:.4em;color:#fff3cf}
@@ -735,7 +739,8 @@ ul.rules li{margin:5px 0}
   <p class="foot">ファンメイドの非公式ゲーム。カードの絵柄はイメージで、実在の写真・グッズとは関係ありません。</p>
 </div>
 
-<section class="show" id="show" aria-live="polite"><div class="pitytop" id="pityShow" role="status"></div><div class="phase" id="phase"></div><div class="sbar" id="sbar"></div></section>
+<section class="show" id="show" aria-live="polite"><div class="pitytop" id="pityShow" role="status"></div><div class="phase" id="phase"></div></section>
+<div class="sbar" id="sbar"></div>
 <div class="flash" id="flash"></div>
 <div class="urp" id="urp" role="dialog" aria-label="ウルトラレアカード"></div>
 <div class="hero" id="hero" role="dialog" aria-label="センターカード"></div>
@@ -1147,7 +1152,7 @@ let chaining=false;
 const boxFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return `<div class="bxface"><span class="bxt">BOOSTER BOX</span>${g?`<span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="bxn">${g.name}</span>`:'<span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="bxn">MEMBER CARD</span>'}<span class="bxc">100 CARDS</span></div>`};
 function dealBox(){
   const ph=$('phase');
-  ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="shd"></i><div class="bx3"><div class="bf bin bbk"></div><div class="bf bin blf"></div><div class="bf bin bfi"></div><div class="bf bin bri"></div><div class="bpk r2"><i></i><i></i><i></i><i></i><i></i></div><div class="bpk r1"><i></i><i></i><i></i><i></i><i></i></div><div class="bf bfr"><i class="perf"></i>${boxFace(cur.pack)}<i class="star" style="left:4%;top:30%">✦</i><i class="star" style="right:4%;bottom:10%">✦</i></div><div class="bf bsd"></div><div class="blid"><div class="lo"><span>OPEN</span></div><div class="li"></div></div></div><i class="bxglow"></i></div>
+  ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="shd"></i><div class="bx3"><div class="bf bin bbk"></div><div class="bf bin blf"></div><div class="bf bin bfi"></div><div class="bf bin bri"></div>${[0,1,2,3,4].map(k=>`<div class="bpk" style="--d:${4-k};--z:${-14+k*6.8}cqw"><i></i><i></i></div>`).join('')}<div class="bf bfr"><i class="perf"></i>${boxFace(cur.pack)}<i class="star" style="left:4%;top:30%">✦</i><i class="star" style="right:4%;bottom:10%">✦</i></div><div class="bf bsd"></div><div class="blid"><div class="lo"><span>OPEN</span></div><div class="li"></div></div></div><i class="bxglow"></i></div>
     <p class="count" id="cnt">10パック入り（1パック10枚）</p>`;
   const bx=$('box');bx.onclick=openBox;bx.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBox()}};
   $('sbar').innerHTML=`<p class="tapcue">タップしてBOXを開封！</p><button class="btn glass" id="skip" type="button">結果まで飛ばす</button>`;
@@ -1338,10 +1343,11 @@ async function wrapUp(C){
   const sh=cnt(o=>o.fin==='S'),ry=cnt(o=>o.fin==='R'),nw=cnt(o=>!o.before),top=cnt(o=>isTop(o.c.r)),os=cnt(o=>o.oshi);
   C.finShown=true;setPity('pityShow',st.pity);const got=compAward();st.pending=null;save();
   // 100連を「結果まで飛ばす」で飛ばした最推しのCも、ガチ恋口上だけは出す
-  for(const o of all){if(o.c.r!=='C'||!o.top1||o.kojoShown||cur!==C)continue;o.kojoShown=true;await kojo(o,false);await penlight(o,false,true)}
-  if(cur!==C)return;
   if(C.all)showList100(C);
-  $('sbar').innerHTML='';
+  $('sbar').innerHTML=''; // 古いボタン（すべてめくる等）を演出の手前に残さない
+  for(const o of all){if(o.c.r!=='C'||!o.top1||o.kojoShown||cur!==C)continue;o.kojoShown=true;await kojo(o,false);await penlight(o,false,true);
+    const sl=$('phase').querySelector(`.pick[data-i="${all.indexOf(o)}"]`);if(sl&&cur===C){sl.scrollIntoView({block:'center'});await hero(o,sl,false)}}
+  if(cur!==C)return;
   // コンプ特典：結果がそろったあとに1枚ずつ特別演出
   if(got.length){$('sbar').style.visibility='hidden';await wait(400);
     for(const s of got){if(cur!==C)return;await compShow({c:s,fin:'R',before:0,cnt:1,oshi:st.oshi[s.g.id]===s.n,top1:st.oshi[s.g.id]===s.n&&st.top===s.n})}
@@ -1351,6 +1357,9 @@ async function wrapUp(C){
   $('sbar').innerHTML=`<button class="btn glass" id="close" type="button">とじる</button><button class="btn gold" id="again" type="button">もう一度${C.n===100?'1BOX':C.n===10?'1パック':'1回'}</button>`;
   $('close').onclick=closeShow;$('again').onclick=()=>start(C.n);
 }
+new ResizeObserver(()=>{const h=$('sbar').offsetHeight;if(h)document.documentElement.style.setProperty('--sbh',h+'px')}).observe($('sbar'));
+// 演出中に下のボタンを押したら、出ているUR・Cのズームを閉じてから処理する
+let popEnd=null;$('sbar').addEventListener('click',()=>{if(popEnd)popEnd()},true);
 function closeShow(){$('show').classList.remove('on');document.body.classList.remove('showing');cur=null;renderHome();$('b10').focus()}
 function urPop(o,slot,fast){
   return new Promise(async res=>{
@@ -1362,13 +1371,13 @@ function urPop(o,slot,fast){
     await hc.animate([{transform:`translate(${r.left-tx}px,${r.top-ty}px) scale(${r.width/W})`},{transform:'translate(0,-6px) scale(1.06)',offset:.7},{transform:'none'}],
       {duration:RM?10:fast?320:560,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'}).finished;
     el.classList.add('lit');flash('rgba(255,225,140,.55)');burst('UR',innerWidth/2,ty+H/2);
-    tilt(hc.querySelector('.card'),18);
+    tilt(hc.querySelector('.card'),28);
     let done=false;
-    const end=async()=>{if(done)return;done=true;el.onclick=null;el.classList.remove('lit');
+    const end=async()=>{if(done)return;done=true;popEnd=null;el.onclick=null;el.classList.remove('lit');
       const r2=slot.getBoundingClientRect();
       await hc.animate([{transform:'none'},{transform:`translate(${r2.left-tx}px,${r2.top-ty}px) scale(${r2.width/W})`}],{duration:RM?10:300,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;
       slot.style.visibility='';el.classList.remove('on');el.innerHTML='';res()};
-    setTimeout(()=>{el.onclick=end},fast?150:400);
+    popEnd=end;setTimeout(()=>{el.onclick=end},fast?150:400);
     setTimeout(end,RM?1200:fast?1300:2600);
   });
 }
@@ -1395,14 +1404,14 @@ function hero(o,slot,fast){
     if(!RM){const sh=$('show');sh.classList.remove('quake');void sh.offsetWidth;sh.classList.add('quake');hc.classList.remove('quake');void hc.offsetWidth;hc.classList.add('quake')}
     setTimeout(()=>burst('C',innerWidth/2,ty+H*.3),fast?150:450);
     el.querySelector('.info').classList.add('on');
-    const card=hc.querySelector('.card');tilt(card,20);
+    const card=hc.querySelector('.card');tilt(card,30);
     let done=false;
-    const end=async()=>{if(done)return;done=true;el.onclick=null;
+    const end=async()=>{if(done)return;done=true;popEnd=null;el.onclick=null;
       const r2=slot.getBoundingClientRect();
       const b=hc.animate([{transform:'perspective(1000px) translate(0,0) scale(1)'},{transform:`perspective(1000px) translate(${r2.left-tx}px,${r2.top-ty}px) scale(${r2.width/W})`}],{duration:RM?10:380,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
       el.querySelector('.info').classList.remove('on');el.querySelector('.rays').classList.remove('on');el.querySelector('.rays2').classList.remove('on');
       await b.finished;slot.style.visibility='';el.classList.remove('on');el.innerHTML='';res()};
-    setTimeout(()=>{el.querySelector('.tap')?.classList.add('on');el.onclick=end},fast?300:700);
+    popEnd=end;setTimeout(()=>{el.querySelector('.tap')?.classList.add('on');el.onclick=end},fast?300:700);
     setTimeout(end,RM?1500:fast?1900:7000);
   });
 }
@@ -1446,7 +1455,7 @@ function compShow(o){
     el.querySelectorAll('.ring').forEach(x=>x.classList.add('go'));flash('rgba(255,235,255,.9)');burst('C',innerWidth/2,ty+H/2,130);
     setTimeout(()=>burst('C',innerWidth/2,ty+H*.3),450);
     el.querySelector('.info').classList.add('on');
-    tilt(hc.querySelector('.card'),20);
+    tilt(hc.querySelector('.card'),30);
     let done=false;
     const end=async()=>{if(done)return;done=true;el.onclick=null;
       await hc.animate([{opacity:1,transform:'perspective(1000px) scale(1)'},{opacity:0,transform:'perspective(1000px) scale(.9)'}],{duration:RM?10:300,fill:'forwards'}).finished;
@@ -1465,14 +1474,17 @@ function kojo(o,fast){
     const n=o.c.n,cs=colors(n),el=$('kojo');el.style.setProperty('--c',cs[0]);
     const L=['言いたいことがあるんだよ！',`やっぱり${CALL[n]||n}はかわいいよ！`,'好き好き大好き やっぱ好き！','やっと見つけたお姫様','俺が生まれてきた理由','それはお前に出会うため','俺と一緒に人生歩もう','世界で一番 愛してる','ア・イ・シ・テ・ル！'];
     el.innerHTML=`<div class="hd">♛ GACHIKOI CALL</div><div class="tap">TAP TO SKIP</div>`;el.classList.add('on');
-    let skip=false,done=false;el.onclick=()=>{skip=true;end()};
+    // タップすると途中のセリフを飛ばして、最後の「ア・イ・シ・テ・ル！」へ（決めのセリフは必ず見せる）
+    let skip=false,done=false;el.onclick=()=>{if(skip)return;skip=true;el.onclick=null;el.querySelector('.tap')?.remove()};
     const end=()=>{if(done)return;done=true;el.onclick=null;el.classList.remove('on');el.innerHTML='';res()};
     const step=RM?40:fast?220:560;
-    for(let i=0;i<L.length&&!skip;i++){
+    for(let i=0;i<L.length;i++){
+      if(skip&&i<L.length-1)continue;
       el.querySelectorAll('.ln').forEach((x,k,a)=>{x.classList.add('old');if(a.length-k>3)x.remove()});
       const d=document.createElement('div');d.className='ln'+(i===L.length-1?' fin':'');d.textContent=L[i];el.appendChild(d);
       if(i===L.length-1){el.querySelectorAll('.ln.old').forEach(x=>x.remove());flash('rgba(255,200,230,.8)');burstHearts(cs);burst('C');setTimeout(()=>burstHearts(cs),500)}
-      await wait(i===L.length-1?(fast?1100:2600):step);
+      if(i===L.length-1)await wait(skip?1400:fast?1100:2600);
+      else{const t=Date.now();while(!skip&&Date.now()-t<step)await wait(30)}
     }
     end();
   });
@@ -1486,7 +1498,7 @@ async function penlight(o,fast,hide){
   await wait(fast?1000:T?3000:2000);el.classList.remove('on');
 }
 function zoom(o,act=''){const z=$('zoom');z.innerHTML=`<div class="zc">${cardHTML(cur&&!cur.finShown?{...o,fin:''}:o)}</div>${act}<p>なぞるとカードが傾きます・タップでとじる</p>`;z.classList.add('on');
-  const card=z.querySelector('.card');tilt(card,22);z.onclick=e=>{if(e.target===z||e.target.tagName==='P')z.classList.remove('on')};card.onclick=()=>z.classList.remove('on')}
+  const card=z.querySelector('.card');tilt(card,32);z.onclick=e=>{if(e.target===z||e.target.tagName==='P')z.classList.remove('on')};card.onclick=()=>z.classList.remove('on')}
 /* ---------- オリジナルグループ ---------- */
 const CMAP={};CARDS.forEach(c=>CMAP[c.id]=c);SPC.forEach(c=>CMAP[c.id]=c);
 const RS={N:10,R:20,SR:35,SSR:60,UR:100,C:150},FM={'':1,S:1.2,R:1.5};
