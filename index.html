@@ -349,6 +349,13 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
 .card.lux .art{inset:5.2cqw}
 .card.lux .rar{left:8.4cqw;top:8.4cqw}.card.lux .bd{right:8.4cqw;top:8.4cqw}
 .card.lux .plate{left:8cqw;right:8cqw;bottom:8cqw;padding-top:5.4cqw}
+/* イラストのあるカードは、プレートを小さく・薄く・下に寄せて顔を見せる */
+.card.has-art .plate{left:5cqw;right:5cqw;bottom:4.5cqw;padding:2.6cqw 3.8cqw 2.4cqw;border-radius:3.8cqw;background:rgba(255,255,255,.74)}
+.card.has-art.lux .plate{left:7cqw;right:7cqw;bottom:6.5cqw;padding-top:4cqw}
+.card.has-art .song{font-size:4.6cqw;-webkit-line-clamp:1}
+.card.has-art .nm{font-size:8.4cqw;margin-top:.6cqw}
+.card.has-art .gp{margin-top:1.4cqw;padding-top:1.3cqw;font-size:3.6cqw}
+.card.has-art .tab{font-size:3.6cqw;padding:1.2cqw 3cqw 1.2cqw 3.4cqw}
 .card .bevel{position:absolute;inset:1.6cqw;border-radius:8px;border:.5cqw solid rgba(255,255,255,.85);box-shadow:inset 0 0 0 .5cqw rgba(120,70,20,.12);pointer-events:none;z-index:1}
 .card .orn{position:absolute;width:15cqw;height:15cqw;z-index:3;color:#fffaf0;pointer-events:none}
 .card .orn svg{display:block;width:100%;height:100%}

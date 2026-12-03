@@ -55,7 +55,7 @@ window.ART={
 "img/art/nj/村山結香/murayama_yuuka.webp"
 ],
 "nj|江角怜音": [
-"img/art/nj/江角怜音/esumi_renon.webp"
+"img/art/nj/江角怜音/レノン.webp"
 ],
 "nj|藤沢莉子": [
 "img/art/nj/藤沢莉子/fujisawa_riko.webp"
