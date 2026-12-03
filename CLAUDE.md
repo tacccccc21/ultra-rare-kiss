@@ -48,7 +48,7 @@
 
 - `img/cards/グループid/メンバー名/` … オーナーが入れる元の絵（ファイル名は自由。勝手に名前を変えない）
 - `img/art/` … `tools/art.py` が作る、カード用に小さくした WebP（720×1008）と一覧 `art.js`。**手で編集しない**
-- 絵を足したら `python3 tools/art.py` を実行して作り直す（Pillow が必要）。人物の頭のてっぺんが高さの22%に来るよう、自動で上下にずらしている（`TOP` / `MAXSHIFT`）
+- 絵を足したら `python3 tools/art.py` を実行して作り直す（Pillow と `opencv-python-headless<4.11` が必要）。顔検出（YuNet、`tools/face_detection_yunet_2023mar.onnx`）で、全員の**顔の幅・位置をそろえる**（`FACE_W` / `FACE_Y`、拡大縮小は `SCALE` の範囲まで）。顔が見つからない絵は、頭のてっぺんを高さの22%にそろえるだけ（`TOP` / `MAXSHIFT`）
 - 重なり順：背景・放射光 → 加工の箔・CRの砂 → **イラスト（z-index:3）** → 王冠。`.has-art .art` は `isolation:isolate` で、プレート・レア・NEW などの文字は必ずその上。UR・CRのホロは絵の上にかかるので `.has-art` では薄くしている
 
 ## 曲データ（`RAW`）
