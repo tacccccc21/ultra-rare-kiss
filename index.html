@@ -61,7 +61,6 @@ header{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
 .pack::after{content:"";position:absolute;inset:0;background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.6),transparent 40%),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) 0 0/300% 100%;animation:sweep 3s linear infinite;mix-blend-mode:soft-light;pointer-events:none}
 @keyframes sweep{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
 .pack .face{position:absolute;left:13%;right:13%;top:31%;bottom:31%;border-radius:5cqw;background:rgba(255,255,255,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:.6cqw solid rgba(255,255,255,.95);box-shadow:0 3cqw 8cqw -3cqw rgba(120,40,90,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.pack .vol{font:600 4.4cqw var(--serif);letter-spacing:.32em;color:#c9508a}
 .pack .mk{font:800 16cqw/1 system-ui,sans-serif;margin:3cqw 0 2.4cqw;letter-spacing:.08em}
 .pack .mk i{font-style:normal}.mk .p{color:#ff5fa2}.mk .m{color:#38b6f0}.mk .y{color:#ffc21a}
 .pack .tt{font:600 6.4cqw/1 var(--serif);color:#2a1630;letter-spacing:.2em}
@@ -75,7 +74,29 @@ header{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
 .pack.pk-nm{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.22) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#eefaff,transparent 60%),linear-gradient(160deg,#c6ecff 0%,#8fd3f7 45%,#b3e3ff 75%,#e8f8ff 100%);box-shadow:0 0 0 .7cqw rgba(255,255,255,.95) inset,0 0 0 1.4cqw rgba(255,255,255,.35) inset,0 30px 60px -26px rgba(56,182,240,.8),0 0 80px rgba(120,200,255,.28)}
 .pack.pk-nj{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.24) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#fffbe6,transparent 60%),linear-gradient(160deg,#fff0a6 0%,#ffd95a 45%,#ffe58a 75%,#fff8d8 100%);box-shadow:0 0 0 .7cqw rgba(255,255,255,.95) inset,0 0 0 1.4cqw rgba(255,255,255,.35) inset,0 30px 60px -26px rgba(255,194,26,.8),0 0 80px rgba(255,214,90,.28)}
 .pack .mk.one{font-size:24cqw;margin:1cqw 0 1.6cqw}
-.pack.pk-el .vol{color:#e0457f}.pack.pk-nm .vol{color:#2a8fc4}.pack.pk-nj .vol{color:#c48a00}
+.pack.pk-el .tt{color:#c42d68}.pack.pk-nm .tt{color:#1d6f9f}.pack.pk-nj .tt{color:#9a6a00}
+/* ===== パックごとの固有デザイン =====
+   全体：3色のリボン／=LOVE：ハート柄＋アーチ窓／≠ME：星柄＋斜めの線（≠）＋カット窓／≒JOY：水玉＋放射光＋2つの点（≒）＋丸窓
+   ※ 柄は background だけで描く（スタックで重くならないように、filter・blendは使わない） */
+.pack:not(.pk-el):not(.pk-nm):not(.pk-nj):not(.pk-cp){background:
+ linear-gradient(118deg,transparent 0 30%,rgba(255,95,162,.42) 30% 37%,transparent 37% 39.5%,rgba(56,182,240,.42) 39.5% 46.5%,transparent 46.5% 49%,rgba(255,194,26,.48) 49% 56%,transparent 56%),
+ repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.22) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#ffe2ee,transparent 60%),radial-gradient(90% 60% at 90% 90%,#fff0c2,transparent 60%),linear-gradient(160deg,#ffc8df 0%,#f6d4ff 35%,#c9ecff 62%,#d8fff3 80%,#fff1c9 100%)}
+.pack.pk-el{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M11 9.5c-1.8-3-7-2.4-7 1.6 0 3 3.6 5.6 7 7.9 3.4-2.3 7-4.9 7-7.9 0-4-5.2-4.6-7-1.6z' fill='%23fff' fill-opacity='.5'/%3E%3Cpath d='M30 27.5c-1.3-2.1-5-1.7-5 1.1 0 2.1 2.5 3.9 5 5.5 2.5-1.6 5-3.4 5-5.5 0-2.8-3.7-3.2-5-1.1z' fill='%23fff' fill-opacity='.32'/%3E%3C/svg%3E") 0 0/14cqw 14cqw,
+ radial-gradient(120% 70% at 20% 10%,#fff0f6,transparent 60%),linear-gradient(160deg,#ffc6de 0%,#ff9cc6 45%,#ffb8d6 75%,#ffe6f0 100%)}
+.pack.pk-el .face{border-radius:40cqw 40cqw 5cqw 5cqw;top:27%}
+.pack.pk-nm{background:
+ linear-gradient(62deg,transparent 0 47%,rgba(255,255,255,.4) 47% 53%,transparent 53%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M10 3l1.6 5.4L17 10l-5.4 1.6L10 17l-1.6-5.4L3 10l5.4-1.6z' fill='%23fff' fill-opacity='.6'/%3E%3Cpath d='M29 24l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23fff' fill-opacity='.45'/%3E%3C/svg%3E") 0 0/16cqw 16cqw,
+ repeating-linear-gradient(62deg,rgba(255,255,255,0) 0 5cqw,rgba(255,255,255,.16) 5cqw 5.5cqw),
+ radial-gradient(120% 70% at 20% 10%,#eefaff,transparent 60%),linear-gradient(160deg,#c6ecff 0%,#8fd3f7 45%,#b3e3ff 75%,#e8f8ff 100%)}
+.pack.pk-nm .face{border-radius:0;clip-path:polygon(7cqw 0,calc(100% - 7cqw) 0,100% 7cqw,100% calc(100% - 7cqw),calc(100% - 7cqw) 100%,7cqw 100%,0 calc(100% - 7cqw),0 7cqw)}
+.pack.pk-nj{background:
+ radial-gradient(circle at 18% 17%,rgba(255,255,255,.75) 0 6cqw,transparent 6.4cqw),radial-gradient(circle at 82% 83%,rgba(255,255,255,.75) 0 6cqw,transparent 6.4cqw),
+ radial-gradient(circle,rgba(255,255,255,.5) 0 1.3cqw,transparent 1.6cqw) 0 0/9cqw 9cqw,
+ repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.26) 0 7deg,transparent 7deg 18deg),
+ radial-gradient(120% 70% at 20% 10%,#fffbe6,transparent 60%),linear-gradient(160deg,#fff0a6 0%,#ffd95a 45%,#ffe58a 75%,#fff8d8 100%)}
+.pack.pk-nj .face{border-radius:50%;left:11%;right:11%;top:calc(50% - 39cqw);bottom:auto;aspect-ratio:1}
 /* ホームのパック選択（左右スワイプ） */
 .pkcar{--pw:min(40vw,165px,24vh);flex:none;position:relative;width:100%;max-width:420px;height:calc(var(--pw)*1.72);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pkslot{position:absolute;left:50%;top:0;width:var(--pw);margin-left:calc(var(--pw)/-2);cursor:pointer;will-change:translate,scale,opacity}
@@ -538,6 +559,18 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 .hero .hnm{font:900 clamp(22px,6.6vw,32px)/1.2 var(--maru);letter-spacing:.06em;text-shadow:0 0 18px var(--c1),0 2px 10px rgba(0,0,0,.6)}
 .hero .tap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:700 12px var(--serif);letter-spacing:.2em;color:var(--sub);opacity:0;transition:opacity .3s}
 .hero .tap.on{opacity:1}
+.hero .cpk{position:fixed;container-type:inline-size;pointer-events:none}
+.pack.pk-cp{background:
+ radial-gradient(circle,rgba(255,255,255,.95) 0 .5cqw,transparent .9cqw) 0 0/7cqw 8cqw,
+ radial-gradient(circle,rgba(255,246,190,.9) 0 .45cqw,transparent .8cqw) 3.5cqw 4cqw/9cqw 7cqw,
+ repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.3) 3cqw 3.5cqw),
+ linear-gradient(135deg,#ff9cc6,#ffe28a 22%,#9ff0d8 42%,#9cc8ff 62%,#d6a8ff 82%,#ff9cc6);
+ box-shadow:0 0 0 .9cqw #ffe08a inset,0 0 0 1.7cqw rgba(255,255,255,.75) inset}
+.pack.pk-cp .face{top:27%;bottom:27%;border:.8cqw solid #ffe08a}
+.pack.pk-cp .cpcr{font:normal 13cqw/1 system-ui;color:#f2b72e;text-shadow:0 0 3cqw rgba(255,210,90,.8)}
+.pack.pk-cp .mk{font-size:10cqw;margin:1.6cqw 0 2cqw}
+.pack.pk-cp .tt{color:#7a4bc4;font-size:7.2cqw;letter-spacing:.16em}
+.pack.pk-cp .sm{color:#c48a00}
 .hero .ctl{position:absolute;left:0;right:0;text-align:center;opacity:0;transform:scale(.7);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 .hero .ctl.on{opacity:1;transform:none}
 .hero .ctl small{display:block;font:700 12px var(--maru);letter-spacing:.08em;color:#fff;opacity:.85;margin-bottom:4px}
@@ -1028,8 +1061,8 @@ function renderHome(){
 let cur=null,revealing=false;const flipping=new Set();
 function flash(c){const f=$('flash');f.style.setProperty('--fc',c);f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 const packFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return g
-  ?`<div class="face"><span class="vol">Vol. 01</span><span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="tt">${g.name}</span><span class="sm">MEMBER CARD</span></div>`
-  :`<div class="face"><span class="vol">Vol. 01</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div>`};
+  ?`<div class="face"><span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="tt">${g.name}</span><span class="sm">MEMBER CARD</span></div>`
+  :`<div class="face"><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div>`};
 const packHTML=pk=>`<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i>${packFace(pk)}<i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i>`;
 function start(n){
   const pk=PACKS.some(x=>x.id===st.pack)?st.pack:'all',pb=st.pity;const out=draw(n,pk);
@@ -1140,7 +1173,7 @@ async function flipOne(i,fast){
     const r=b.getBoundingClientRect();flash(o.c.r==='C'?'rgba(240,210,255,.75)':'rgba(255,215,120,.75)');burst(o.c.r,r.left+r.width/2,r.top+r.height/2);await wait(700)}
   // 最推しのC：めくる前に口上→ペンライト、そのあとめくってズームアップ
   const pre=o.c.r==='C'&&o.top1;
-  if(pre){const r0=cur.run;showQ=showQ.then(async()=>{if(cur?.run!==r0)return;await swipeDone();await kojo(o,fast);await penlight(o,fast,true)});await showQ}
+  if(pre){const r0=cur.run;o.kojoShown=true;showQ=showQ.then(async()=>{if(cur?.run!==r0)return;await swipeDone();await kojo(o,false);await penlight(o,fast,true)});await showQ} // 口上はスキップ中でも通常の速さで出す
   b.classList.add('open');b.setAttribute('aria-label',`${o.c.r} ${o.c.n}『${o.c.s}』`);cur.opened++;
   if(o.c.r==='SSR'&&!fast){const r=b.getBoundingClientRect();setTimeout(()=>burst('S',r.left+r.width/2,r.top+r.height/2),300)}
   b.dataset.t=Date.now();setTimeout(()=>b.classList.add('settled'),750);
@@ -1207,6 +1240,9 @@ async function wrapUp(C){
   const all=C.all||C.out,cnt=f=>all.filter(f).length;
   const sh=cnt(o=>o.fin==='S'),ry=cnt(o=>o.fin==='R'),nw=cnt(o=>!o.before),top=cnt(o=>isTop(o.c.r)),os=cnt(o=>o.oshi);
   C.finShown=true;setPity('pityShow',st.pity);const got=compAward();st.pending=null;save();
+  // 100連を「結果まで飛ばす」で飛ばした最推しのCも、ガチ恋口上だけは出す
+  for(const o of all){if(o.c.r!=='C'||!o.top1||o.kojoShown||cur!==C)continue;o.kojoShown=true;await kojo(o,false);await penlight(o,false,true)}
+  if(cur!==C)return;
   if(C.all)showList100(C);
   $('sbar').innerHTML='';
   // コンプ特典：結果がそろったあとに1枚ずつ特別演出
@@ -1273,26 +1309,37 @@ function hero(o,slot,fast){
     setTimeout(end,RM?1500:fast?1900:7000);
   });
 }
-// コンプ特典の演出：「COMPLETE!」→ カードが回りながら登場（最初からロイヤル）
+// コンプ特典の演出：「COMPLETE!」→ 特別パックが出る → タップで開封 → カードが回りながら飛び出す（最初からロイヤル）
+const cpPackHTML=()=>`<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i><div class="face"><span class="cpcr">♛</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">COMPLETE</span><span class="sm">BONUS PACK</span></div><i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:12%;top:22%;font-size:5cqw">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i>`;
 function compShow(o){
   return new Promise(async res=>{
     const el=$('hero'),cs=colors(o.c.n);el.style.setProperty('--c1',cs[0]);
     const W=Math.min(innerWidth*.66,300,(innerHeight-320)/1.4),H=W*1.4,tx=(innerWidth-W)/2,ty=Math.max(90,innerHeight*.46-H/2);
+    const PW=W*.8,PH=PW*1.72,px=(innerWidth-PW)/2,py=ty+(H-PH)/2;
     el.innerHTML=`<i class="rays"></i><i class="rays2"></i><i class="ring"></i><i class="ring r2"></i>
       <div class="ctl" style="top:${Math.max(14,ty-80)}px"><small>${esc(o.c.n)}のカードを全種そろえた！</small><b>COMPLETE!</b></div>
+      <div class="cpk" id="cpk" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px"><div class="spack front aC cp" style="--k:0"><div class="pack top pk-cp">${cpPackHTML()}</div><div class="pack bod pk-cp">${cpPackHTML()}</div></div></div>
       <div class="hc" id="hc" style="left:${tx}px;top:${ty}px;width:${W}px;height:${H}px;opacity:0">${cardHTML(o)}</div>
       <div class="info" style="top:${ty+H+18}px"><span class="hlab">♛ MEMBER COMPLETE</span><div class="hsong">『${esc(o.c.s)}』</div><div class="hnm">${esc(o.c.n)}</div><div class="hsub">コンプ特典・カード一覧に追加しました</div></div>
-      <div class="tap">TAP TO CONTINUE</div>`;
+      <div class="tap" id="cptap">TAP TO OPEN</div>`;
     el.classList.add('on');flash('rgba(255,240,210,.8)');burstHearts(cs);
     el.querySelector('.rays').classList.add('on');el.querySelector('.rays2').classList.add('on');
+    const cpk=$('cpk'),sp=cpk.querySelector('.spack'),hc=$('hc'),tap=$('cptap');
+    cpk.animate([{transform:'translateY(40px) scale(.6)',opacity:0},{transform:'translateY(-8px) scale(1.04)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:RM?10:700,easing:'cubic-bezier(.2,.9,.3,1)'});
     await wait(80);el.querySelector('.ctl').classList.add('on');
-    await wait(1100);
-    const hc=$('hc');
-    const a=hc.animate([
-      {transform:'perspective(1000px) translate(0,60px) scale(.15) rotateY(0deg)',opacity:0},
+    await wait(600);tap.classList.add('on');
+    // タップで開封（放っておいても少しすると開く）
+    await new Promise(r=>{let d=false;const go=()=>{if(d)return;d=true;el.onclick=null;r()};el.onclick=go;setTimeout(go,RM?800:8000)});
+    tap.classList.remove('on');
+    sp.classList.add('wob');await wait(380);sp.classList.remove('wob');
+    sp.classList.add('open');flash('rgba(255,245,230,.95)');burst('C',innerWidth/2,py+PH*.2,140);
+    await wait(260);
+    cpk.animate([{opacity:1},{opacity:0,transform:'translateY(30px) scale(.94)'}],{duration:RM?10:500,delay:RM?0:250,fill:'forwards',easing:'ease-in'});
+    await hc.animate([
+      {transform:'perspective(1000px) translate(0,50px) scale(.3) rotateY(0deg)',opacity:0},
+      {opacity:1,offset:.18},
       {transform:'perspective(1000px) translate(0,-14px) scale(1.15) rotateY(700deg)',opacity:1,offset:.75},
-      {transform:'perspective(1000px) translate(0,0) scale(1) rotateY(720deg)',opacity:1}],{duration:RM?10:1300,easing:'cubic-bezier(.25,.8,.25,1)',fill:'forwards'});
-    await a.finished;
+      {transform:'perspective(1000px) translate(0,0) scale(1) rotateY(720deg)',opacity:1}],{duration:RM?10:1300,easing:'cubic-bezier(.25,.8,.25,1)',fill:'forwards'}).finished;
     hc.classList.add('lit');
     el.querySelectorAll('.ring').forEach(x=>x.classList.add('go'));flash('rgba(255,235,255,.9)');burst('C',innerWidth/2,ty+H/2,130);
     setTimeout(()=>burst('C',innerWidth/2,ty+H*.3),450);
@@ -1302,7 +1349,7 @@ function compShow(o){
     const end=async()=>{if(done)return;done=true;el.onclick=null;
       await hc.animate([{opacity:1,transform:'perspective(1000px) scale(1)'},{opacity:0,transform:'perspective(1000px) scale(.9)'}],{duration:RM?10:300,fill:'forwards'}).finished;
       el.classList.remove('on');el.innerHTML='';res()};
-    setTimeout(()=>{el.querySelector('.tap')?.classList.add('on');el.onclick=end},700);
+    setTimeout(()=>{tap.textContent='TAP TO CONTINUE';tap.classList.add('on');el.onclick=end},700);
     setTimeout(end,RM?1500:9000);
   });
 }
