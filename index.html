@@ -313,7 +313,7 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
 /* 加工の箔（z-index:2）・センターレアの砂（z-index:1）は絵の後ろ＝背景側だけに出す（顔にかからないように） */
 .card.has-art .art{isolation:isolate}
 .card.has-art .art .crown{top:12cqw} /* 絵を上にずらした分、王冠も頭の上へ */
-.card.has-art .holo{opacity:.18} /* UR・CRのホロは絵の上にかかるので控えめに（顔の色が変わらないように） */ /* 絵の部分の重なりを中で完結させる（プレート・レア・NEWなどの文字が必ず上） */
+.card.has-art .holo{display:none} /* UR・CRのホロは絵の上にかかって顔の色が変わるので、絵の後ろ（.art::after）に出す */ /* 絵の部分の重なりを中で完結させる（プレート・レア・NEWなどの文字が必ず上） */
 .art .spark{position:absolute;inset:0;color:#fff;font-style:normal}
 .art .spark::before{content:"✦";position:absolute;left:12%;top:42%;font-size:8cqw;opacity:.85;text-shadow:0 0 6px #fff}
 .art .spark::after{content:"✦";position:absolute;right:16%;top:14%;font-size:5cqw;opacity:.85;text-shadow:0 0 6px #fff}
@@ -341,6 +341,9 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
  background:linear-gradient(115deg,transparent 20%,#ff8ab6 35%,#ffe36e 45%,#7ee8de 55%,#9bb8ff 65%,transparent 80%);background-size:250% 250%;animation:holo 4s ease-in-out infinite alternate}
 .card.r-C{animation:none}
 @keyframes holo{from{background-position:0% 0%}to{background-position:100% 100%}}
+.card.has-art.r-UR .art::after,.card.has-art.r-C .art::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.55;
+ background:linear-gradient(115deg,transparent 20%,#ff8ab6 35%,#ffe36e 45%,#7ee8de 55%,#9bb8ff 65%,transparent 80%);background-size:250% 250%;animation:holo 4s ease-in-out infinite alternate}
+.slot:not(.settled) .card.has-art .art::after,.mc .card.has-art .art::after,.grid.n100 .card.has-art .art::after{display:none}
 .card.oshi{box-shadow:0 0 0 2px #ff6fa3,0 0 18px rgba(255,111,163,.8),0 10px 22px -10px rgba(0,0,0,.8)}
 .grid.n10 .card .song{-webkit-line-clamp:1}
 .phase{padding-left:8px;padding-right:8px;overflow-x:hidden}
@@ -480,9 +483,13 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
 .card.fin-R .art .fin b:nth-child(7){left:56%;top:66%;animation-delay:-1.3s;animation-duration:1.25s;width:13cqw}
 @keyframes twk{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .card.fin-R .shine{mix-blend-mode:overlay;background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.95),transparent 38%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 46%,transparent 58%) 0 0/260% 100%;animation:sweep2 2.2s linear infinite}
-/* イラストのあるカード：カード全体にかかる光沢（.shine）は絵の上に来るので弱める（ROYALで顔が白くかすむため）。箔そのものは絵の後ろ（.art .fin）で見える */
-.card.has-art .shine{opacity:.35}
-.card.has-art.fin-R .shine{opacity:.28;mix-blend-mode:soft-light}
+/* イラストのあるカード：カード全体の光沢（.shine）は絵の上に来て顔がかすむので、ほぼ消して、
+   代わりに同じ光（指の位置の光＋流れる帯）を絵の後ろ（.art::before、z-index:2＝イラストの3より下）に出す */
+.card.has-art .shine{opacity:.1}
+.card.has-art .art::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
+ background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.8),transparent 45%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 48%,transparent 60%) 0 0/260% 100%;animation:sweep2 2.8s linear infinite}
+.card.has-art.fin-R .art::before{mix-blend-mode:overlay;background:radial-gradient(farthest-corner circle at var(--mx) var(--my),rgba(255,255,255,.95),transparent 38%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 46%,transparent 58%) 0 0/260% 100%;animation-duration:2.2s}
+.slot:not(.settled) .card.has-art .art::before,.mc .card.has-art .art::before,.grid.n100 .card.has-art .art::before{display:none} /* めくる途中・小さいカード・100枚では出さない（ちらつき・重さ対策） */
 .card.fin-R .plate{border-color:transparent;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)) padding-box,linear-gradient(115deg,var(--rb)) border-box}
 .card.fin-R{--nmA:color-mix(in srgb,var(--c1) 70%,#2a0f3a);--nmB:color-mix(in srgb,var(--c2) 70%,#2a0f3a)} /* 名前の文字もメンバーカラー（白などでも読めるよう少し濃く） */
 .card.fin-R .nm{background:linear-gradient(90deg,var(--nmA),#c8961c 50%,var(--nmB));-webkit-background-clip:text;background-clip:text;color:transparent}
