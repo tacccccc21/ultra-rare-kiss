@@ -20,6 +20,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--kaku);overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[role=button][tabindex]:focus{outline:none}
 canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #bgfx{z-index:0}#fgfx{z-index:40}
 /* ===== stage ===== */
@@ -520,32 +521,57 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 .r100{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:100%;max-width:540px;padding-bottom:12px}
 .r100 .pick{display:block}
 /* 100連のBOX */
-.box100{position:relative;width:min(66vw,270px,34vh);aspect-ratio:1.2/1;margin-top:40px;cursor:pointer;container-type:inline-size}
+.box100{position:relative;width:min(66vw,270px,34vh);aspect-ratio:1/1;margin-top:30px;cursor:pointer;container-type:inline-size;perspective:260cqw;outline:none}
 .box100:not(.go){animation:nudge 1.4s ease-in-out infinite}
 .box100.rumble{animation:rumble .08s linear infinite}
-.bxbody{position:absolute;inset:16% 0 0;border-radius:3cqw;overflow:hidden;
- background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),radial-gradient(120% 80% at 20% 0%,#fff6fb,transparent 60%),linear-gradient(160deg,#ffd3e7 0%,#e3d4ff 50%,#c9efff 100%);
- box-shadow:0 0 0 1cqw rgba(255,255,255,.9) inset,0 3cqw 0 -1cqw rgba(160,120,200,.5),0 8cqw 14cqw -6cqw rgba(0,0,0,.8)}
-.bx-el .bxbody{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),linear-gradient(160deg,#ffc6de,#ff9cc6 50%,#ffd6e8)}
-.bx-nm .bxbody{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),linear-gradient(160deg,#c6ecff,#8fd3f7 50%,#d6f2ff)}
-.bx-nj .bxbody{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.24) 4cqw 4.5cqw),linear-gradient(160deg,#fff0a6,#ffd95a 50%,#fff3c4)}
-.bxside{position:absolute;right:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(120,70,150,.18))}
-.bxface{position:absolute;left:11%;right:15%;top:12%;bottom:12%;border-radius:4cqw;background:rgba(255,255,255,.82);border:.6cqw solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2cqw 6cqw -2cqw rgba(120,40,100,.4)}
-.bxface .bxt{font:600 4.2cqw var(--serif);letter-spacing:.3em;color:#c9508a}
-.bxface .mk{font:800 13cqw/1 system-ui,sans-serif;margin:1.6cqw 0 1.2cqw;letter-spacing:.08em}.bxface .mk.one{font-size:16cqw}
+/* 立体のブースターBOX（正面72×52・奥行34、単位はBOX幅のcqw） */
+.bx3{position:absolute;left:14cqw;top:38cqw;width:72cqw;height:52cqw;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-30deg);
+ --a:#ffd3e7;--b:#e3d4ff;--c:#c9efff;--in:#c9b6e6;--ink:#c9508a}
+.bx-el .bx3{--a:#ffc6de;--b:#ff9cc6;--c:#ffd6e8;--in:#e98fb5}
+.bx-nm .bx3{--a:#c6ecff;--b:#8fd3f7;--c:#d6f2ff;--in:#7fb9da}
+.bx-nj .bx3{--a:#fff0a6;--b:#ffd95a;--c:#fff3c4;--in:#e0bc4c}
+.bf{position:absolute;backface-visibility:hidden;border-radius:1cqw}
+.bfr{inset:0;transform:translateZ(17cqw);overflow:hidden;
+ background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.7),transparent 60%),linear-gradient(160deg,var(--a),var(--b) 55%,var(--c));
+ box-shadow:0 0 0 .8cqw rgba(255,255,255,.85) inset}
+.bfr .perf{position:absolute;left:5cqw;right:5cqw;top:9cqw;border-top:.5cqw dashed rgba(255,255,255,.9)}
+.bfr .perf::after{content:'✂ OPEN';position:absolute;right:0;top:.4cqw;font:700 2.4cqw var(--serif);letter-spacing:.2em;color:rgba(255,255,255,.95)}
+.bsd{left:19cqw;width:34cqw;height:52cqw;transform:rotateY(90deg) translateZ(36cqw);
+ background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.08)),linear-gradient(160deg,var(--b),var(--a));box-shadow:0 0 0 .8cqw rgba(255,255,255,.6) inset}
+.bsd::after{content:'100 CARDS';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font:700 3.4cqw var(--serif);letter-spacing:.3em;color:rgba(255,255,255,.95);white-space:nowrap}
+/* 内側（ふたを開けたときに見える面） */
+.bin{backface-visibility:visible;background:linear-gradient(180deg,color-mix(in srgb,var(--in) 70%,#000),var(--in))}
+.bbk{inset:0;transform:translateZ(-17cqw)}
+.blf{left:19cqw;width:34cqw;height:52cqw;transform:rotateY(90deg) translateZ(-36cqw)}
+.bfi{inset:0;transform:translateZ(16.8cqw)}
+.bri{left:19cqw;width:34cqw;height:52cqw;transform:rotateY(90deg) translateZ(35.8cqw)}
+/* 中に並んだパック（2列×5） */
+.bpk{position:absolute;left:3cqw;width:66cqw;height:30cqw;top:5cqw;display:flex;gap:1.4cqw;justify-content:center;transform-style:preserve-3d;transition:translate .7s cubic-bezier(.3,1.3,.5,1)}
+.bpk.r1{transform:translateZ(7cqw)}.bpk.r2{transform:translateZ(-7cqw);transition-delay:.12s}
+.bpk i{width:11.4cqw;height:100%;border-radius:1cqw;background:linear-gradient(180deg,#fff 0 12%,var(--b) 12% 14%,transparent 14%),linear-gradient(160deg,var(--a),var(--b) 60%,var(--c));box-shadow:0 0 0 .4cqw rgba(255,255,255,.8) inset}
+.box100.open .bpk{translate:0 -16cqw}
+/* ふた（奥の辺がちょうつがい） */
+.blid{position:absolute;left:0;top:0;width:72cqw;height:34cqw;transform-origin:50% 0;transform-style:preserve-3d;
+ transform:translateZ(-17cqw) rotateX(90deg);transition:transform .8s cubic-bezier(.35,1.25,.45,1)}
+.blid>*{position:absolute;inset:0;border-radius:1cqw;backface-visibility:hidden}
+.blid .lo{display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(90% 90% at 30% 20%,#fff,transparent 70%),linear-gradient(160deg,#fff,#f1e6ff 60%,var(--c));box-shadow:0 0 0 .8cqw rgba(255,255,255,.9) inset}
+.blid .lo span{font:700 5cqw var(--serif);letter-spacing:.3em;color:var(--ink)}
+.blid .li{transform:rotateX(180deg);background:var(--in)}
+.box100.open .blid{transform:translateZ(-17cqw) rotateX(205deg)}
+.bfr .bxface{position:absolute;left:12cqw;right:12cqw;top:13cqw;bottom:4cqw;border-radius:3cqw;background:rgba(255,255,255,.84);border:.5cqw solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1.5cqw 4cqw -2cqw rgba(120,40,100,.4)}
+.bxface .bxt{font:600 2.8cqw var(--serif);letter-spacing:.3em;color:var(--ink)}
+.bxface .mk{font:800 9cqw/1 system-ui,sans-serif;margin:1cqw 0 .8cqw;letter-spacing:.08em}.bxface .mk.one{font-size:11cqw}
 .bxface .mk i{font-style:normal}
-.bxface .bxn{font:600 4.8cqw/1 var(--serif);color:#2a1630;letter-spacing:.18em}
-.bxface .bxc{margin-top:2.4cqw;font:700 3.6cqw/1 var(--serif);letter-spacing:.24em;color:#fff;background:linear-gradient(90deg,#ff7aa8,#b88bff,#5cc8f0);padding:1.4cqw 3.4cqw;border-radius:99px}
-.box100 .star{position:absolute;color:#fff;font-size:6cqw;font-style:normal;text-shadow:0 0 8px #fff}
-.bxlid{position:absolute;left:-3%;right:-3%;top:4%;height:17%;border-radius:3cqw 3cqw 1.6cqw 1.6cqw;z-index:2;display:flex;align-items:center;justify-content:center;
- background:linear-gradient(180deg,#fff,#f1e6ff 60%,#e2d2ff);box-shadow:0 1.4cqw 0 rgba(150,110,200,.45),0 3cqw 6cqw -2cqw rgba(0,0,0,.5);transform-origin:50% 100%;transition:transform .75s cubic-bezier(.3,1.2,.4,1),opacity .6s .2s}
-.bxlid span{font:700 4cqw var(--serif);letter-spacing:.3em;color:#a07bd8}
-.box100.open .bxlid{transform:translateY(-120%) rotate(-14deg);opacity:0}
-.bxglow{position:absolute;left:-10%;right:-10%;top:-30%;height:80%;z-index:1;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .4s,transform .8s;
+.bxface .bxn{font:600 3.2cqw/1 var(--serif);color:#2a1630;letter-spacing:.18em}
+.bxface .bxc{margin-top:1.6cqw;font:700 2.4cqw/1 var(--serif);letter-spacing:.24em;color:#fff;background:linear-gradient(90deg,#ff7aa8,#b88bff,#5cc8f0);padding:1cqw 2.6cqw;border-radius:99px}
+.box100 .star{position:absolute;color:#fff;font-size:4.5cqw;font-style:normal;text-shadow:0 0 8px #fff}
+.box100 .shd{position:absolute;left:8cqw;right:4cqw;bottom:2cqw;height:14cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none}
+.bxglow{position:absolute;left:0;right:0;top:-6%;height:80%;z-index:1;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .4s,transform .8s;
  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,240,220,.4) 50%,transparent)}
 .box100.gUR .bxglow{opacity:.8;background:radial-gradient(closest-side,rgba(255,240,180,1),rgba(255,200,80,.55) 50%,transparent)}
 .box100.gC .bxglow{opacity:.85;background:radial-gradient(closest-side,#fff,rgba(255,170,215,.6) 35%,rgba(150,240,225,.45) 60%,transparent);animation:hue 1.6s linear infinite}
-.box100.open .bxglow{opacity:1;transform:scale(1.8)}
+.box100.open .bxglow{opacity:1;transform:scale(1.6)}
 .sum{margin:18px 0 0;text-align:center;font:700 13px var(--maru);letter-spacing:.06em;color:var(--sub);min-height:22px}
 .sum b{font:700 20px var(--serif);color:var(--ink);margin:0 2px}
 .sbar{display:flex;gap:10px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
@@ -1108,7 +1134,7 @@ let chaining=false;
 const boxFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return `<div class="bxface"><span class="bxt">BOOSTER BOX</span>${g?`<span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="bxn">${g.name}</span>`:'<span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="bxn">MEMBER CARD</span>'}<span class="bxc">100 CARDS</span></div>`};
 function dealBox(){
   const ph=$('phase');
-  ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="bxglow"></i><div class="bxbody"><i class="bxside"></i>${boxFace(cur.pack)}<i class="star" style="left:7%;top:20%">✦</i><i class="star" style="right:8%;bottom:12%">✦</i></div><div class="bxlid"><span>OPEN ▾</span></div></div>
+  ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="shd"></i><div class="bx3"><div class="bf bin bbk"></div><div class="bf bin blf"></div><div class="bf bin bfi"></div><div class="bf bin bri"></div><div class="bpk r2"><i></i><i></i><i></i><i></i><i></i></div><div class="bpk r1"><i></i><i></i><i></i><i></i><i></i></div><div class="bf bfr"><i class="perf"></i>${boxFace(cur.pack)}<i class="star" style="left:4%;top:30%">✦</i><i class="star" style="right:4%;bottom:10%">✦</i></div><div class="bf bsd"></div><div class="blid"><div class="lo"><span>OPEN</span></div><div class="li"></div></div></div><i class="bxglow"></i></div>
     <p class="count" id="cnt">10パック入り（1パック10枚）</p>`;
   const bx=$('box');bx.onclick=openBox;bx.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBox()}};
   $('sbar').innerHTML=`<p class="tapcue">タップしてBOXを開封！</p><button class="btn glass" id="skip" type="button">結果まで飛ばす</button>`;
