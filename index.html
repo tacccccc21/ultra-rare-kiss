@@ -348,6 +348,18 @@ body.showing .stage *{animation-play-state:paused}
  filter:drop-shadow(0 -.2cqw 0 #fff) drop-shadow(0 .6cqw 0 color-mix(in srgb,var(--gc) 45%,#4a2050)) drop-shadow(0 1.8cqw 1.4cqw rgba(60,10,70,.35))}
 :is(.slot.settled,.zc,.hero .hc.lit) .card.r-C .song{filter:drop-shadow(0 .35cqw 0 rgba(255,255,255,.9)) drop-shadow(0 .9cqw .8cqw rgba(60,10,70,.25))}
 @keyframes cFloat{50%{transform:translateY(-2cqw)}}
+/* ロゴの砂：普段は下に積もっていて、傾けた方向へ流れる（速さがばらばらなので「サーっ」と流れて見える） */
+.card .sand{position:absolute;inset:0;z-index:1;pointer-events:none}
+.card .sand b{position:absolute;font:900 3.6cqw/1 system-ui,sans-serif;rotate:var(--r);text-shadow:0 0 .25cqw #fff,0 0 .25cqw #fff,0 0 .5cqw #fff,0 .4cqw .6cqw rgba(90,30,110,.4);
+ translate:calc(var(--tx,0)*var(--k)*70cqw) calc(var(--ty,0)*var(--k)*110cqw);transition:translate var(--d) cubic-bezier(.2,.75,.25,1),rotate var(--d) ease-out}
+.zc .card .sand b,.hero .card .sand b{rotate:calc(var(--r) + var(--tx,0)*var(--k)*300deg)}
+.mc .card .sand{display:none}
+/* URもほんのり浮かせる（センターレアより控えめ） */
+:is(.slot.settled,.zc,.urp.lit) .card.r-UR .art .sym{opacity:1;translate:calc(-50% + var(--tx,0)*4cqw) calc(var(--ty,0)*4cqw);transition:translate .25s ease-out;
+ filter:drop-shadow(0 .6cqw 0 color-mix(in srgb,var(--gc) 55%,#5a3010)) drop-shadow(0 2.6cqw 2cqw rgba(80,40,10,.35));animation:urFloat 3.6s ease-in-out infinite}
+:is(.slot.settled,.zc,.urp.lit) .card.r-UR .nm{filter:drop-shadow(0 .4cqw 0 color-mix(in srgb,var(--gc) 35%,#6a4020)) drop-shadow(0 1.2cqw 1cqw rgba(80,40,10,.22))}
+:is(.slot.settled,.zc,.urp.lit) .card.r-UR .plate{translate:calc(var(--tx,0)*1.8cqw) calc(var(--ty,0)*1.8cqw);transition:translate .25s ease-out;box-shadow:0 3.5cqw 6cqw -3cqw rgba(80,40,10,.45)}
+@keyframes urFloat{50%{transform:translateY(-1.1cqw)}}
 .card .tab{position:absolute;left:50%;top:0;translate:-50% -58%;white-space:nowrap;font:600 4.4cqw/1 var(--serif);letter-spacing:.2em;padding:1.5cqw 3.6cqw 1.5cqw 4.2cqw;border-radius:99px;color:#fff;box-shadow:0 0 0 .5cqw #fff,0 1.2cqw 3cqw rgba(80,20,60,.25)}
 .card.r-UR .tab{background:linear-gradient(90deg,#e59a3a,#ff8ab6,#e59a3a)}
 .card.r-C .tab{background:linear-gradient(90deg,#ff7aa8,#ffc23a,#3fc7b8,#7b8cff,#c77bff)}
@@ -1013,11 +1025,18 @@ function draw(n,pk){
   save();return out;
 }
 const pad=n=>String(n).padStart(4,'0');
+// センターレアのカードの中の「ロゴの砂」。傾けるとサーっと流れる（位置・速さはカードごとに固定の疑似乱数）
+function sandHTML(c){
+  const gs=c.sp?['=','≠','≒']:[c.g.sym],cols=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fcfa8','#ff8ac0','var(--gc)','var(--gc)'];
+  let h=c.no*9301+49297,rnd=()=>(h=(h*9301+49297)%233280)/233280,out='';
+  for(let i=0;i<52;i++){const dot=i%4===3,k=(.55+rnd()*.9).toFixed(2),d=(.45+rnd()*1.1).toFixed(2);
+    out+=`<b style="left:${(4+rnd()*88).toFixed(1)}%;top:${(57+rnd()*9).toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;color:${cols[Math.floor(rnd()*cols.length)]};font-size:${dot?2.4:(4+rnd()*2.6).toFixed(1)}cqw">${dot?'✦':gs[i%gs.length]}</b>`}
+  return `<i class="sand">${out}</i>`}
 function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
   const top=isTop(c.r);
   return `<div class="card r-${c.r}${top?' lux':''}${o.oshi?' oshi':''}${o.top1?' top1':''}${o.fin?' fin-'+o.fin:''}" style="--c1:${c1};--c2:${c2};--gc:${GC[c.g.id]}">
-  <div class="art">${o.fin?`<i class="fin">${o.fin==='R'?'<b></b>'.repeat(12)+'<i class="rbeam"></i>':'<b></b>'.repeat(3)}</i>`:''}${top?'<i class="sun"></i><i class="glit"></i>':''}<i class="dots"></i><svg class="sym" viewBox="0 0 100 100">${SYM[c.g.id]}</svg>${c.r==='C'?CROWN:''}<i class="spark"></i></div>
+  <div class="art">${o.fin?`<i class="fin">${o.fin==='R'?'<b></b>'.repeat(12)+'<i class="rbeam"></i>':'<b></b>'.repeat(3)}</i>`:''}${top?'<i class="sun"></i><i class="glit"></i>':''}<i class="dots"></i><svg class="sym" viewBox="0 0 100 100">${SYM[c.g.id]}</svg>${c.r==='C'?CROWN+sandHTML(c):''}<i class="spark"></i></div>
   ${top?LUX:''}
   <i class="holo"></i>
   <span class="rar"><b>${c.r}</b>${c.r==='C'?'':`<i>${'★'.repeat(STARS[c.r])}</i>`}</span>
@@ -1484,9 +1503,9 @@ function kojo(o,fast){
   return new Promise(async res=>{
     const n=o.c.n,cs=colors(n),el=$('kojo');el.style.setProperty('--c',cs[0]);
     const L=['言いたいことがあるんだよ！',`やっぱり${CALL[n]||n}はかわいいよ！`,'好き好き大好き やっぱ好き！','やっと見つけたお姫様','俺が生まれてきた理由','それはお前に出会うため','俺と一緒に人生歩もう','世界で一番 愛してる','ア・イ・シ・テ・ル！'];
-    el.innerHTML=`<div class="hd">♛ GACHIKOI CALL</div><div class="tap">TAP TO SKIP</div>`;el.classList.add('on');
-    // タップすると途中のセリフを飛ばして、最後の「ア・イ・シ・テ・ル！」へ（決めのセリフは必ず見せる）
-    let skip=false,done=false;el.onclick=()=>{if(skip)return;skip=true;el.onclick=null;el.querySelector('.tap')?.remove()};
+    el.innerHTML=`<div class="hd">♛ GACHIKOI CALL</div>`;el.classList.add('on');
+    // 口上は飛ばせない（最後まで流す）
+    const skip=false;let done=false;el.onclick=null;
     const end=()=>{if(done)return;done=true;el.onclick=null;el.classList.remove('on');el.innerHTML='';res()};
     const step=RM?40:fast?220:560;
     for(let i=0;i<L.length;i++){
