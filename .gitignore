@@ -1,2 +1,7 @@
 .DS_Store
 .claude/settings.local.json
+# イラストの元の絵（大きいので上げない。ゲームは tools/art.py で作る img/art/ を使う）
+img/cards/**/*.png
+img/cards/**/*.webp
+img/cards/**/*.jpg
+img/cards/**/*.jpeg

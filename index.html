@@ -307,6 +307,12 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
  background:radial-gradient(80% 55% at 50% 28%,rgba(255,255,255,.6),transparent 70%),linear-gradient(165deg,color-mix(in srgb,var(--c1) 62%,#fff8fb),color-mix(in srgb,var(--c2) 55%,#f3ecff) 75%)}
 .art .dots{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.5) 0 .9cqw,transparent 1.2cqw) 0 0/6cqw 6cqw;-webkit-mask:linear-gradient(165deg,#000,transparent 55%);mask:linear-gradient(165deg,#000,transparent 55%);opacity:.8}
 .art .sym{position:absolute;left:50%;top:22cqw;translate:-50% 0;width:58cqw;height:58cqw;fill:var(--gc);stroke:rgba(255,255,255,.95);stroke-width:2.5;paint-order:stroke;opacity:.88}
+/* イラスト：背景・放射光・加工の箔・砂の上、王冠・文字の下。切り抜き（透明）なので後ろのメンバーカラーや箔が見える */
+.art .chara{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:3;pointer-events:none;-webkit-user-drag:none;user-select:none;
+ scale:1.22;transform-origin:50% 6%} /* 少し大きくして、顔がプレートより上に来るように */
+/* 加工の箔（z-index:2）・センターレアの砂（z-index:1）は絵の後ろ＝背景側だけに出す（顔にかからないように） */
+.card.has-art .art{isolation:isolate}
+.card.has-art .holo{opacity:.18} /* UR・CRのホロは絵の上にかかるので控えめに（顔の色が変わらないように） */ /* 絵の部分の重なりを中で完結させる（プレート・レア・NEWなどの文字が必ず上） */
 .art .spark{position:absolute;inset:0;color:#fff;font-style:normal}
 .art .spark::before{content:"✦";position:absolute;left:12%;top:42%;font-size:8cqw;opacity:.85;text-shadow:0 0 6px #fff}
 .art .spark::after{content:"✦";position:absolute;right:16%;top:14%;font-size:5cqw;opacity:.85;text-shadow:0 0 6px #fff}
@@ -612,20 +618,20 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 .bx-nm .bx3{--a:#c6ecff;--b:#8fd3f7;--c:#d6f2ff;--in:#7fb9da}
 .bx-nj .bx3{--a:#fff0a6;--b:#ffd95a;--c:#fff3c4;--in:#e0bc4c}
 .bf{position:absolute;backface-visibility:hidden;border-radius:1cqw}
-.bfr{inset:0;transform:translateZ(17cqw);overflow:hidden;
+.bfr{left:0;right:0;bottom:0;top:9cqw;transform:translateZ(17cqw);overflow:hidden;background-size:72cqw 52cqw!important;background-position:0 -9cqw!important;
  background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.7),transparent 60%),linear-gradient(160deg,var(--a),var(--b) 55%,var(--c));
- box-shadow:0 0 0 .8cqw rgba(255,255,255,.85) inset}
-.bfr .perf{position:absolute;left:5cqw;right:5cqw;top:9cqw;border-top:.5cqw dashed rgba(255,255,255,.9)}
+ box-shadow:.8cqw 0 0 rgba(255,255,255,.85) inset,-.8cqw -.8cqw 0 rgba(255,255,255,.85) inset} /* 上の辺はミシン目なので縁取りなし */
+.bfr .perf{position:absolute;left:0;right:0;top:0;border-top:.5cqw dashed rgba(255,255,255,.9)}
 .bfr .perf::after{content:'✂ OPEN';position:absolute;right:0;top:.4cqw;font:700 2.4cqw var(--serif);letter-spacing:.2em;color:rgba(255,255,255,.95)}
-.bsd{left:19cqw;width:34cqw;height:52cqw;transform:rotateY(90deg) translateZ(36cqw);
+.bsd{left:19cqw;width:34cqw;top:9cqw;height:43cqw;transform:rotateY(90deg) translateZ(36cqw);
  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(0,0,0,.08)),linear-gradient(160deg,var(--b),var(--a));box-shadow:0 0 0 .8cqw rgba(255,255,255,.6) inset}
 .bsd::after{content:'100 CARDS';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font:700 3.4cqw var(--serif);letter-spacing:.3em;color:rgba(255,255,255,.95);white-space:nowrap}
 /* 内側（ふたを開けたときに見える面） */
 .bin{backface-visibility:visible;background:linear-gradient(180deg,color-mix(in srgb,var(--in) 70%,#000),var(--in))}
 .bbk{inset:0;transform:translateZ(-17cqw)}
-.blf{left:19cqw;width:34cqw;height:52cqw;transform:rotateY(90deg) translateZ(-36cqw)}
-.bfi{inset:0;transform:translateZ(16.8cqw)}
-.bri{left:19cqw;width:34cqw;height:52cqw;transform:rotateY(90deg) translateZ(35.8cqw)}
+.blf{left:19cqw;width:34cqw;top:9cqw;height:43cqw;transform:rotateY(90deg) translateZ(-36cqw)}
+.bfi{inset:9cqw 0 0 0;transform:translateZ(16.8cqw)}
+.bri{left:19cqw;width:34cqw;top:9cqw;height:43cqw;transform:rotateY(90deg) translateZ(35.8cqw)}
 /* 中に並んだパック（2列×5） */
 .bpk{position:absolute;left:4cqw;width:64cqw;height:40cqw;top:4cqw;display:flex;gap:2cqw;justify-content:center;transform-style:preserve-3d;transition:translate .7s cubic-bezier(.3,1.3,.5,1);transition-delay:calc(var(--d)*70ms)}
 .bpk{transform:translateZ(var(--z))}
@@ -640,7 +646,17 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 .blid .lo span{font:700 5cqw var(--serif);letter-spacing:.3em;color:var(--ink)}
 .blid .li{transform:rotateX(180deg);background:var(--in)}
 .box100.open .blid{transform:translateZ(-17cqw) rotateX(205deg)}
-.bfr .bxface{position:absolute;left:12cqw;right:12cqw;top:13cqw;bottom:4cqw;border-radius:3cqw;background:rgba(255,255,255,.84);border:.5cqw solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1.5cqw 4cqw -2cqw rgba(120,40,100,.4)}
+/* ミシン目（正面の点線、上から9cqw）から上は、ふたと一緒に持ち上がる。本体の正面・側面・内側はミシン目から下だけ（top:9cqw） */
+.blid>.fl{right:auto;bottom:auto;border-radius:0;transform-style:preserve-3d;backface-visibility:visible}
+.fl>b{position:absolute;inset:0;backface-visibility:hidden}
+.fl>.i{transform:rotateY(180deg);background:var(--in)}
+.blid>.ff{left:0;top:34cqw;width:72cqw;height:9cqw;transform-origin:50% 0;transform:rotateX(-90deg)} /* 正面の帯：ふたの手前の辺から下へ */
+.ff>.o{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.7),transparent 60%),linear-gradient(160deg,var(--a),var(--b) 55%,var(--c));
+ background-size:72cqw 52cqw;background-position:0 0;box-shadow:.8cqw .8cqw 0 rgba(255,255,255,.85) inset,-.8cqw 0 0 rgba(255,255,255,.85) inset}
+.blid>.fr{left:72cqw;top:0;width:9cqw;height:34cqw;transform-origin:0 50%;transform:rotateY(90deg)} /* 右側面の帯 */
+.blid>.fL{left:-9cqw;top:0;width:9cqw;height:34cqw;transform-origin:100% 50%;transform:rotateY(-90deg)} /* 左側面の帯 */
+.fr>.o,.fL>.o{background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.28)),linear-gradient(160deg,var(--b),var(--a));box-shadow:0 0 0 .8cqw rgba(255,255,255,.6) inset}
+.bfr .bxface{position:absolute;left:12cqw;right:12cqw;top:4cqw;bottom:4cqw;border-radius:3cqw;background:rgba(255,255,255,.84);border:.5cqw solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 1.5cqw 4cqw -2cqw rgba(120,40,100,.4)}
 .bxface .bxt{font:600 2.8cqw var(--serif);letter-spacing:.3em;color:var(--ink)}
 .bxface .mk{font:800 9cqw/1 system-ui,sans-serif;margin:1cqw 0 .8cqw;letter-spacing:.08em}.bxface .mk.one{font-size:11cqw}
 .bxface .mk i{font-style:normal}
@@ -846,6 +862,7 @@ ul.rules li{margin:5px 0}
   <div class="pfoot"><button class="btn glass" id="resetOwn" type="button">所持記録をリセット</button><button class="btn gold" data-close type="button">とじる</button></div>
 </div></div>
 
+<script src="img/art/art.js"></script>
 <script>
 {
 // 書式: 曲名|センター|参加メンバー(空=全員)|不参加|メモ（人気順）
@@ -1083,8 +1100,12 @@ function one(force,pool=MEMS){let c;if(st.pity+1>=PITY){const hc=pool.filter(m=>
 function draw(n,pk){
   const pool=poolOf(pk),out=[];for(let i=0;i<n;i++)out.push({c:one(n>=10&&i%10===9&&!out.slice(i-9).some(o=>isHigh(o.c.r)),pool)}); // 10枚ごとにSSR以上1枚保証
   out.forEach(o=>{o.fin=rollFin(o.c.r);const key=o.c.id+(o.fin?'|'+o.fin:'');o.before=st.own[key]||0;st.own[key]=o.before+1;o.cnt=st.own[key];o.oshi=st.oshi[o.c.g.id]===o.c.n;o.top1=o.oshi&&st.top===o.c.n;const q=Math.random();o.promo=isTop(o.c.r)&&q<.2;o.stealth=isTop(o.c.r)&&q>=.2&&q<.3});
-  save();return out;
+  save();preArt(out);return out;
 }
+/* イラスト（img/art/。tools/art.py で作る）。メンバーに絵があれば、ロゴの代わりにカードにはめる。同じカードはいつも同じ絵（曲名で選ぶ） */
+const ART=window.ART||{};
+function artOf(c){const a=ART[c.g.id+'|'+c.n];if(!a||!a.length)return '';let h=0;for(const ch of c.s)h=(h*31+ch.charCodeAt(0))|0;return a[Math.abs(h)%a.length]}
+const preArt=out=>out.forEach(o=>{const u=artOf(o.c);if(u)new Image().src=u}); // めくったときに絵が遅れて出ないよう、引いた時点で読み込んでおく
 const pad=n=>String(n).padStart(4,'0');
 // センターレアのカードの中の砂（グループごとにハート・ダイヤ・王冠）。傾けるとサーっと流れる（位置・速さはカードごとに固定の疑似乱数）
 // 砂の形（図形で描くので、3種類とも同じ大きさにそろう）
@@ -1106,9 +1127,9 @@ function sandHTML(c){
   return `<i class="sand">${out}</i>`}
 function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
-  const top=isTop(c.r);
-  return `<div class="card r-${c.r}${top?' lux':''}${o.oshi?' oshi':''}${o.top1?' top1':''}${o.fin?' fin-'+o.fin:''}" style="--c1:${c1};--c2:${c2};--gc:${GC[c.g.id]}">
-  <div class="art">${o.fin?`<i class="fin">${o.fin==='R'?'<b></b>'.repeat(12)+(o.mini?'':'<i class="rbeam"></i>'):'<b></b>'.repeat(3)}</i>`:''}${top?'<i class="sun"></i><i class="glit"></i>':''}<i class="dots"></i><svg class="sym" viewBox="0 0 100 100">${SYM[c.g.id]}</svg>${c.r==='C'?CROWN+(o.mini?'':sandHTML(c)):''}<i class="spark"></i></div>
+  const top=isTop(c.r),art=artOf(c);
+  return `<div class="card r-${c.r}${top?' lux':''}${art?' has-art':''}${o.oshi?' oshi':''}${o.top1?' top1':''}${o.fin?' fin-'+o.fin:''}" style="--c1:${c1};--c2:${c2};--gc:${GC[c.g.id]}">
+  <div class="art">${o.fin?`<i class="fin">${o.fin==='R'?'<b></b>'.repeat(12)+(o.mini?'':'<i class="rbeam"></i>'):'<b></b>'.repeat(3)}</i>`:''}${top?'<i class="sun"></i><i class="glit"></i>':''}<i class="dots"></i>${art?`<img class="chara" src="${art}" alt="" loading="lazy" decoding="async" draggable="false">`:`<svg class="sym" viewBox="0 0 100 100">${SYM[c.g.id]}</svg>`}${c.r==='C'?CROWN+(o.mini?'':sandHTML(c)):''}<i class="spark"></i></div>
   ${top?LUX:''}
   ${o.mini?'':'<i class="holo"></i>'}
   <span class="rar"><b>${RN(c.r)}</b>${c.r==='C'?'':`<i>${'★'.repeat(STARS[c.r])}</i>`}</span>
@@ -1244,7 +1265,7 @@ function openShow(n,pk,pb,out,pg=0){
 // 開封の途中で閉じた／リロードした分を、パックを開けるところから再開する
 function resumePending(){const p=st.pending;if(!p||!Array.isArray(p.out))return false;
   const out=p.out.map(x=>({...x,c:CMAP[x.k]})).filter(o=>o.c);if(!out.length){st.pending=null;save();return false}
-  openShow(p.n,PACKS.some(x=>x.id===p.pack)?p.pack:'all',typeof p.pb==='number'?p.pb:st.pity,out,p.n===100&&out.length===100?Math.min(9,p.pg|0):0);return true}
+  preArt(out);openShow(p.n,PACKS.some(x=>x.id===p.pack)?p.pack:'all',typeof p.pb==='number'?p.pb:st.pity,out,p.n===100&&out.length===100?Math.min(9,p.pg|0):0);return true}
 const aura=o=>isTop(o.c.r)&&!o.promo&&!o.stealth?o.c.r:''; // パックの予告（UR・Cだけ）
 const backAura=o=>o.c.r==='SSR'?'SSR':aura(o); // カード裏のオーラ（SSRはやわらかいピンク）
 let chaining=false;
@@ -1252,7 +1273,7 @@ let chaining=false;
 const boxFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return `<div class="bxface"><span class="bxt">BOOSTER BOX</span>${g?`<span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="bxn">${g.name}</span>`:'<span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="bxn">MEMBER CARD</span>'}<span class="bxc">100 CARDS</span></div>`};
 function dealBox(){
   const ph=$('phase');
-  ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="shd"></i><div class="bx3"><div class="bf bin bbk"></div><div class="bf bin blf"></div><div class="bf bin bfi"></div><div class="bf bin bri"></div>${[0,1,2,3,4].map(k=>`<div class="bpk" style="--d:${4-k};--z:${-14+k*6.8}cqw"><i></i><i></i></div>`).join('')}<div class="bf bfr"><i class="perf"></i>${boxFace(cur.pack)}<i class="star" style="left:4%;top:30%">✦</i><i class="star" style="right:4%;bottom:10%">✦</i></div><div class="bf bsd"></div><div class="blid"><div class="lo"><span>OPEN</span></div><div class="li"></div></div></div><i class="bxglow"></i></div>
+  ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="shd"></i><div class="bx3"><div class="bf bin bbk"></div><div class="bf bin blf"></div><div class="bf bin bfi"></div><div class="bf bin bri"></div>${[0,1,2,3,4].map(k=>`<div class="bpk" style="--d:${4-k};--z:${-14+k*6.8}cqw"><i></i><i></i></div>`).join('')}<div class="bf bfr"><i class="perf"></i>${boxFace(cur.pack)}<i class="star" style="left:4%;top:15%">✦</i><i class="star" style="right:4%;bottom:10%">✦</i></div><div class="bf bsd"></div><div class="blid"><div class="lo"><span>OPEN</span></div><div class="li"></div><div class="fl ff"><b class="o"></b><b class="i"></b></div><div class="fl fr"><b class="o"></b><b class="i"></b></div><div class="fl fL"><b class="o"></b><b class="i"></b></div></div></div><i class="bxglow"></i></div>
     <p class="count" id="cnt">10パック入り（1パック10枚）</p>`;
   const bx=$('box');bx.onclick=openBox;bx.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBox()}};
   $('sbar').innerHTML=`<p class="tapcue">タップしてBOXを開封！</p><button class="btn glass" id="skip" type="button">結果まで飛ばす</button>`;
@@ -1369,10 +1390,11 @@ function dealCards(from){
   $('skip').onclick=()=>revealAll(true);$('all').onclick=()=>revealAll(false);
   if($('skipAll'))$('skipAll').onclick=()=>skipAll(C);
 }
-async function flipOne(i,fast){
+// quick：すべてめくる・スキップのとき。オーラが変わる演出（promo）は出さず、ペンライトは出すが待たない（最推しCRの口上は出す）
+async function flipOne(i,fast,quick){
   const b=$('grid')?.querySelector(`[data-i="${i}"]`);if(!b||b.classList.contains('packed')||b.classList.contains('open')||flipping.has(i))return;
   flipping.add(i);const o=cur.out[i],back=b.querySelector('.cback');
-  if(o.promo&&!fast){back.classList.add('charge');await wait(560);back.classList.remove('charge');back.classList.add('a'+o.c.r);
+  if(o.promo&&!fast&&!quick){back.classList.add('charge');await wait(560);back.classList.remove('charge');back.classList.add('a'+o.c.r);
     const r=b.getBoundingClientRect();flash(o.c.r==='C'?'rgba(240,210,255,.75)':'rgba(255,215,120,.75)');burst(o.c.r,r.left+r.width/2,r.top+r.height/2);await wait(700)}
   // 最推しのC：めくる前に口上→ペンライト、そのあとめくってズームアップ
   const pre=o.c.r==='C'&&o.top1;
@@ -1386,7 +1408,7 @@ async function flipOne(i,fast){
   if(o.c.r==='C'||o.c.r==='UR')setTimeout(()=>{if(cur?.run===run)inPop(o,b,fast)},RM?0:40); // めくると同時に大きくなる
   if(pl){
     showQ=showQ.then(async()=>{if(cur?.run!==run)return;await swipeDone();await wait(o.c.r==='C'||o.c.r==='UR'?900:90);await penlight(o,fast)});
-    await showQ;
+    if(quick)await wait(fast?0:200);else await showQ; // すべてめくる・スキップでは、ペンライトは出すが、めくるのは止めない
   }else await wait(fast?0:200);
   flipping.delete(i);
   if(cur&&cur.run===run&&cur.opened===cur.out.length&&!cur.done){cur.done=true;showQ.then(()=>{if(cur?.run===run)finish()})}
@@ -1407,10 +1429,10 @@ async function revealAll(fast){
   const big=cur.out.length>10,C=cur;
   for(let i=0;i<C.out.length;i++){if(cur!==C)break;const s=$('grid')?.querySelector(`[data-i="${i}"]`);if(!s)continue;
     if(s.classList.contains('open'))continue;
-    if(big){const o=C.out[i],sp=o.promo||(o.c.r==='C'&&o.top1)||(o.oshi&&isHigh(o.c.r));
+    if(big){const o=C.out[i],sp=o.c.r==='C'&&o.top1; // 止まるのは最推しCRの口上だけ
       if(i%5===0||sp)s.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
-      if(sp){await wait(250);await flipOne(i,fast)}else{flipOne(i,true);await wait(fast?12:45)}}
-    else{await flipOne(i,fast);if(!fast)await wait(80)}}
+      if(sp){await wait(250);await flipOne(i,fast,true)}else{flipOne(i,true,true);await wait(fast?12:45)}}
+    else{await flipOne(i,fast,true);if(!fast)await wait(80)}}
   revealing=false;
 }
 async function finish(){
