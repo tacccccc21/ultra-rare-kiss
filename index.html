@@ -188,7 +188,14 @@ body.showing .stage *{animation-play-state:paused}
 .stack.one{translate:0 0}
 .show .phase{position:relative;z-index:1}
 .stack.ghost{z-index:0;pointer-events:none;animation:none!important}
-.grid.fly .slot{animation:none;opacity:1} /* パックから飛び出すときは el.animate() で動かす */
+.grid.fly .slot{animation:none;opacity:1}
+/* 1BOX：100枚を並べる。縦にスクロールでき、横になぞってめくれる。カードが小さいので重い効果は止める */
+.phase.tall{justify-content:flex-start} /* 中央寄せだと上の段がスクロールで見えなくなる */
+.grid.n100{touch-action:pan-y;padding-bottom:20px}
+.grid.n100 .card *,.grid.n100 .card{animation:none!important}
+.grid.n100 .card .shine,.grid.n100 .card .holo,.grid.n100 .card .sand,.grid.n100 .card .fin .rbeam{display:none}
+.grid.n100 .card *,.grid.n100 .card *::before,.grid.n100 .card *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
+.grid.n100 .card .fin{mix-blend-mode:normal!important;opacity:.75!important} /* パックから飛び出すときは el.animate() で動かす */
 .spack .tear{position:absolute;left:2%;right:2%;top:10.6%;height:1.3cqw;z-index:7;border-radius:99px;pointer-events:none;opacity:0;transform:scaleX(0);transform-origin:0 50%;
  background:linear-gradient(90deg,rgba(255,255,255,.6),#fff 70%,#fffbe0);box-shadow:0 0 2cqw 1cqw rgba(255,255,255,.95),0 0 7cqw 2cqw rgba(255,210,235,.75)}
 .spack.cut .tear{opacity:1;transform:scaleX(1);transition:transform .4s cubic-bezier(.6,0,.35,1),opacity .08s}
@@ -368,7 +375,7 @@ body.showing .stage *{animation-play-state:paused}
 .zc .card .sand b,.hero .card .sand b{rotate:calc(var(--r) + var(--tx,0)*var(--k)*300deg)}
 .mc .card .sand{display:none}
 /* 普段はふわふわ漂う（傾けたときの流れは translate、ふわふわは transform で別々に動かす） */
-.card .sand b{opacity:.88}
+.card .sand b{opacity:.88}.card .sand b.cr{scale:1.35} /* 王冠は字形が小さいので、見た目の大きさをそろえる */
 /* 1粒ずつ違う道筋・速さで、ランダムに漂う（拡大表示・ズームアップ演出のときだけ動かす） */
 :is(.zc,.hero,.urp) .card .sand b{animation:sandF var(--fd) ease-in-out var(--fl) infinite}
 @keyframes sandF{0%,100%{transform:translate(0,0) rotate(0)}
@@ -1051,9 +1058,10 @@ function draw(n,pk){
   save();return out;
 }
 const pad=n=>String(n).padStart(4,'0');
-// センターレアのカードの中の「ロゴの砂」（グループの記号）。傾けるとサーっと流れる（位置・速さはカードごとに固定の疑似乱数）
+// センターレアのカードの中の砂（グループごとにハート・ダイヤ・王冠）。傾けるとサーっと流れる（位置・速さはカードごとに固定の疑似乱数）
 function sandHTML(c){
-  const gs=c.sp?['=','≠','≒']:[c.g.sym], // そのカードのグループのロゴ（コンプ特典は3グループ）
+  const SG={el:'♥\uFE0E',nm:'♦\uFE0E',nj:'♛\uFE0E'}, // ＝LOVEはハート・≠MEはダイヤ・≒JOYは王冠（\uFE0Eで絵文字にならないように）
+   gs=c.sp?Object.values(SG):[SG[c.g.id]], // コンプ特典は3種まぜる
    cols=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fcfa8','#ff8ac0','var(--gc)','var(--gc)'];
   let h=c.no*9301+49297,rnd=()=>(h=(h*9301+49297)%233280)/233280,out='';
   // カード全体にバランスよく散らばる（マスに1粒ずつ、マスの中でずらす）。
@@ -1061,8 +1069,8 @@ function sandHTML(c){
   const CO=10,RO=10,X0=-32,XW=164,Y0=-24,YW=110;
   const fv=()=>(rnd()*2-1).toFixed(2);
   for(let i=0;i<CO*RO;i++){const cx=i%CO,cy=Math.floor(i/CO),x=X0+(cx+.1+rnd()*.8)*(XW/CO),y=Y0+(cy+.1+rnd()*.8)*(YW/RO);
-    const dot=rnd()<.25,k=(.6+rnd()*.8).toFixed(2),d=(.45+rnd()*1.1).toFixed(2);
-    const g=gs[i%gs.length];out+=`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(4+rnd()*6).toFixed(1)}s;--fl:-${(rnd()*10).toFixed(1)}s;--ax:${fv()};--ay:${fv()};--bx:${fv()};--by:${fv()};--cx:${fv()};--cy:${fv()};--fr:${fv()};color:${cols[Math.floor(rnd()*cols.length)]}">${dot?'✦':g}</b>`}
+    const dot=(rnd(),false),k=(.6+rnd()*.8).toFixed(2),d=(.45+rnd()*1.1).toFixed(2);
+    const g=gs[i%gs.length];out+=`<b${g===SG.nj?' class="cr"':''} style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(4+rnd()*6).toFixed(1)}s;--fl:-${(rnd()*10).toFixed(1)}s;--ax:${fv()};--ay:${fv()};--bx:${fv()};--by:${fv()};--cx:${fv()};--cy:${fv()};--fr:${fv()};color:${cols[Math.floor(rnd()*cols.length)]}">${dot?'✦':g}</b>`}
   return `<i class="sand">${out}</i>`}
 function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
@@ -1190,8 +1198,8 @@ function start(n){
   openShow(n,pk,pb,out);
 }
 function openShow(n,pk,pb,out,pg=0){
-  setPity('pityShow',pb);cur={n,out,pack:pk,opened:0,run:++runN};$('phase').classList.remove('list');
-  if(n===100){cur.all=out;cur.pg=pg;cur.out=out.slice(pg*10,pg*10+10)} // 1BOX（100枚）はパックごと（cur.outは今のパックの10枚）
+  setPity('pityShow',pb);cur={n,out,pack:pk,opened:0,run:++runN};$('phase').classList.remove('list','tall');
+  if(n===100){cur.all=out;cur.pg=0;cur.out=out} // 1BOX（100枚）はパック開封なしで、BOXを開けたら100枚を並べる
   showQ=Promise.resolve(); // renderHome()はとじるときに呼ぶ（開封中に天井の数字でCがバレないように）
   $('show').classList.add('on');document.body.classList.add('showing');dealStrip();
 }
@@ -1224,18 +1232,10 @@ async function openBox(){
   else await wait(250);
   bx.classList.add('open');const r=bx.getBoundingClientRect();burst(best||'S',r.left+r.width/2,r.top+r.height*.25,best?150:40);
   if(best)flash(best==='C'?'rgba(245,220,255,.95)':'rgba(255,225,140,.95)');
-  await wait(950);chaining=false;if(cur!==C)return;C.boxOpened=true;$('sbar').style.visibility='';dealStrip();
+  await wait(950);chaining=false;if(cur!==C)return;C.boxOpened=true;$('sbar').style.visibility='';const br=bx.getBoundingClientRect();dealCards(br);
 }
 // 100連：残りを全部飛ばして結果へ（加工も付いた状態で一覧にする）
 function skipAll(C){if(!C||cur!==C||C.ended)return;C.ended=true;C.run=++runN;showQ=Promise.resolve();revealing=false;flipping.clear();wrapUp(C)}
-// 100連：1ページ（10枚）終わったら次へ
-function pageDone(C){
-  const P=C.all.length/10;if(st.pending){st.pending.pg=C.pg+1;save()}
-  $('sum').innerHTML=`<b>${C.pg+1}</b> / ${P} パック開封しました`;
-  $('sbar').innerHTML=`<button class="btn glass" id="toEnd" type="button">結果まで飛ばす</button><button class="btn gold" id="next" type="button">次のパック<small>${C.pg+2} / ${P}</small></button>`;
-  $('toEnd').onclick=()=>skipAll(C);
-  $('next').onclick=()=>{if(cur!==C||C.ended)return;C.pg++;C.out=C.all.slice(C.pg*10,C.pg*10+10);C.opened=0;C.done=false;C.finShown=false;dealStrip()};
-}
 // 100連の結果一覧（小さいカードで。アニメーションは止める）
 function showList100(C){
   const L=C.all.map((o,i)=>[o,i]).sort((a,b)=>ORDER.indexOf(a[0].c.r)-ORDER.indexOf(b[0].c.r)||FO[a[0].fin]-FO[b[0].fin]||a[1]-b[1]),ph=$('phase');
@@ -1316,15 +1316,16 @@ async function openOne(p,slid){
   g.animate([{transform:'none',opacity:1},{transform:'translateY(6%)',opacity:1,offset:.45},{transform:'translateY(30%) scale(.92)',opacity:0}],{duration:RM?10:1100,easing:'ease-in',fill:'forwards'}).finished.then(()=>g.remove(),()=>g.remove());
 }
 function dealCards(from){
-  const {out}=cur,n=out.length>1?10:1,ph=$('phase'),C=cur;$('sbar').style.flexWrap='';ph.scrollTop=0;
-  ph.innerHTML=`<div class="grid n${n}" id="grid">${out.map((o,i)=>{const a=backAura(o);return `<button class="slot" type="button" data-i="${i}" style="animation-delay:${i*60}ms" aria-label="カード${i+1}をめくる">
+  const {out}=cur,n=out.length>1?10:1,big=out.length>10,ph=$('phase'),C=cur;$('sbar').style.flexWrap='';ph.classList.toggle('tall',big);ph.scrollTop=0;
+  const SUM=`<p class="sum" id="sum">${big?`<b>${out.length}</b>枚　`:''}${n===10?'タップ or なぞってめくろう':'タップしてめくろう'}${C.all?'<button class="skipall" id="skipAll" type="button">結果まで飛ばす ›</button>':''}</p>`; // 100枚のときは並びの上に出す（下だと届きにくい）
+  ph.innerHTML=`${big?SUM:''}<div class="grid n${n}${big?' n100':''}" id="grid">${out.map((o,i)=>{const a=backAura(o);return `<button class="slot" type="button" data-i="${i}" style="animation-delay:${big?i*12:i*60}ms" aria-label="カード${i+1}をめくる">
     <div class="flip"><div class="side cback${a?' a'+a:''}"><i class="cbf"></i><div class="cbc"><div class="cbm"><i class="p">=</i><i class="m">≠</i><i class="y">≒</i></div><i class="cbl"></i><b class="cbn">ULTRA<br>RARE KISS</b><small>MEMBER CARD</small></div></div><div class="side cfront">${cardHTML({...o,fin:''})}</div></div></button>`}).join('')}</div>
-    <p class="sum" id="sum">${C.all?`<b>${C.pg+1}</b>/${C.all.length/10}パック目　`:''}${n===10?'タップ or なぞってめくろう':'タップしてめくろう'}${C.all?'<button class="skipall" id="skipAll" type="button">結果まで飛ばす ›</button>':''}</p>`;
+    ${big?'':SUM}`;
   $('grid').querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('open')){if(Date.now()-(+b.dataset.t||0)>500&&$('grid').dataset.sw!=='1')zoom(cur.out[i])}else flipOne(i)});
   if(from&&!RM){const gr=$('grid');gr.classList.add('fly');
     gr.querySelectorAll('.slot').forEach((el,i)=>{const r=el.getBoundingClientRect(),dx=from.left+from.width/2-(r.left+r.width/2),dy=from.top+from.height*.28-(r.top+r.height/2),rz=(i%2?1:-1)*(6+i%3*4);
       el.animate([{transform:`translate(${dx}px,${dy}px) scale(.38) rotate(${rz}deg)`,opacity:0},{transform:`translate(${dx}px,${dy-40}px) scale(.5) rotate(${rz}deg)`,opacity:1,offset:.2},{transform:`translate(${dx*.35}px,${dy*.35-50}px) scale(.85) rotate(${-rz/2}deg)`,offset:.6},{transform:'none',opacity:1}],
-        {duration:680,delay:80+i*75,easing:'cubic-bezier(.3,.7,.3,1)',fill:'backwards'})})}
+        {duration:big?560:680,delay:big?i*14:80+i*75,easing:'cubic-bezier(.3,.7,.3,1)',fill:'backwards'})})}
   bindSwipe();
   $('sbar').innerHTML=`<button class="btn glass" id="skip" type="button">スキップ</button><button class="btn gold" id="all" type="button">${n===10?'すべてめくる':'めくる'}</button>`;
   $('skip').onclick=()=>revealAll(true);$('all').onclick=()=>revealAll(false);
@@ -1365,8 +1366,13 @@ function bindSwipe(){
 }
 async function revealAll(fast){
   if(revealing||!cur)return;revealing=true;
-  for(let i=0;i<cur.out.length;i++){const s=$('grid')?.querySelector(`[data-i="${i}"]`);if(!s)continue;
-    if(!s.classList.contains('open')){await flipOne(i,fast);if(!fast)await wait(80)}}
+  const big=cur.out.length>10,C=cur;
+  for(let i=0;i<C.out.length;i++){if(cur!==C)break;const s=$('grid')?.querySelector(`[data-i="${i}"]`);if(!s)continue;
+    if(s.classList.contains('open'))continue;
+    if(big){const o=C.out[i],sp=o.c.r==='C'||o.c.r==='UR'||o.promo||(o.oshi&&isHigh(o.c.r));
+      if(i%5===0||sp)s.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
+      if(sp){await wait(250);await flipOne(i,fast)}else{flipOne(i,true);await wait(fast?12:45)}}
+    else{await flipOne(i,fast);if(!fast)await wait(80)}}
   revealing=false;
 }
 async function finish(){
@@ -1381,6 +1387,7 @@ async function finish(){
     for(let i=0;i<out.length;i++){const o=out[i];if(!o.fin)continue;if(gone())return;
       const b=$('grid').querySelector(`[data-i="${i}"]`);if(!b)continue;
       if(skipF){b.querySelector('.cfront').innerHTML=cardHTML(o);continue}
+      if(out.length>10){b.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});await nap(o.fin==='R'?350:120)}
       // その場でくるっと回転＋ズームして、裏返る瞬間に加工付きに差し替える
       const fl=b.querySelector('.flip'),big=o.fin==='R'?1.34:1.2;b.classList.remove('settled');b.classList.add('finfx');
       await fl.animate([{transform:'rotateY(180deg) scale(1)'},{transform:`rotateY(270deg) scale(${big})`}],{duration:RM?10:170,easing:'ease-in'}).finished.catch(()=>{});
@@ -1391,12 +1398,11 @@ async function finish(){
       burst(o.fin==='R'?'C':'S',r.left+r.width/2,r.top+r.height/2,o.fin==='R'?140:30);
       if(o.fin==='R'){flash('rgba(255,240,210,.8)');setTimeout(()=>{flash('rgba(220,200,255,.55)');burst('C',r.left+r.width/2,r.top+r.height*.3,90)},300)}
       setTimeout(()=>b.classList.remove('royalpop'),900);setTimeout(()=>b.classList.remove('gleam'),1500);
-      await nap(o.fin==='R'?1000:520);
+      await nap(out.length>10?(o.fin==='R'?800:220):o.fin==='R'?1000:520);
     }
     if(gone())return;await nap(300);
   }
   C.finShown=true;
-  if(C.all&&C.pg<C.all.length/10-1)return pageDone(C);
   wrapUp(C);
 }
 // 結果のまとめ（100連は全体で集計して一覧を出す）
