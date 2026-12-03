@@ -334,6 +334,19 @@ body.showing .stage *{animation-play-state:paused}
 /* ロゴ（グループの記号）と王冠は、加工の光より上に出す（加工が入っても見えるように） */
 .art .sym{z-index:6}.art .crown{z-index:7}
 .card.fin-S .art .sym,.card.fin-R .art .sym{opacity:1;stroke-width:3.5}
+/* センターレアだけ：ロゴ・王冠・文字が浮き上がる（厚み＋影＋ふわふわ＋なぞると視差）。めくり終わってから・一覧の小カードでは付けない */
+:is(.slot.settled,.zc,.hero .hc.lit) .card.r-C .art .sym{opacity:1;stroke-width:3.5;
+ translate:calc(-50% + var(--tx,0)*7cqw) calc(var(--ty,0)*7cqw);transition:translate .25s ease-out;
+ filter:drop-shadow(0 -.3cqw 0 rgba(255,255,255,.95)) drop-shadow(0 .9cqw 0 color-mix(in srgb,var(--gc) 50%,#3a1440)) drop-shadow(0 4cqw 3cqw rgba(50,10,60,.45));
+ animation:cFloat 3.2s ease-in-out infinite}
+:is(.slot.settled,.zc,.hero .hc.lit) .card.r-C .art .crown{translate:calc(-50% + var(--tx,0)*10cqw) calc(var(--ty,0)*10cqw);transition:translate .25s ease-out;
+ filter:drop-shadow(0 .7cqw 0 #b07a12) drop-shadow(0 3.5cqw 2.5cqw rgba(80,40,0,.45));animation:cFloat 3.2s ease-in-out -.5s infinite}
+:is(.slot.settled,.zc,.hero .hc.lit) .card.r-C .plate{translate:calc(var(--tx,0)*3cqw) calc(var(--ty,0)*3cqw);transition:translate .25s ease-out;
+ box-shadow:0 1cqw 0 rgba(255,255,255,.6),0 5cqw 8cqw -3cqw rgba(60,10,70,.55)}
+:is(.slot.settled,.zc,.hero .hc.lit) .card.r-C .nm{translate:calc(var(--tx,0)*2.5cqw) calc(var(--ty,0)*2.5cqw);transition:translate .25s ease-out;
+ filter:drop-shadow(0 -.2cqw 0 #fff) drop-shadow(0 .6cqw 0 color-mix(in srgb,var(--gc) 45%,#4a2050)) drop-shadow(0 1.8cqw 1.4cqw rgba(60,10,70,.35))}
+:is(.slot.settled,.zc,.hero .hc.lit) .card.r-C .song{filter:drop-shadow(0 .35cqw 0 rgba(255,255,255,.9)) drop-shadow(0 .9cqw .8cqw rgba(60,10,70,.25))}
+@keyframes cFloat{50%{transform:translateY(-2cqw)}}
 .card .tab{position:absolute;left:50%;top:0;translate:-50% -58%;white-space:nowrap;font:600 4.4cqw/1 var(--serif);letter-spacing:.2em;padding:1.5cqw 3.6cqw 1.5cqw 4.2cqw;border-radius:99px;color:#fff;box-shadow:0 0 0 .5cqw #fff,0 1.2cqw 3cqw rgba(80,20,60,.25)}
 .card.r-UR .tab{background:linear-gradient(90deg,#e59a3a,#ff8ab6,#e59a3a)}
 .card.r-C .tab{background:linear-gradient(90deg,#ff7aa8,#ffc23a,#3fc7b8,#7b8cff,#c77bff)}
@@ -1037,8 +1050,8 @@ requestAnimationFrame(loop);
 /* tilt */
 function tilt(el,amp){
   const mv=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.setProperty('--ry',(x-.5)*amp+'deg');el.style.setProperty('--rx',(.5-y)*amp+'deg')};
-  el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+    el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.setProperty('--ry',(x-.5)*amp+'deg');el.style.setProperty('--rx',(.5-y)*amp+'deg');el.style.setProperty('--tx',x-.5);el.style.setProperty('--ty',y-.5)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');el.style.setProperty('--tx',0);el.style.setProperty('--ty',0)});
 }
 /* ホームのパック選択 */
 function packIdx(){const i=PACKS.findIndex(x=>x.id===st.pack);return i<0?0:i}
