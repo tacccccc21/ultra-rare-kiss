@@ -253,8 +253,23 @@ body.showing .stage *{animation-play-state:paused}
 .flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.25,.45,1)}
 .slot.open .flip{transform:rotateY(180deg)}
 .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px}
-.cback{overflow:hidden;background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 2px,transparent 2px 9px),linear-gradient(160deg,#ffb6d2,#f8a9d6 45%,#cdb5ff);box-shadow:0 0 0 2px rgba(255,255,255,.9) inset,0 0 0 5px rgba(255,255,255,.18) inset,0 10px 22px -8px rgba(0,0,0,.7);display:grid;place-items:center}
-.cback b{border:1.5px solid rgba(255,255,255,.9);border-radius:99px;padding:.4em .8em;font:700 clamp(10px,3vw,16px)/1 system-ui;letter-spacing:.12em;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(2px)}
+.cback{overflow:hidden;container-type:inline-size;display:grid;place-items:center;
+ background:radial-gradient(70% 45% at 50% 50%,rgba(255,255,255,.55),transparent 70%),
+  repeating-linear-gradient(60deg,rgba(255,255,255,.2) 0 1px,transparent 1px 8cqw),repeating-linear-gradient(-60deg,rgba(255,255,255,.2) 0 1px,transparent 1px 8cqw),
+  radial-gradient(120% 80% at 15% 0%,#ffe1ee,transparent 55%),radial-gradient(120% 80% at 90% 100%,#d6f3ff,transparent 55%),
+  linear-gradient(160deg,#ffb9d6,#f6b2e0 40%,#d4bfff 75%,#bfe6ff);
+ box-shadow:0 0 0 2px rgba(255,255,255,.95) inset,0 10px 22px -8px rgba(0,0,0,.7)}
+/* 内側の細い枠と四隅の飾り */
+.cback .cbf{position:absolute;inset:5cqw;border:.8cqw solid rgba(255,255,255,.85);border-radius:6cqw;pointer-events:none}
+.cback .cbf::before,.cback .cbf::after{content:"✦";position:absolute;font:700 7cqw/1 system-ui;color:#fff;text-shadow:0 0 2cqw rgba(255,255,255,.9)}
+.cback .cbf::before{left:-1.4cqw;top:-2.6cqw}.cback .cbf::after{right:-1.4cqw;bottom:-2.6cqw}
+.cback .cbt{position:absolute;left:0;right:0;font:700 5.4cqw/1 var(--serif);letter-spacing:.32em;text-indent:.32em;color:rgba(255,255,255,.95);text-align:center;text-shadow:0 .4cqw 1cqw rgba(150,60,140,.35)}
+.cback .cbt.t{top:12cqw}.cback .cbt.b{bottom:12cqw;font-size:4.6cqw}
+/* 中央のメダル：パステル虹の輪に、3グループの記号 */
+.cback .cbm{width:62cqw;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:1.5cqw;
+ background:radial-gradient(circle,#fff 0 60%,#fff6fb 61% 66%,transparent 67%),conic-gradient(#ff9cc4,#ffe68a,#9ff0e2,#a9bcff,#e6a9ff,#ff9cc4);
+ box-shadow:0 0 0 1cqw rgba(255,255,255,.8),0 3cqw 6cqw -2cqw rgba(140,50,130,.45);font:900 17cqw/1 system-ui,sans-serif;letter-spacing:-.04em}
+.cback .cbm i{font-style:normal}.cback .cbm .p{color:#ff5fa2}.cback .cbm .m{color:#38b6f0}.cback .cbm .y{color:#ffc21a}
 .cback.aUR{overflow:visible;box-shadow:0 0 0 2px rgba(255,255,255,.9) inset,0 0 14px 3px rgba(255,200,58,.95),0 0 40px rgba(255,190,40,.75);animation:auraG2 1s ease-in-out infinite alternate}
 .cback.aC{overflow:visible;animation:auraC2 1.6s linear infinite}
 .cback.aSSR{overflow:visible;box-shadow:0 0 0 2px #fff inset,0 0 8px 2px rgba(255,255,255,.75),0 0 22px 4px rgba(255,130,195,.6);animation:auraS 1.3s ease-in-out infinite alternate}
@@ -355,8 +370,13 @@ body.showing .stage *{animation-play-state:paused}
 .zc .card .sand b,.hero .card .sand b{rotate:calc(var(--r) + var(--tx,0)*var(--k)*300deg)}
 .mc .card .sand{display:none}
 /* 普段はふわふわ漂う（傾けたときの流れは translate、ふわふわは transform で別々に動かす） */
-:is(.slot.settled,.zc,.hero,.urp) .card .sand b{opacity:.88;animation:sandF var(--fd) ease-in-out var(--fl) infinite}
-@keyframes sandF{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(calc(var(--fx)*1.6cqw),-1.8cqw) rotate(calc(var(--fx)*25deg))}66%{transform:translate(calc(var(--fx)*-1.2cqw),-.6cqw) rotate(calc(var(--fx)*-15deg))}}
+.card .sand b{opacity:.88}
+/* 1粒ずつ違う道筋・速さで、ランダムに漂う（拡大表示・ズームアップ演出のときだけ動かす） */
+:is(.zc,.hero,.urp) .card .sand b{animation:sandF var(--fd) ease-in-out var(--fl) infinite}
+@keyframes sandF{0%,100%{transform:translate(0,0) rotate(0)}
+ 25%{transform:translate(calc(var(--ax)*4cqw),calc(var(--ay)*4cqw)) rotate(calc(var(--fr)*40deg))}
+ 50%{transform:translate(calc(var(--bx)*5cqw),calc(var(--by)*5cqw)) rotate(calc(var(--fr)*-30deg))}
+ 75%{transform:translate(calc(var(--cx)*3.5cqw),calc(var(--cy)*4cqw)) rotate(calc(var(--fr)*55deg))}}
 /* URもほんのり浮かせる（センターレアより控えめ） */
 :is(.slot.settled,.zc,.urp.lit) .card.r-UR .art .sym{opacity:1;translate:calc(-50% + var(--tx,0)*4cqw) calc(var(--ty,0)*4cqw);transition:translate .25s ease-out;
  filter:drop-shadow(0 .6cqw 0 color-mix(in srgb,var(--gc) 55%,#5a3010)) drop-shadow(0 2.6cqw 2cqw rgba(80,40,10,.35));animation:urFloat 3.6s ease-in-out infinite}
@@ -1033,11 +1053,13 @@ const pad=n=>String(n).padStart(4,'0');
 function sandHTML(c){
   const gs=c.sp?['=','≠','≒']:[c.g.sym],cols=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fcfa8','#ff8ac0','var(--gc)','var(--gc)'];
   let h=c.no*9301+49297,rnd=()=>(h=(h*9301+49297)%233280)/233280,out='';
-  // 普段はカード全体にバランスよく散らばる（6列×7段のマスに1粒ずつ、マスの中で少しずらす）
-  const CO=6,RO=7;
-  for(let i=0;i<CO*RO;i++){const dot=i%4===3,k=(.55+rnd()*.9).toFixed(2),d=(.45+rnd()*1.1).toFixed(2),cx=i%CO,cy=Math.floor(i/CO);
-    const x=3+(cx+.15+rnd()*.7)*(88/CO),y=5+(cy+.15+rnd()*.7)*(60/RO);
-    out+=`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(3+rnd()*3).toFixed(1)}s;--fl:-${(rnd()*6).toFixed(1)}s;--fx:${(rnd()*2-1).toFixed(2)};color:${cols[Math.floor(rnd()*cols.length)]};font-size:${dot?2.2:(3.2+rnd()*2).toFixed(1)}cqw">${dot?'✦':gs[i%gs.length]}</b>`}
+  // カード全体にバランスよく散らばる（マスに1粒ずつ、マスの中でずらす）。
+  // 見えている範囲の外側（左右・上下）にも敷きつめておき、傾けたときに外から流れ込んで、傾けた先にも砂がある
+  const CO=10,RO=10,X0=-32,XW=164,Y0=-24,YW=110;
+  const fv=()=>(rnd()*2-1).toFixed(2);
+  for(let i=0;i<CO*RO;i++){const cx=i%CO,cy=Math.floor(i/CO),x=X0+(cx+.1+rnd()*.8)*(XW/CO),y=Y0+(cy+.1+rnd()*.8)*(YW/RO);
+    const dot=rnd()<.25,k=(.6+rnd()*.8).toFixed(2),d=(.45+rnd()*1.1).toFixed(2);
+    out+=`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(4+rnd()*6).toFixed(1)}s;--fl:-${(rnd()*10).toFixed(1)}s;--ax:${fv()};--ay:${fv()};--bx:${fv()};--by:${fv()};--cx:${fv()};--cy:${fv()};--fr:${fv()};color:${cols[Math.floor(rnd()*cols.length)]};font-size:${dot?2.2:(3.2+rnd()*2).toFixed(1)}cqw">${dot?'✦':gs[i%gs.length]}</b>`}
   return `<i class="sand">${out}</i>`}
 function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
@@ -1293,7 +1315,7 @@ async function openOne(p,slid){
 function dealCards(from){
   const {out}=cur,n=out.length>1?10:1,ph=$('phase'),C=cur;$('sbar').style.flexWrap='';ph.scrollTop=0;
   ph.innerHTML=`<div class="grid n${n}" id="grid">${out.map((o,i)=>{const a=backAura(o);return `<button class="slot" type="button" data-i="${i}" style="animation-delay:${i*60}ms" aria-label="カード${i+1}をめくる">
-    <div class="flip"><div class="side cback${a?' a'+a:''}"><b>= ≠ ≒</b></div><div class="side cfront">${cardHTML({...o,fin:''})}</div></div></button>`}).join('')}</div>
+    <div class="flip"><div class="side cback${a?' a'+a:''}"><i class="cbf"></i><span class="cbt t">URK</span><div class="cbm"><i class="p">=</i><i class="m">≠</i><i class="y">≒</i></div><span class="cbt b">MEMBER CARD</span></div><div class="side cfront">${cardHTML({...o,fin:''})}</div></div></button>`}).join('')}</div>
     <p class="sum" id="sum">${C.all?`<b>${C.pg+1}</b>/${C.all.length/10}パック目　`:''}${n===10?'タップ or なぞってめくろう':'タップしてめくろう'}${C.all?'<button class="skipall" id="skipAll" type="button">結果まで飛ばす ›</button>':''}</p>`;
   $('grid').querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('open')){if(Date.now()-(+b.dataset.t||0)>500&&$('grid').dataset.sw!=='1')zoom(cur.out[i])}else flipOne(i)});
   if(from&&!RM){const gr=$('grid');gr.classList.add('fly');
