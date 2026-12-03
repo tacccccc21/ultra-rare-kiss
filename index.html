@@ -110,7 +110,9 @@ header{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
 .oshis{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .oc{display:flex;align-items:center;gap:7px;font:700 12px var(--maru);padding:5px 11px 5px 7px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .dots{display:inline-flex}.dots i{width:10px;height:10px;border-radius:50%;margin-right:-3px;box-shadow:0 0 8px currentColor,0 0 0 1px rgba(0,0,0,.3)}
-.cta{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;padding:12px 18px calc(10px + env(safe-area-inset-bottom))}
+.btn.boxb{color:#fff;background:linear-gradient(180deg,#d9c2ff,#9b78f2 55%,#7e5ae6);border:1px solid rgba(235,220,255,.7);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 14px 30px -12px rgba(150,110,255,.85)}
+.cta .btn{padding:0 6px}.cta .btn small{letter-spacing:.1em}
+.cta{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;padding:12px 18px calc(10px + env(safe-area-inset-bottom))}
 .btn{position:relative;border-radius:16px;min-height:64px;padding:0 10px;font:700 17px/1.15 var(--maru);letter-spacing:.06em;transition:transform .12s,box-shadow .2s;isolation:isolate;overflow:hidden}
 .btn small{display:block;font:500 11px var(--serif);letter-spacing:.2em;opacity:.75;margin-top:4px}
 .btn:active{transform:scale(.97)}
@@ -469,6 +471,38 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 @media(min-width:520px){.mgrid,.pgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .fincheck{font:700 15px var(--serif);letter-spacing:.2em;background:linear-gradient(90deg,#ff9cc0,#ffe9a0,#a6ffe6,#b5c8ff,#f0b2ff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:breath .5s ease-in-out infinite alternate}
 /* summary + bar */
+.skipall{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);font:700 11px var(--maru);color:var(--sub);letter-spacing:.04em}
+.phase.list{justify-content:flex-start}
+.phase.list .sum{margin:4px 0 12px;width:100%;max-width:540px;white-space:normal;line-height:1.9}
+.r100{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:100%;max-width:540px;padding-bottom:12px}
+.r100 .pick{display:block}
+/* 100連のBOX */
+.box100{position:relative;width:min(66vw,270px,34vh);aspect-ratio:1.2/1;margin-top:40px;cursor:pointer;container-type:inline-size}
+.box100:not(.go){animation:nudge 1.4s ease-in-out infinite}
+.box100.rumble{animation:rumble .08s linear infinite}
+.bxbody{position:absolute;inset:16% 0 0;border-radius:3cqw;overflow:hidden;
+ background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),radial-gradient(120% 80% at 20% 0%,#fff6fb,transparent 60%),linear-gradient(160deg,#ffd3e7 0%,#e3d4ff 50%,#c9efff 100%);
+ box-shadow:0 0 0 1cqw rgba(255,255,255,.9) inset,0 3cqw 0 -1cqw rgba(160,120,200,.5),0 8cqw 14cqw -6cqw rgba(0,0,0,.8)}
+.bx-el .bxbody{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),linear-gradient(160deg,#ffc6de,#ff9cc6 50%,#ffd6e8)}
+.bx-nm .bxbody{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.22) 4cqw 4.5cqw),linear-gradient(160deg,#c6ecff,#8fd3f7 50%,#d6f2ff)}
+.bx-nj .bxbody{background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 4cqw,rgba(255,255,255,.24) 4cqw 4.5cqw),linear-gradient(160deg,#fff0a6,#ffd95a 50%,#fff3c4)}
+.bxside{position:absolute;right:0;top:0;bottom:0;width:9%;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(120,70,150,.18))}
+.bxface{position:absolute;left:11%;right:15%;top:12%;bottom:12%;border-radius:4cqw;background:rgba(255,255,255,.82);border:.6cqw solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2cqw 6cqw -2cqw rgba(120,40,100,.4)}
+.bxface .bxt{font:600 4.2cqw var(--serif);letter-spacing:.3em;color:#c9508a}
+.bxface .mk{font:800 13cqw/1 system-ui,sans-serif;margin:1.6cqw 0 1.2cqw;letter-spacing:.08em}.bxface .mk.one{font-size:16cqw}
+.bxface .mk i{font-style:normal}
+.bxface .bxn{font:600 4.8cqw/1 var(--serif);color:#2a1630;letter-spacing:.18em}
+.bxface .bxc{margin-top:2.4cqw;font:700 3.6cqw/1 var(--serif);letter-spacing:.24em;color:#fff;background:linear-gradient(90deg,#ff7aa8,#b88bff,#5cc8f0);padding:1.4cqw 3.4cqw;border-radius:99px}
+.box100 .star{position:absolute;color:#fff;font-size:6cqw;font-style:normal;text-shadow:0 0 8px #fff}
+.bxlid{position:absolute;left:-3%;right:-3%;top:4%;height:17%;border-radius:3cqw 3cqw 1.6cqw 1.6cqw;z-index:2;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(180deg,#fff,#f1e6ff 60%,#e2d2ff);box-shadow:0 1.4cqw 0 rgba(150,110,200,.45),0 3cqw 6cqw -2cqw rgba(0,0,0,.5);transform-origin:50% 100%;transition:transform .75s cubic-bezier(.3,1.2,.4,1),opacity .6s .2s}
+.bxlid span{font:700 4cqw var(--serif);letter-spacing:.3em;color:#a07bd8}
+.box100.open .bxlid{transform:translateY(-120%) rotate(-14deg);opacity:0}
+.bxglow{position:absolute;left:-10%;right:-10%;top:-30%;height:80%;z-index:1;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .4s,transform .8s;
+ background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,240,220,.4) 50%,transparent)}
+.box100.gUR .bxglow{opacity:.8;background:radial-gradient(closest-side,rgba(255,240,180,1),rgba(255,200,80,.55) 50%,transparent)}
+.box100.gC .bxglow{opacity:.85;background:radial-gradient(closest-side,#fff,rgba(255,170,215,.6) 35%,rgba(150,240,225,.45) 60%,transparent);animation:hue 1.6s linear infinite}
+.box100.open .bxglow{opacity:1;transform:scale(1.8)}
 .sum{margin:18px 0 0;text-align:center;font:700 13px var(--maru);letter-spacing:.06em;color:var(--sub);min-height:22px}
 .sum b{font:700 20px var(--serif);color:var(--ink);margin:0 2px}
 .sbar{display:flex;gap:10px;justify-content:center;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
@@ -602,7 +636,8 @@ ul.rules li{margin:5px 0}
   </main>
   <div class="cta">
     <button class="btn glass" id="b1" type="button">1回引く<small>Single</small></button>
-    <button class="btn gold" id="b10" type="button">10連ガチャ<small>SSR以上1枚確定</small></button>
+    <button class="btn gold" id="b10" type="button">10連ガチャ<small>SSR以上確定</small></button>
+    <button class="btn boxb" id="b100" type="button">100連<small>BOX</small></button>
   </div>
   <p class="foot">ファンメイドの非公式ゲーム。カードの絵柄はイメージで、実在の写真・グッズとは関係ありません。</p>
 </div>
@@ -629,7 +664,7 @@ ul.rules li{margin:5px 0}
   <p>全<span id="cardTotal"></span>種。<span id="rateNote"></span></p>
   <table id="rateTbl"></table>
   <ul class="rules">
-    <li>10連は、1〜9枚目にSSR以上がなければ10枚目がSSR以上になります。</li>
+    <li>10連は、1〜9枚目にSSR以上がなければ10枚目がSSR以上になります。100連（BOX）は10枚ごとに同じ保証があります（SSR以上10枚以上）。</li>
     <li>Cが出ないまま100回引くと、100回目はC確定。Cが出たらカウントは0に戻ります。</li>
     <li>天井のカウントは全パック共通です。グループのパックで天井になったときは、そのグループのメンバーのCが出ます。</li>
     <li>C＝実際にセンターを務めた曲。N〜URは参加曲で、各グループの曲を人気順に5等分（人気順は一部推定）。</li>
@@ -874,7 +909,7 @@ function cardFor(m,r){for(let i=ORDER.indexOf(r);i<ORDER.length;i++){const a=BY[
 function one(force,pool=MEMS){let c;if(st.pity+1>=PITY){const hc=pool.filter(m=>HASC.includes(m)),m=pick(hc.length?hc:HASC);c=pick(BY[m.g.id+'|'+m.n+'|C'])}
   else c=cardFor(pick(pool),force?wpick(RATES.filter(x=>isHigh(x[0]))):wpick(RATES));st.pity=c.r==='C'?0:st.pity+1;return c}
 function draw(n,pk){
-  const pool=poolOf(pk),out=[];for(let i=0;i<n;i++)out.push({c:one(n===10&&i===9&&!out.some(o=>isHigh(o.c.r)),pool)});
+  const pool=poolOf(pk),out=[];for(let i=0;i<n;i++)out.push({c:one(n>=10&&i%10===9&&!out.slice(i-9).some(o=>isHigh(o.c.r)),pool)}); // 10枚ごとにSSR以上1枚保証
   out.forEach(o=>{o.fin=rollFin(o.c.r);const key=o.c.id+(o.fin?'|'+o.fin:'');o.before=st.own[key]||0;st.own[key]=o.before+1;o.cnt=st.own[key];o.oshi=st.oshi[o.c.g.id]===o.c.n;o.top1=o.oshi&&st.top===o.c.n;const q=Math.random();o.promo=isTop(o.c.r)&&q<.2;o.stealth=isTop(o.c.r)&&q>=.2&&q<.3});
   save();return out;
 }
@@ -999,21 +1034,64 @@ const packHTML=pk=>`<i class="crimp t"></i><i class="crimp b"></i><i class="notc
 function start(n){
   const pk=PACKS.some(x=>x.id===st.pack)?st.pack:'all',pb=st.pity;const out=draw(n,pk);
   // 開封途中でリロードしても続きから再開できるよう、引いた結果を保存しておく（finish()で消す）
-  st.pending={n,pack:pk,pb,out:out.map(o=>({k:o.c.id,fin:o.fin,before:o.before,cnt:o.cnt,oshi:o.oshi,top1:o.top1,promo:o.promo,stealth:o.stealth}))};save();
+  st.pending={n,pack:pk,pb,pg:0,out:out.map(o=>({k:o.c.id,fin:o.fin,before:o.before,cnt:o.cnt,oshi:o.oshi,top1:o.top1,promo:o.promo,stealth:o.stealth}))};save();
   openShow(n,pk,pb,out);
 }
-function openShow(n,pk,pb,out){
-  setPity('pityShow',pb);cur={n,out,pack:pk,opened:0,run:++runN};showQ=Promise.resolve(); // renderHome()はとじるときに呼ぶ（開封中に天井の数字でCがバレないように）
+function openShow(n,pk,pb,out,pg=0){
+  setPity('pityShow',pb);cur={n,out,pack:pk,opened:0,run:++runN};$('phase').classList.remove('list');
+  if(n===100){cur.all=out;cur.pg=pg;cur.out=out.slice(pg*10,pg*10+10)} // 100連は10枚ずつ（cur.outは今のページ）showQ=Promise.resolve(); // renderHome()はとじるときに呼ぶ（開封中に天井の数字でCがバレないように）
   $('show').classList.add('on');document.body.classList.add('showing');dealStrip();
 }
 // 開封の途中で閉じた／リロードした分を、パックを開けるところから再開する
 function resumePending(){const p=st.pending;if(!p||!Array.isArray(p.out))return false;
   const out=p.out.map(x=>({...x,c:CMAP[x.k]})).filter(o=>o.c);if(!out.length){st.pending=null;save();return false}
-  openShow(p.n,PACKS.some(x=>x.id===p.pack)?p.pack:'all',typeof p.pb==='number'?p.pb:st.pity,out);return true}
+  openShow(p.n,PACKS.some(x=>x.id===p.pack)?p.pack:'all',typeof p.pb==='number'?p.pb:st.pity,out,p.n===100&&out.length===100?Math.min(9,p.pg|0):0);return true}
 const aura=o=>isTop(o.c.r)&&!o.promo&&!o.stealth?o.c.r:''; // パックの予告（UR・Cだけ）
 const backAura=o=>o.c.r==='SSR'?'SSR':aura(o); // カード裏のオーラ（SSRはやわらかいピンク）
 let chaining=false;
+/* ---------- 100連：BOX ---------- */
+const boxFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return `<div class="bxface"><span class="bxt">BOOSTER BOX</span>${g?`<span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="bxn">${g.name}</span>`:'<span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="bxn">MEMBER CARD</span>'}<span class="bxc">100 CARDS</span></div>`};
+function dealBox(){
+  const ph=$('phase');
+  ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="bxglow"></i><div class="bxbody"><i class="bxside"></i>${boxFace(cur.pack)}<i class="star" style="left:7%;top:20%">✦</i><i class="star" style="right:8%;bottom:12%">✦</i></div><div class="bxlid"><span>OPEN ▾</span></div></div>
+    <p class="count" id="cnt">100枚入り（10枚 × 10回めくる）</p>`;
+  const bx=$('box');bx.onclick=openBox;bx.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBox()}};
+  $('sbar').innerHTML=`<p class="tapcue">タップしてBOXを開封！</p><button class="btn glass" id="skip" type="button">結果まで飛ばす</button>`;
+  $('sbar').style.flexWrap='wrap';
+  $('skip').onclick=()=>{if(!chaining)skipAll(cur)};
+  bx.focus({preventScroll:true});
+}
+async function openBox(){
+  if(chaining||!cur)return;chaining=true;const C=cur,bx=$('box');
+  // BOXの中にUR・Cがあれば、ふたのすき間から光がもれる（パックの予告と同じく、promo・stealthは除く）
+  const best=C.all.some(o=>aura(o)==='C')?'C':C.all.some(o=>aura(o)==='UR')?'UR':'';
+  $('sbar').style.visibility='hidden';bx.classList.add('go');
+  if(best){bx.classList.add('g'+best,'rumble');$('cnt').innerHTML=`<span class="cue2 ${best}">${best==='C'?'虹色の光がもれている…！':'金色の光がもれている…！'}</span>`;
+    flash(best==='C'?'rgba(240,210,255,.45)':'rgba(255,215,120,.45)');await wait(1100);bx.classList.remove('rumble')}
+  else await wait(250);
+  bx.classList.add('open');const r=bx.getBoundingClientRect();burst(best||'S',r.left+r.width/2,r.top+r.height*.25,best?150:40);
+  if(best)flash(best==='C'?'rgba(245,220,255,.95)':'rgba(255,225,140,.95)');
+  await wait(950);chaining=false;if(cur!==C)return;$('sbar').style.visibility='';dealCards();
+}
+// 100連：残りを全部飛ばして結果へ（加工も付いた状態で一覧にする）
+function skipAll(C){if(!C||cur!==C||C.ended)return;C.ended=true;C.run=++runN;showQ=Promise.resolve();revealing=false;flipping.clear();wrapUp(C)}
+// 100連：1ページ（10枚）終わったら次へ
+function pageDone(C){
+  const P=C.all.length/10;if(st.pending){st.pending.pg=C.pg+1;save()}
+  $('sum').innerHTML=`<b>${(C.pg+1)*10}</b> / ${C.all.length}枚 めくりました`;
+  $('sbar').innerHTML=`<button class="btn glass" id="toEnd" type="button">結果まで飛ばす</button><button class="btn gold" id="next" type="button">次の10枚<small>${C.pg+2} / ${P}</small></button>`;
+  $('toEnd').onclick=()=>skipAll(C);
+  $('next').onclick=()=>{if(cur!==C||C.ended)return;C.pg++;C.out=C.all.slice(C.pg*10,C.pg*10+10);C.opened=0;C.done=false;C.finShown=false;dealCards()};
+}
+// 100連の結果一覧（小さいカードで。アニメーションは止める）
+function showList100(C){
+  const L=C.all.map((o,i)=>[o,i]).sort((a,b)=>ORDER.indexOf(a[0].c.r)-ORDER.indexOf(b[0].c.r)||FO[a[0].fin]-FO[b[0].fin]||a[1]-b[1]),ph=$('phase');
+  ph.classList.add('list');ph.scrollTop=0;
+  ph.innerHTML=`<p class="sum" id="sum"></p><div class="r100">${L.map(([o,i])=>`<button type="button" class="pick" data-i="${i}" aria-label="${esc(o.c.r+' '+o.c.n+'『'+o.c.s+'』')}"><div class="mc">${cardHTML(o)}</div></button>`).join('')}</div>`;
+  ph.querySelectorAll('.r100 .pick').forEach(b=>b.onclick=()=>zoom(C.all[+b.dataset.i]));
+}
 function dealStrip(){
+  if(cur.n===100)return dealBox();
   const {out}=cur,ph=$('phase');
   ph.innerHTML=`<div class="stack" id="stk" role="button" tabindex="0" aria-label="パックを開ける"><i class="stkfx"></i>${out.map((o,i)=>{const a=aura(o);return `<div class="spack${a?' a'+a:''}${i?'':' first'}" style="--k:${i};z-index:${100-i}"><div class="pack top${cur.pack!=='all'?' pk-'+cur.pack:''}">${packHTML(cur.pack)}</div><div class="pack bod${cur.pack!=='all'?' pk-'+cur.pack:''}">${packHTML(cur.pack)}</div></div>`}).join('')}</div>
     <p class="count" id="cnt">${cur.n===10?'のこり <b>10</b> パック':'&nbsp;'}</p>`;
@@ -1045,14 +1123,15 @@ async function chain(){
   await wait(320);chaining=false;$('sbar').style.visibility='';dealCards();
 }
 function dealCards(){
-  const {n,out}=cur,ph=$('phase');$('sbar').style.flexWrap='';
+  const {out}=cur,n=out.length>1?10:1,ph=$('phase'),C=cur;$('sbar').style.flexWrap='';ph.scrollTop=0;
   ph.innerHTML=`<div class="grid n${n}" id="grid">${out.map((o,i)=>{const a=backAura(o);return `<button class="slot" type="button" data-i="${i}" style="animation-delay:${i*60}ms" aria-label="カード${i+1}をめくる">
     <div class="flip"><div class="side cback${a?' a'+a:''}"><b>= ≠ ≒</b></div><div class="side cfront">${cardHTML({...o,fin:''})}</div></div></button>`}).join('')}</div>
-    <p class="sum" id="sum">${n===10?'タップ or なぞってめくろう':'タップしてめくろう'}</p>`;
+    <p class="sum" id="sum">${C.all?`<b>${C.pg+1}</b>/${C.all.length/10}　`:''}${n===10?'タップ or なぞってめくろう':'タップしてめくろう'}${C.all?'<button class="skipall" id="skipAll" type="button">結果まで飛ばす ›</button>':''}</p>`;
   $('grid').querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('open')){if(Date.now()-(+b.dataset.t||0)>500&&$('grid').dataset.sw!=='1')zoom(cur.out[i])}else flipOne(i)});
   bindSwipe();
   $('sbar').innerHTML=`<button class="btn glass" id="skip" type="button">スキップ</button><button class="btn gold" id="all" type="button">${n===10?'すべてめくる':'めくる'}</button>`;
   $('skip').onclick=()=>revealAll(true);$('all').onclick=()=>revealAll(false);
+  if($('skipAll'))$('skipAll').onclick=()=>skipAll(C);
 }
 async function flipOne(i,fast){
   const b=$('grid')?.querySelector(`[data-i="${i}"]`);if(!b||b.classList.contains('packed')||b.classList.contains('open')||flipping.has(i))return;
@@ -1094,34 +1173,49 @@ async function revealAll(fast){
   revealing=false;
 }
 async function finish(){
-  const C=cur,out=C.out,sh=out.filter(o=>o.fin==='S').length,ry=out.filter(o=>o.fin==='R').length,nw=out.filter(o=>!o.before).length,top=out.filter(o=>isTop(o.c.r)).length,os=out.filter(o=>o.oshi).length;
-  // 全部めくり終わってから、加工を順番に付ける
-  if(sh||ry){
-    $('sbar').style.visibility='hidden';$('sum').innerHTML='<span class="fincheck">✦ 加工チェック ✦</span>';
-    await wait(500);
-    for(let i=0;i<out.length;i++){const o=out[i];if(!o.fin||cur!==C)continue;
+  const C=cur,out=C.out,gone=()=>cur!==C||C.ended;
+  // 全部めくり終わってから、加工を順番に付ける（スキップで残りを一気に付ける）
+  if(out.some(o=>o.fin)){
+    let skipF=false;const nap=async ms=>{const t=Date.now(),m=RM?Math.min(ms,60):ms;while(!skipF&&Date.now()-t<m)await new Promise(r=>setTimeout(r,30))};
+    $('sum').innerHTML='<span class="fincheck">✦ 加工チェック ✦</span>';
+    $('sbar').innerHTML='<button class="btn glass" id="finSkip" type="button">スキップ</button>';$('sbar').style.visibility='';
+    $('finSkip').onclick=()=>{skipF=true;$('finSkip').disabled=true};
+    await nap(500);
+    for(let i=0;i<out.length;i++){const o=out[i];if(!o.fin)continue;if(gone())return;
       const b=$('grid').querySelector(`[data-i="${i}"]`);if(!b)continue;
+      if(skipF){b.querySelector('.cfront').innerHTML=cardHTML(o);continue}
       // その場でくるっと回転＋ズームして、裏返る瞬間に加工付きに差し替える
       const fl=b.querySelector('.flip'),big=o.fin==='R'?1.34:1.2;b.classList.remove('settled');b.classList.add('finfx');
       await fl.animate([{transform:'rotateY(180deg) scale(1)'},{transform:`rotateY(270deg) scale(${big})`}],{duration:RM?10:170,easing:'ease-in'}).finished.catch(()=>{});
-      if(cur!==C)return;b.querySelector('.cfront').innerHTML=cardHTML(o);
+      if(gone())return;b.querySelector('.cfront').innerHTML=cardHTML(o);
       fl.animate([{transform:`rotateY(90deg) scale(${big})`},{transform:`rotateY(180deg) scale(${big})`,offset:.45},{transform:`rotateY(180deg) scale(${big})`,offset:.7},{transform:'rotateY(180deg) scale(1)'}],{duration:RM?10:o.fin==='R'?900:560,easing:'cubic-bezier(.2,.9,.3,1)'});
       setTimeout(()=>{b.classList.add('settled');b.classList.remove('finfx')},o.fin==='R'?900:560);
       const r=b.getBoundingClientRect();b.classList.add(o.fin==='R'?'royalpop':'gleam');
       burst(o.fin==='R'?'C':'S',r.left+r.width/2,r.top+r.height/2,o.fin==='R'?140:30);
       if(o.fin==='R'){flash('rgba(255,240,210,.8)');setTimeout(()=>{flash('rgba(220,200,255,.55)');burst('C',r.left+r.width/2,r.top+r.height*.3,90)},300)}
       setTimeout(()=>b.classList.remove('royalpop'),900);setTimeout(()=>b.classList.remove('gleam'),1500);
-      await wait(o.fin==='R'?1000:520);
+      await nap(o.fin==='R'?1000:520);
     }
-    if(cur!==C)return;await wait(300);$('sbar').style.visibility='';
+    if(gone())return;await nap(300);
   }
+  C.finShown=true;
+  if(C.all&&C.pg<C.all.length/10-1)return pageDone(C);
+  wrapUp(C);
+}
+// 結果のまとめ（100連は全体で集計して一覧を出す）
+async function wrapUp(C){
+  const all=C.all||C.out,cnt=f=>all.filter(f).length;
+  const sh=cnt(o=>o.fin==='S'),ry=cnt(o=>o.fin==='R'),nw=cnt(o=>!o.before),top=cnt(o=>isTop(o.c.r)),os=cnt(o=>o.oshi);
   C.finShown=true;setPity('pityShow',st.pity);const got=compAward();st.pending=null;save();
+  if(C.all)showList100(C);
+  $('sbar').innerHTML='';
   // コンプ特典：結果がそろったあとに1枚ずつ特別演出
   if(got.length){$('sbar').style.visibility='hidden';await wait(400);
     for(const s of got){if(cur!==C)return;await compShow({c:s,fin:'R',before:0,cnt:1,oshi:st.oshi[s.g.id]===s.n,top1:st.oshi[s.g.id]===s.n&&st.top===s.n})}
-    if(cur!==C)return;$('sbar').style.visibility=''}
+    if(cur!==C)return}
+  $('sbar').style.visibility='';
   $('sum').innerHTML=`${got.length?`COMPLETE<b>${got.length}</b>　`:''}NEW<b>${nw}</b>${top?`　UR+<b>${top}</b>`:''}${os?`　推し<b>${os}</b>`:''}${ry?`　ROYAL<b>${ry}</b>`:''}${sh?`　SHINE<b>${sh}</b>`:''}　<span style="opacity:.7">タップで拡大</span>`;
-  $('sbar').innerHTML=`<button class="btn glass" id="close" type="button">とじる</button><button class="btn gold" id="again" type="button">もう一度${C.n===10?'10連':'1回'}</button>`;
+  $('sbar').innerHTML=`<button class="btn glass" id="close" type="button">とじる</button><button class="btn gold" id="again" type="button">もう一度${C.n===100?'100連':C.n===10?'10連':'1回'}</button>`;
   $('close').onclick=closeShow;$('again').onclick=()=>start(C.n);
 }
 function closeShow(){$('show').classList.remove('on');document.body.classList.remove('showing');cur=null;renderHome();$('b10').focus()}
@@ -1333,7 +1427,7 @@ const spOwned=()=>SPC.filter(s=>st.own[s.id+'|R']).length;
 const CP_DIS=10,CP_CRAFT=30;
 const cpOf=r=>st.cp[r]||0;
 function dropFromGroups(key){(st.groups||[]).forEach(g=>{g.cards=g.cards.filter(k=>k!==key);if(g.center===key)g.center=''})}
-function dismantle(key,n=1){const e=ownEntry(key);if(!e||e.c.sp||e.cnt<n||n<1)return 0;
+function dismantle(key,n=1){const e=ownEntry(key);if(!e||e.c.sp||n<1||e.cnt-n<1)return 0; // 1枚は必ず残す（2枚以上のときだけ分解できる）
   st.own[key]-=n;if(!st.own[key]){delete st.own[key];dropFromGroups(key)}st.cp[e.c.r]=cpOf(e.c.r)+CP_DIS*n;return CP_DIS*n}
 function craft(c){if(!c||c.sp||cpOf(c.r)<CP_CRAFT)return false;st.cp[c.r]-=CP_CRAFT;st.own[c.id]=(st.own[c.id]||0)+1;return true}
 // ダブり：同じカード・同じ加工の2枚目以降
@@ -1343,9 +1437,10 @@ const twoTap=(b,label,fn)=>{let armed=0;b.onclick=e=>{e.stopPropagation();if(!ar
 function zoomOwn(key){const e=ownEntry(key);if(!e||!e.cnt)return $('zoom').classList.remove('on');
   const o={c:e.c,fin:e.fin,coll:1,cnt:e.cnt,oshi:st.oshi[e.c.g.id]===e.c.n,top1:st.top===e.c.n};
   if(e.c.sp)return zoom(o,'<div class="zact"><p class="zinfo">コンプ特典のカードは分解できません</p></div>');
+  const can=e.cnt>=2;
   zoom(o,`<div class="zact"><p class="zinfo">所持 ×${e.cnt}${e.fin?`（${FINNAME[e.fin]}）`:''}　<span class="rt ${e.c.r}">${e.c.r}</span> CP ${cpOf(e.c.r)}</p>
-    <button class="btn glass" type="button" id="zDis">分解する<small>+${CP_DIS} ${e.c.r} CP</small></button></div>`);
-  twoTap($('zDis'),`${e.cnt===1?'最後の1枚です。':''}もう一度押すと分解<small>${e.fin?FINNAME[e.fin]+'の加工も消えます':'+'+CP_DIS+' '+e.c.r+' CP'}</small>`,()=>{dismantle(key);save();renderCol();zoomOwn(key)});
+    <button class="btn glass" type="button" id="zDis"${can?'':' disabled'}>${can?'分解する':'分解できません'}<small>${can?`+${CP_DIS} ${e.c.r} CP（1枚は残ります）`:'2枚以上持っているときだけ分解できます'}</small></button></div>`);
+  if(can)twoTap($('zDis'),`もう一度押すと分解<small>+${CP_DIS} ${e.c.r} CP</small>`,()=>{dismantle(key);save();renderCol();zoomOwn(key)});
 }
 function zoomMiss(id){const c=CMAP[id];if(!c)return;const ok=cpOf(c.r)>=CP_CRAFT;
   zoom({c,fin:'',coll:1,cnt:0,oshi:st.oshi[c.g.id]===c.n,top1:st.top===c.n},`<div class="zact"><p class="zinfo">未所持　<span class="rt ${c.r}">${c.r}</span> CP ${cpOf(c.r)} / ${CP_CRAFT}</p>
@@ -1417,7 +1512,7 @@ let rs=0;$('resetOwn').onclick=()=>{const b=$('resetOwn');if(!rs){rs=1;b.textCon
   // 所持カードが消えるので、マイグループのメンバーも空にする（グループ名・色は残す）
   st.own={};st.cp={};st.pity=0;(st.groups||[]).forEach(g=>{g.cards=[];g.center=''});save();rs=0;b.textContent='リセットしました';renderHome()};
 $('bOshi').onclick=openOshi;$('bCol').onclick=openCol;$('bRate').onclick=openRate;$('bGrp').onclick=openGroups;
-$('b1').onclick=()=>start(1);$('b10').onclick=()=>start(10);
+$('b1').onclick=()=>start(1);$('b10').onclick=()=>start(10);$('b100').onclick=()=>start(100);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('zoom').classList.contains('on'))$('zoom').classList.remove('on');else document.querySelectorAll('.sheet.on').forEach(s=>{if(s.id==='shOshi'){st.asked=true;save()}s.classList.remove('on')})}});
 buildCar();
 renderHome();

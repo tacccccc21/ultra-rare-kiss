@@ -10,7 +10,7 @@
   - テストでブラウザから関数を触りたいときは、テスト用コピーのブロック末尾に `window.CARDS=CARDS;window.cardHTML=cardHTML;` などを差し込みます。
   - 本番ファイルには入れないでください。
 - 対象はスマホ（iPhone幅 360〜430px）。PCでも動きます。
-- 公開はNetlify Drop（`index.html` を入れたフォルダをドラッグ）。テスト運営中。
+- 公開はGitHub経由（`main` にプッシュすると反映）。テスト運営中。
 
 ## コードの地図（上から順）
 
@@ -32,7 +32,8 @@
 | `renderHome()` | トップ画面 |
 | `start()` → `chain()` → `dealCards()` | パック表示 → 連続開封 → カードを配る |
 | `flipOne()` / `bindSwipe()` / `revealAll()` | カードをめくる（タップ・なぞる・すべてめくる／スキップ） |
-| `finish()` | 全部めくり終わったあとの加工チェック → 結果サマリー |
+| `finish()` / `wrapUp()` | 加工チェック（スキップ可）→ 結果サマリー。100連はページごとに `pageDone()`、最後に `wrapUp()` |
+| `dealBox()` / `openBox()` / `skipAll()` / `showList100()` | 100連（BOX）。`cur.all` が100枚、`cur.out` は今の10枚、`cur.pg` がページ |
 | `urPop()` / `hero()` / `compShow()` / `kojo()` / `penlight()` | URズーム＋金の光 / Cズームアップ / コンプ特典の演出（`finish()` から） / ガチ恋口上 / ペンライト |
 | `CALL` | ガチ恋口上で使う愛称（現場での呼び名） |
 | `zoom()` / `tilt()` | 拡大表示と、指でなぞって傾ける処理 |
@@ -73,7 +74,8 @@ CP_DIS=10, CP_CRAFT=30                           // 分解でもらえるCP／�
 ```
 
 - 抽選の流れ：まずメンバーを均等に選ぶ（グループのパックはそのグループの中から） → レアリティを抽選 → そのメンバーのそのレアのカードを選ぶ（なければひとつ下のレアへ）。
-- 10連はSSR以上を1枚保証。
+- 10連はSSR以上を1枚保証。100連は10枚ごとに同じ保証。
+- 分解は2枚以上のときだけ（`dismantle()` が1枚は必ず残す）。
 - 推し・最推しは確率に影響しません（演出だけ）。推しのペンライトはSSR以上（SSR・UR・C）のときだけ出ます。
 
 ## 保存データ（localStorage）
@@ -89,7 +91,7 @@ CP_DIS=10, CP_CRAFT=30                           // 分解でもらえるCP／�
   - `asked`：初回の推し選択を済ませたか
   - `pity`：天井カウント（全パック共通）
   - `pack`：選んでいるパック（`all` / `el` / `nm` / `nj`）
-  - `pending`：開封途中の結果（`{n, pack, pb:引く前の天井, out:[{k:カードID, fin, before, cnt, oshi, top1, promo, stealth}]}`）。`finish()` で `null` に戻す。リロード時に残っていれば `resumePending()` で開封を再開する
+  - `pending`：開封途中の結果（`{n, pack, pb:引く前の天井, pg:100連のページ, out:[{k:カードID, fin, before, cnt, oshi, top1, promo, stealth}]}`）。`finish()` で `null` に戻す。リロード時に残っていれば `resumePending()` で開封を再開する
   - コンプ特典の所持キーは `グループid|名前|トリプルデート|C|R`（常にロイヤル）
   - `cp`：分解・生成のポイント。`{C:数, UR:数, …}`（レアごと）
   - `groups`：オリジナルグループの配列。各要素は `{id, name, color, cards:[所持カードのキー…], center:'キー'}`
