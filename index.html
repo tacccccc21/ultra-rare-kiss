@@ -370,7 +370,7 @@ body.showing .stage *{animation-play-state:paused}
 .zc .card .sand b,.hero .card .sand b{rotate:calc(var(--r) + var(--tx,0)*var(--k)*300deg)}
 .mc .card .sand{display:none}
 /* 普段はふわふわ漂う（傾けたときの流れは translate、ふわふわは transform で別々に動かす） */
-.card .sand b{opacity:.88}
+.card .sand b{opacity:.88}.card .sand b.cr{scale:1.45}
 /* 1粒ずつ違う道筋・速さで、ランダムに漂う（拡大表示・ズームアップ演出のときだけ動かす） */
 :is(.zc,.hero,.urp) .card .sand b{animation:sandF var(--fd) ease-in-out var(--fl) infinite}
 @keyframes sandF{0%,100%{transform:translate(0,0) rotate(0)}
@@ -702,6 +702,9 @@ body.showing .sbar{display:flex}
 .pl .msg.t1 b{font-size:clamp(36px,12vw,54px)}
 .pl .msg em{display:block;font:700 15px var(--maru);font-style:normal;letter-spacing:.1em;margin-top:4px;color:#fff;text-shadow:0 0 10px var(--c)}
 /* ガチ恋口上 */
+/* ガチ恋演出（口上＋ペンライト）の右上のスキップボタン。画面のどこをタップしても飛ばないように、ボタンだけで飛ばす */
+.fxskip{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:40;display:none;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(20,8,26,.55);color:#fff;font:700 13px var(--maru);letter-spacing:.08em}
+.fxskip.on{display:block}
 .kojo{position:fixed;inset:0;z-index:33;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;padding:0 12px;background:#14081a}
 .kojo.on{display:flex}
 .kojo::after{content:"";position:absolute;inset:-140px;z-index:0;background:repeating-linear-gradient(-30deg,color-mix(in srgb,var(--c) 28%,#14081a) 0 26px,transparent 26px 52px);animation:stripes 1.2s linear infinite}
@@ -782,6 +785,7 @@ ul.rules li{margin:5px 0}
 <div class="urp" id="urp" role="dialog" aria-label="ウルトラレアカード"></div>
 <div class="hero" id="hero" role="dialog" aria-label="センターカード"></div>
 <div class="kojo" id="kojo" role="dialog" aria-label="ガチ恋口上"></div>
+<button class="fxskip" id="fxSkip" type="button">スキップ ›</button>
 <div class="pl" id="pl"></div>
 <div class="zoom" id="zoom"></div>
 <canvas class="fx" id="fgfx"></canvas>
@@ -1049,9 +1053,10 @@ function draw(n,pk){
   save();return out;
 }
 const pad=n=>String(n).padStart(4,'0');
-// センターレアのカードの中の「ロゴの砂」。傾けるとサーっと流れる（位置・速さはカードごとに固定の疑似乱数）
+// センターレアのカードの中の「砂」（ハート・ダイヤ・王冠）。傾けるとサーっと流れる（位置・速さはカードごとに固定の疑似乱数）
 function sandHTML(c){
-  const gs=c.sp?['=','≠','≒']:[c.g.sym],cols=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fcfa8','#ff8ac0','var(--gc)','var(--gc)'];
+  const gs=['♥\uFE0E','♦\uFE0E','♛\uFE0E'], // ハート・ダイヤ・王冠の砂（\uFE0Eで絵文字にならないように）
+   cols=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fcfa8','#ff8ac0','var(--gc)','var(--gc)'];
   let h=c.no*9301+49297,rnd=()=>(h=(h*9301+49297)%233280)/233280,out='';
   // カード全体にバランスよく散らばる（マスに1粒ずつ、マスの中でずらす）。
   // 見えている範囲の外側（左右・上下）にも敷きつめておき、傾けたときに外から流れ込んで、傾けた先にも砂がある
@@ -1059,7 +1064,7 @@ function sandHTML(c){
   const fv=()=>(rnd()*2-1).toFixed(2);
   for(let i=0;i<CO*RO;i++){const cx=i%CO,cy=Math.floor(i/CO),x=X0+(cx+.1+rnd()*.8)*(XW/CO),y=Y0+(cy+.1+rnd()*.8)*(YW/RO);
     const dot=rnd()<.25,k=(.6+rnd()*.8).toFixed(2),d=(.45+rnd()*1.1).toFixed(2);
-    out+=`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(4+rnd()*6).toFixed(1)}s;--fl:-${(rnd()*10).toFixed(1)}s;--ax:${fv()};--ay:${fv()};--bx:${fv()};--by:${fv()};--cx:${fv()};--cy:${fv()};--fr:${fv()};color:${cols[Math.floor(rnd()*cols.length)]};font-size:${dot?2.2:(3.2+rnd()*2).toFixed(1)}cqw">${dot?'✦':gs[i%gs.length]}</b>`}
+    const g=gs[i%gs.length];out+=`<b${!dot&&i%gs.length===2?' class="cr"':''} style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(4+rnd()*6).toFixed(1)}s;--fl:-${(rnd()*10).toFixed(1)}s;--ax:${fv()};--ay:${fv()};--bx:${fv()};--by:${fv()};--cx:${fv()};--cy:${fv()};--fr:${fv()};color:${cols[Math.floor(rnd()*cols.length)]};font-size:${dot?2.2:(3.2+rnd()*2).toFixed(1)}cqw">${dot?'✦':g}</b>`}
   return `<i class="sand">${out}</i>`}
 function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
@@ -1334,7 +1339,7 @@ async function flipOne(i,fast){
     const r=b.getBoundingClientRect();flash(o.c.r==='C'?'rgba(240,210,255,.75)':'rgba(255,215,120,.75)');burst(o.c.r,r.left+r.width/2,r.top+r.height/2);await wait(700)}
   // 最推しのC：めくる前に口上→ペンライト、そのあとめくってズームアップ
   const pre=o.c.r==='C'&&o.top1;
-  if(pre){const r0=cur.run;o.kojoShown=true;showQ=showQ.then(async()=>{if(cur?.run!==r0)return;await swipeDone();await kojo(o,false);await penlight(o,fast,true)});await showQ} // 口上はスキップ中でも通常の速さで出す
+  if(pre){const r0=cur.run;o.kojoShown=true;showQ=showQ.then(async()=>{if(cur?.run!==r0)return;await swipeDone();await gachikoi(o,fast)});await showQ} // 口上はスキップ中でも通常の速さで出す
   b.classList.add('open');b.setAttribute('aria-label',`${o.c.r} ${o.c.n}『${o.c.s}』`);cur.opened++;
   if(o.c.r==='SSR'&&!fast){const r=b.getBoundingClientRect();setTimeout(()=>burst('S',r.left+r.width/2,r.top+r.height/2),300)}
   b.dataset.t=Date.now();setTimeout(()=>b.classList.add('settled'),750);
@@ -1404,7 +1409,7 @@ async function wrapUp(C){
   // 100連を「結果まで飛ばす」で飛ばした最推しのCも、ガチ恋口上だけは出す
   if(C.all)showList100(C);
   $('sbar').innerHTML=''; // 古いボタン（すべてめくる等）を演出の手前に残さない
-  for(const o of all){if(o.c.r!=='C'||!o.top1||o.kojoShown||cur!==C)continue;o.kojoShown=true;await kojo(o,false);await penlight(o,false,true);
+  for(const o of all){if(o.c.r!=='C'||!o.top1||o.kojoShown||cur!==C)continue;o.kojoShown=true;await gachikoi(o,false);
     const sl=$('phase').querySelector(`.pick[data-i="${all.indexOf(o)}"]`);if(sl&&cur===C){sl.scrollIntoView({block:'center'});await hero(o,sl,false)}}
   if(cur!==C)return;
   // コンプ特典：結果がそろったあとに1枚ずつ特別演出
@@ -1533,21 +1538,23 @@ function kojo(o,fast){
     const n=o.c.n,cs=colors(n),el=$('kojo');el.style.setProperty('--c',cs[0]);
     const L=['言いたいことがあるんだよ！',`やっぱり${CALL[n]||n}はかわいいよ！`,'好き好き大好き やっぱ好き！','やっと見つけたお姫様','俺が生まれてきた理由','それはお前に出会うため','俺と一緒に人生歩もう','世界で一番 愛してる','ア・イ・シ・テ・ル！'];
     el.innerHTML=`<div class="hd">♛ GACHIKOI CALL</div>`;el.classList.add('on');
-    // 口上は飛ばせない（最後まで流す）
-    const skip=false;let done=false;el.onclick=null;
+    // 画面タップでは飛ばない。右上のスキップボタン（fxSkip）だけで飛ばす
+    let done=false;el.onclick=null;
     const end=()=>{if(done)return;done=true;el.onclick=null;el.classList.remove('on');el.innerHTML='';res()};
     const step=RM?40:fast?220:360;
     for(let i=0;i<L.length;i++){
-      if(skip&&i<L.length-1)continue;
+      if(fxSkip)break;
       el.querySelectorAll('.ln').forEach((x,k,a)=>{x.classList.add('old');if(a.length-k>3)x.remove()});
       const d=document.createElement('div');d.className='ln'+(i===L.length-1?' fin':'');d.textContent=L[i];el.appendChild(d);
       if(i===L.length-1){el.querySelectorAll('.ln.old').forEach(x=>x.remove());flash('rgba(255,200,230,.8)');burstHearts(cs);burst('C');setTimeout(()=>burstHearts(cs),500)}
-      if(i===L.length-1)await wait(skip?1400:fast?1100:1700);
-      else{const t=Date.now();while(!skip&&Date.now()-t<step)await wait(30)}
+      const t=Date.now(),ms=i===L.length-1?(fast?1100:1700):step;while(!fxSkip&&Date.now()-t<ms)await wait(30);
     }
     end();
   });
 }
+let fxSkip=false;
+async function gachikoi(o,fast){const b=$('fxSkip');fxSkip=false;b.classList.add('on');b.onclick=()=>{fxSkip=true;b.classList.remove('on')};
+  try{await kojo(o,false);if(!fxSkip)await penlight(o,fast,true)}finally{b.classList.remove('on');b.onclick=null}}
 async function penlight(o,fast,hide){
   const cs=colors(o.c.n),el=$('pl'),T=o.top1,N=T?26:16;el.classList.toggle('t1',!!T);el.style.setProperty('--c',cs[0]);
   el.innerHTML=Array.from({length:N},(_,k)=>`<i class="stick" style="--c:${cs[k%cs.length]};left:${(k+.5)/N*100}%;margin-left:-5px;animation-delay:${(k%2)*-.25}s,${k*22}ms"></i>`).join('')+
@@ -1555,8 +1562,8 @@ async function penlight(o,fast,hide){
   el.classList.add('on');
   if(T&&!RM){burstHearts(cs);setTimeout(()=>burstHearts(cs),600)}
   // タップで少し早く終われる（最初の0.8秒は受け付けない）
-  const t0=Date.now(),D=fast?1000:T?3000:2000;let tapped=false;el.onclick=()=>{if(Date.now()-t0>800)tapped=true};
-  while(!tapped&&Date.now()-t0<D)await wait(40);
+  const t0=Date.now(),D=fast?1000:hide?1300:T?3000:2000;let tapped=false;el.onclick=()=>{if(Date.now()-t0>800)tapped=true}; // ガチ恋演出のあと（hide）は早めに発表へ
+  while(!tapped&&!(hide&&fxSkip)&&Date.now()-t0<D)await wait(40);
   el.onclick=null;el.classList.remove('on');
 }
 // 演出が閉じた直後の連打で、下のカードの拡大表示が開かないようにする
