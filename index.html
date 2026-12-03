@@ -657,6 +657,7 @@ body.showing .sbar{display:flex}
 .quake{animation:quake .45s}
 @keyframes quake{10%,50%,90%{translate:-7px 4px}30%,70%{translate:7px -5px}}
 /* penlights */
+.hero,.urp,.kojo,.pl{touch-action:none}
 .pl{position:fixed;inset:0;z-index:28;pointer-events:none;display:none}
 .pl.on{display:block;pointer-events:auto} /* 演出中のタップを後ろのカードに通さない */
 .pl .stick{position:absolute;bottom:calc(var(--sbh,90px) - 50px);width:11px;height:130px;border-radius:7px;background:linear-gradient(#fff 0,var(--c) 18%,var(--c));box-shadow:0 0 14px var(--c),0 0 40px var(--c),0 0 80px color-mix(in srgb,var(--c) 50%,transparent);transform-origin:50% 100%;animation:wave .5s ease-in-out infinite alternate,rise .5s cubic-bezier(.2,1.3,.4,1) backwards}
@@ -1406,7 +1407,7 @@ function urPop(o,slot,fast){
     const end=async()=>{if(done)return;done=true;popEnd=null;el.onclick=null;el.classList.remove('lit');
       const r2=slot.getBoundingClientRect();
       await hc.animate([{transform:'none'},{transform:`translate(${r2.left-tx}px,${r2.top-ty}px) scale(${r2.width/W})`}],{duration:RM?10:300,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;
-      slot.style.visibility='';el.classList.remove('on');el.innerHTML='';res()};
+      slot.style.visibility='';el.classList.remove('on');el.innerHTML='';guardTaps();res()};
     popEnd=end;setTimeout(()=>{el.onclick=end},fast?150:400);
     setTimeout(end,RM?1200:fast?1300:2600);
   });
@@ -1440,7 +1441,7 @@ function hero(o,slot,fast){
       const r2=slot.getBoundingClientRect();
       const b=hc.animate([{transform:'perspective(1000px) translate(0,0) scale(1)'},{transform:`perspective(1000px) translate(${r2.left-tx}px,${r2.top-ty}px) scale(${r2.width/W})`}],{duration:RM?10:380,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
       el.querySelector('.info').classList.remove('on');el.querySelector('.rays').classList.remove('on');el.querySelector('.rays2').classList.remove('on');
-      await b.finished;slot.style.visibility='';el.classList.remove('on');el.innerHTML='';res()};
+      await b.finished;slot.style.visibility='';el.classList.remove('on');el.innerHTML='';guardTaps();res()};
     popEnd=end;setTimeout(()=>{el.querySelector('.tap')?.classList.add('on');el.onclick=end},fast?300:700);
     setTimeout(end,RM?1500:fast?1900:7000);
   });
@@ -1489,7 +1490,7 @@ function compShow(o){
     let done=false;
     const end=async()=>{if(done)return;done=true;el.onclick=null;
       await hc.animate([{opacity:1,transform:'perspective(1000px) scale(1)'},{opacity:0,transform:'perspective(1000px) scale(.9)'}],{duration:RM?10:300,fill:'forwards'}).finished;
-      el.classList.remove('on');el.innerHTML='';res()};
+      el.classList.remove('on');el.innerHTML='';guardTaps();res()};
     setTimeout(()=>{tap.textContent='TAP TO CONTINUE';tap.classList.add('on');el.onclick=end},700);
     setTimeout(end,RM?1500:9000);
   });
@@ -1530,7 +1531,11 @@ async function penlight(o,fast,hide){
   while(!tapped&&Date.now()-t0<D)await wait(40);
   el.onclick=null;el.classList.remove('on');
 }
-const fxOn=()=>!!document.querySelector('.kojo.on,.pl.on,.hero.on,.urp.on');
+// 演出が閉じた直後の連打で、下のカードの拡大表示が開かないようにする
+let tapGuard=0;const guardTaps=()=>{tapGuard=Date.now()+700};
+// 連打が続いている間は延長する（指を止めてから0.5秒は開かない）
+addEventListener('pointerdown',()=>{if(Date.now()<tapGuard)tapGuard=Date.now()+500},true);
+const fxOn=()=>!!document.querySelector('.kojo.on,.pl.on,.hero.on,.urp.on')||Date.now()<tapGuard;
 function zoom(o,act=''){if(fxOn())return;const z=$('zoom');z.innerHTML=`<div class="zc">${cardHTML(cur&&!cur.finShown?{...o,fin:''}:o)}</div>${act}<p>なぞるとカードが傾きます・タップでとじる</p>`;z.classList.add('on');
   const card=z.querySelector('.card');tilt(card,32);z.onclick=e=>{if(e.target===z||e.target.tagName==='P')z.classList.remove('on')};card.onclick=()=>z.classList.remove('on')}
 /* ---------- オリジナルグループ ---------- */
