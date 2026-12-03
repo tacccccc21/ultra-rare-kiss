@@ -382,7 +382,9 @@ body.showing .stage *{animation-play-state:paused}
 .zc .card .sand b,.hero .card .sand b{rotate:calc(var(--r) + var(--tx,0)*var(--k)*300deg)}
 .mc .card .sand{display:none}
 /* 普段はふわふわ漂う（傾けたときの流れは translate、ふわふわは transform で別々に動かす） */
-.card .sand b{opacity:.88}.card .sand b.cr{scale:1.35} /* 王冠は字形が小さいので、見た目の大きさをそろえる */
+.card .sand b{opacity:.9;width:5.6cqw;height:5.6cqw}
+.card .sand svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;paint-order:stroke}
+.card .sand svg .ln{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1;paint-order:normal}
 /* 1粒ずつ違う道筋・速さで、ランダムに漂う（拡大表示・ズームアップ演出のときだけ動かす） */
 :is(.zc,.hero,.urp) .card .sand b{animation:sandF var(--fd) ease-in-out var(--fl) infinite}
 @keyframes sandF{0%,100%{transform:translate(0,0) rotate(0)}
@@ -1066,9 +1068,13 @@ function draw(n,pk){
 }
 const pad=n=>String(n).padStart(4,'0');
 // センターレアのカードの中の砂（グループごとにハート・ダイヤ・王冠）。傾けるとサーっと流れる（位置・速さはカードごとに固定の疑似乱数）
+// 砂の形（図形で描くので、3種類とも同じ大きさにそろう）
+const SANDSVG={
+ el:'<svg viewBox="0 0 24 24"><path d="M12 21.2s-8-4.9-10-9.8C.6 7.9 2.9 3.8 6.9 3.8c2.2 0 3.7 1.2 5.1 3 1.4-1.8 2.9-3 5.1-3 4 0 6.3 4.1 4.9 7.6-2 4.9-10 9.8-10 9.8z"/></svg>',
+ nm:'<svg viewBox="0 0 24 24"><path d="M6.2 3h11.6L23 9.3 12 21.6 1 9.3z"/><path class="ln" d="M1.6 9.3h20.8M8.6 3l-2 6.3L12 21M15.4 3l2 6.3L12 21M8.6 3 12 9.3 15.4 3"/></svg>',
+ nj:'<svg viewBox="0 0 24 24"><path d="M2.5 7.5 7.4 11.6 12 3.4l4.6 8.2 4.9-4.1-1.7 10.6H4.2z"/><rect x="4" y="19.2" width="16" height="2.6" rx="1.2"/></svg>'};
 function sandHTML(c){
-  const SG={el:'♥\uFE0E',nm:'♦\uFE0E',nj:'♛\uFE0E'}, // ＝LOVEはハート・≠MEはダイヤ・≒JOYは王冠（\uFE0Eで絵文字にならないように）
-   gs=c.sp?Object.values(SG):[SG[c.g.id]], // コンプ特典は3種まぜる
+  const gs=c.sp?['el','nm','nj']:[c.g.id], // ＝LOVEはハート・≠MEはダイヤモンド・≒JOYは王冠（コンプ特典は3種まぜる）
    cols=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fcfa8','#ff8ac0','var(--gc)','var(--gc)'];
   let h=c.no*9301+49297,rnd=()=>(h=(h*9301+49297)%233280)/233280,out='';
   // カード全体にバランスよく散らばる（マスに1粒ずつ、マスの中でずらす）。
@@ -1077,7 +1083,7 @@ function sandHTML(c){
   const fv=()=>(rnd()*2-1).toFixed(2);
   for(let i=0;i<CO*RO;i++){const cx=i%CO,cy=Math.floor(i/CO),x=X0+(cx+.1+rnd()*.8)*(XW/CO),y=Y0+(cy+.1+rnd()*.8)*(YW/RO);
     const dot=(rnd(),false),k=(.6+rnd()*.8).toFixed(2),d=(.45+rnd()*1.1).toFixed(2);
-    const g=gs[i%gs.length];out+=`<b${g===SG.nj?' class="cr"':''} style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(4+rnd()*6).toFixed(1)}s;--fl:-${(rnd()*10).toFixed(1)}s;--ax:${fv()};--ay:${fv()};--bx:${fv()};--by:${fv()};--cx:${fv()};--cy:${fv()};--fr:${fv()};color:${cols[Math.floor(rnd()*cols.length)]}">${dot?'✦':g}</b>`}
+    const g=gs[i%gs.length];out+=`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(4+rnd()*6).toFixed(1)}s;--fl:-${(rnd()*10).toFixed(1)}s;--ax:${fv()};--ay:${fv()};--bx:${fv()};--by:${fv()};--cx:${fv()};--cy:${fv()};--fr:${fv()};color:${cols[Math.floor(rnd()*cols.length)]}">${SANDSVG[g]}</b>`}
   return `<i class="sand">${out}</i>`}
 function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
