@@ -19,7 +19,7 @@ window.ART={
 "img/art/el/諸橋沙夏/morohasi_sana.webp"
 ],
 "el|野口衣織": [
-"img/art/el/野口衣織/noguthi_iori.webp"
+"img/art/el/野口衣織/noguchi_iori.webp"
 ],
 "el|音嶋莉沙": [
 "img/art/el/音嶋莉沙/otojima_risa.webp"
