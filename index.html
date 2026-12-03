@@ -309,7 +309,7 @@ body:has(.sheet.on) .stage *,body:has(.sheet.on) .app *{animation-play-state:pau
 .art .sym{position:absolute;left:50%;top:22cqw;translate:-50% 0;width:58cqw;height:58cqw;fill:var(--gc);stroke:rgba(255,255,255,.95);stroke-width:2.5;paint-order:stroke;opacity:.88}
 /* イラスト：背景・放射光・加工の箔・砂の上、王冠・文字の下。切り抜き（透明）なので後ろのメンバーカラーや箔が見える */
 .art .chara{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:3;pointer-events:none;-webkit-user-drag:none;user-select:none;
- scale:1.22;transform-origin:50% 6%} /* 少し大きくして、顔がプレートより上に来るように */
+ scale:1.22;transform-origin:50% 6%;translate:0 -6cqw} /* 少し大きくして上にずらし、顔がプレートより上に来るように */
 /* 加工の箔（z-index:2）・センターレアの砂（z-index:1）は絵の後ろ＝背景側だけに出す（顔にかからないように） */
 .card.has-art .art{isolation:isolate}
 .card.has-art .holo{opacity:.18} /* UR・CRのホロは絵の上にかかるので控えめに（顔の色が変わらないように） */ /* 絵の部分の重なりを中で完結させる（プレート・レア・NEWなどの文字が必ず上） */
