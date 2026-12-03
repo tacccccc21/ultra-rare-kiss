@@ -16,6 +16,7 @@
  --serif:"Fredoka","Zen Maru Gothic",sans-serif;--maru:"Zen Maru Gothic",system-ui,sans-serif;--kaku:"Zen Kaku Gothic New",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+*{touch-action:manipulation} /* ダブルタップでの拡大を止める（ピンチ拡大は残す） */
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--kaku);overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -310,7 +311,26 @@ body.showing .stage *{animation-play-state:paused}
   radial-gradient(circle,rgba(255,255,255,.85) 0 .26cqw,transparent .5cqw) 1.2cqw 1.4cqw/3.3cqw 3cqw,
   linear-gradient(115deg,var(--rb)) var(--mx) var(--my)/260% 260%;
  box-shadow:0 0 0 .5cqw rgba(255,255,255,.95) inset,0 0 12px rgba(255,170,240,.55),0 10px 22px -10px rgba(0,0,0,.8)}
-.slot.settled .card.fin-R,.zc .card.fin-R{animation:prismF 2.6s ease-in-out infinite alternate}
+.slot.settled .card.fin-R,.zc .card.fin-R,.hero .hc.lit .card.fin-R{animation:prismF 2.6s ease-in-out infinite alternate,royalAura 3s linear infinite}
+/* ロイヤルの外側の虹色オーラ（めくり終わってから） */
+@keyframes royalAura{
+ 0%,100%{box-shadow:0 0 0 .5cqw rgba(255,255,255,.95) inset,0 0 3cqw .6cqw rgba(255,95,174,.9),0 0 9cqw 1.5cqw rgba(255,95,174,.45)}
+ 20%{box-shadow:0 0 0 .5cqw rgba(255,255,255,.95) inset,0 0 3cqw .6cqw rgba(255,216,74,.9),0 0 9cqw 1.5cqw rgba(255,216,74,.45)}
+ 40%{box-shadow:0 0 0 .5cqw rgba(255,255,255,.95) inset,0 0 3cqw .6cqw rgba(79,242,200,.9),0 0 9cqw 1.5cqw rgba(79,242,200,.45)}
+ 60%{box-shadow:0 0 0 .5cqw rgba(255,255,255,.95) inset,0 0 3cqw .6cqw rgba(88,168,255,.9),0 0 9cqw 1.5cqw rgba(88,168,255,.45)}
+ 80%{box-shadow:0 0 0 .5cqw rgba(255,255,255,.95) inset,0 0 3cqw .6cqw rgba(196,107,255,.9),0 0 9cqw 1.5cqw rgba(196,107,255,.45)}}
+/* イラストの中で回る虹の光線 */
+.card.fin-R .art .fin .rbeam{position:absolute;left:50%;top:40%;width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;border-radius:50%;z-index:1;mix-blend-mode:soft-light;opacity:.9;
+ background:repeating-conic-gradient(rgba(255,255,255,.95) 0 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(circle,#000 6%,transparent 60%);mask:radial-gradient(circle,#000 6%,transparent 60%);animation:spin 10s linear infinite}
+.card.fin-R .art .fin b:nth-child(8){left:18%;top:76%;animation-delay:-.5s;animation-duration:1.35s;width:12cqw}
+.card.fin-R .art .fin b:nth-child(9){left:84%;top:30%;animation-delay:-1s;animation-duration:1.15s;width:9cqw}
+.card.fin-R .art .fin b:nth-child(10){left:40%;top:22%;animation-delay:-.3s;animation-duration:1.55s;width:14cqw}
+.card.fin-R .art .fin b:nth-child(11){left:70%;top:78%;animation-delay:-.8s;animation-duration:1.1s;width:10cqw}
+.card.fin-R .art .fin b:nth-child(12){left:-2%;top:30%;animation-delay:-1.4s;animation-duration:1.45s;width:11cqw}
+/* 名前の虹色を流す */
+.slot.settled .card.fin-R .nm,.zc .card.fin-R .nm,.hero .hc.lit .card.fin-R .nm{background-image:linear-gradient(90deg,#d94f9a,#c8961c,#2aa98c,#5d6fe0,#b04fe0,#d94f9a);background-size:200% 100%;animation:nmFlow 2.4s linear infinite}
+@keyframes nmFlow{to{background-position:200% 0}}
+.mc .card .fin .rbeam{display:none}
 @keyframes prismF{from{background-position:0 0,1.2cqw 1.4cqw,0% 20%}to{background-position:0 0,1.2cqw 1.4cqw,100% 80%}}
 .card.fin-R .art .fin{z-index:2;mix-blend-mode:hard-light;opacity:.62;
  background:repeating-linear-gradient(115deg,#ff5fae 0,#ffd84a 7%,#4ff2c8 14%,#58a8ff 21%,#c46bff 28%,#ff5fae 35%);background-size:300% 300%;background-position:var(--mx) var(--my);animation:foilA 3.2s linear infinite}
@@ -361,7 +381,7 @@ body.showing .stage *{animation-play-state:paused}
 .slot{transition:translate .35s cubic-bezier(.2,1.4,.3,1),scale .35s cubic-bezier(.2,1.4,.3,1)}
 .slot.royalpop{translate:0 -10px;scale:1.12;z-index:3}
 .slot.finfx{z-index:4}
-.slot.royalpop .card{box-shadow:0 0 0 2px #ffe9a8,0 0 26px rgba(255,230,170,.95),0 0 60px rgba(200,170,255,.7)}
+.slot.royalpop .card{box-shadow:0 0 0 2px #fff,0 0 30px rgba(255,230,170,1),0 0 70px rgba(255,120,200,.75),0 0 110px rgba(120,200,255,.6)}
 /* ===== オリジナルグループ ===== */
 header{gap:8px}
 .logo .ja{font-size:clamp(17px,5.2vw,22px);white-space:nowrap}
@@ -413,6 +433,22 @@ header .ib{width:40px;height:40px;flex:none}
 /* カード一覧 */
 .colbtn{display:flex;align-items:baseline;gap:6px;margin:14px auto 0;padding:9px 16px;border-radius:99px;border:1px solid rgba(233,207,143,.45);background:rgba(255,255,255,.05);font:700 13px var(--maru);color:var(--ink)}
 .colbtn b{font:700 18px/1 var(--serif);color:var(--yel)}.colbtn small{font:600 11px var(--serif);color:var(--sub);letter-spacing:.06em}
+.cpbox{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;background:rgba(255,255,255,.035)}
+.cphd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}.cphd b{font:900 13px var(--maru)}.cphd small{font:500 10.5px var(--kaku);color:var(--sub)}
+.cpbar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.cpi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:9px;background:rgba(255,255,255,.04)}
+.cpi .rt{font-size:12px;font-style:normal}.cpi b{font:700 14px/1 var(--serif)}
+.cpbox .bulk{width:100%;min-height:50px;margin-top:9px;font-size:14px;border-radius:12px}
+.colmode{margin-bottom:12px}.colmode .chip{padding:6px 13px;min-height:36px}
+.mc.no{opacity:.42;filter:grayscale(.9)}
+.pick.miss .pscore{color:rgba(255,255,255,.35)}.pick.miss .pscore.can{color:#7ee8de}
+.zact{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px;width:min(76vw,330px)}
+.zact .zinfo{margin:0;font:700 12px var(--maru);color:#fff;letter-spacing:.06em}.zact .zinfo .rt{font-size:13px}
+.zact .btn{width:100%;min-height:54px;font-size:15px}
+.btn.armed{box-shadow:0 0 0 2px #ff8ab6,0 0 18px rgba(255,120,180,.5)}
+.btn[disabled]{opacity:.45;cursor:default}
+body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{z-index:67}
+.colsp{margin:8px 0 2px;font:700 12px var(--maru);color:var(--sub);letter-spacing:.04em}.colsp b{color:var(--yel);font:700 15px var(--serif);margin:0 2px}.colsp small{display:block;font-size:10px;font-weight:500;opacity:.8}
 .colsum{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}.colsum b{font:700 30px/1 var(--serif)}.colsum span{color:var(--sub);font:600 13px var(--serif)}
 .colbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}.colbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8ab6,#ffe36e,#7ee8de)}
 .coltabs{margin-bottom:8px}.coltabs .chip small{color:var(--sub);font:600 11px var(--serif)}
@@ -468,6 +504,11 @@ header .ib{width:40px;height:40px;flex:none}
 .hero .hnm{font:900 clamp(22px,6.6vw,32px)/1.2 var(--maru);letter-spacing:.06em;text-shadow:0 0 18px var(--c1),0 2px 10px rgba(0,0,0,.6)}
 .hero .tap{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:700 12px var(--serif);letter-spacing:.2em;color:var(--sub);opacity:0;transition:opacity .3s}
 .hero .tap.on{opacity:1}
+.hero .ctl{position:absolute;left:0;right:0;text-align:center;opacity:0;transform:scale(.7);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.hero .ctl.on{opacity:1;transform:none}
+.hero .ctl small{display:block;font:700 12px var(--maru);letter-spacing:.08em;color:#fff;opacity:.85;margin-bottom:4px}
+.hero .ctl b{display:block;font:700 clamp(30px,10vw,44px)/1 var(--serif);letter-spacing:.12em;background:linear-gradient(90deg,#ff8ab6,#ffe36e,#7ee8de,#9bb8ff,#d79bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,220,240,.6))}
+.hero .hsub{font:700 11px var(--maru);letter-spacing:.08em;color:var(--sub);margin-top:6px}
 .quake{animation:quake .45s}
 @keyframes quake{10%,50%,90%{translate:-7px 4px}30%,70%{translate:7px -5px}}
 /* penlights */
@@ -592,7 +633,8 @@ ul.rules li{margin:5px 0}
     <li>Cが出ないまま100回引くと、100回目はC確定。Cが出たらカウントは0に戻ります。</li>
     <li>天井のカウントは全パック共通です。グループのパックで天井になったときは、そのグループのメンバーのCが出ます。</li>
     <li>C＝実際にセンターを務めた曲。N〜URは参加曲で、各グループの曲を人気順に5等分（人気順は一部推定）。</li>
-    <li>加工：N〜SRは10%でシャイン。SSR以上は15%でシャイン、3%でロイヤル。加工違いは別のカードとして扱います（NEWになります）。</li>
+    <li>加工：N〜SRは20%でシャイン。SSR以上は15%でシャイン、3%でロイヤル。加工違いは別のカードとして扱います（NEWになります）。</li>
+    <li>コンプ特典：メンバーの通常カードを全種そろえると（加工違いは問いません）、そのメンバーの『トリプルデート』（C・ロイヤル加工）がもらえます。ガチャからは出ません。</li>
     <li>そのレアのカードがないとき（例：髙橋舞さんのC）は1つ下のレアになります。</li>
   </ul>
   <div class="pfoot"><button class="btn glass" id="resetOwn" type="button">所持記録をリセット</button><button class="btn gold" data-close type="button">とじる</button></div>
@@ -784,7 +826,7 @@ const COL={大谷映美里:'白・薄菫',大場花菜:'オレンジ・青',音�
  尾木波菜:'青・白',落合希来里:'黄',蟹沢萌子:'赤・水色',河口夏音:'白・オレンジ',川中子奈月心:'黒・ミント',櫻井もも:'もも・さくら',鈴木瞳美:'薄ピンク',谷崎早耶:'白・ピンク',冨田菜々風:'黄・緑',永田詩央里:'青',本田珠由記:'薄紫・水色',
  逢田珠里依:'ボルドー',天野香乃愛:'薄ピンク・黄',市原愛弓:'紫',江角怜音:'青',大信田美月:'水色',大西葵:'白',小澤愛実:'黄',髙橋舞:'オレンジ',藤沢莉子:'緑',村山結香:'赤',山田杏佳:'ピンク',山野愛月:'アイスグリーン'};
 const colors=n=>(COL[n]||'白').split('・').map(k=>HX[k]);
-const RATES=[['C',1],['UR',5],['SSR',10],['SR',20],['R',30],['N',34]],PITY=100,TIER=['UR','SSR','SR','R','N'],ORDER=RATES.map(r=>r[0]);
+const RATES=[['C',1.5],['UR',7.5],['SSR',10],['SR',20],['R',30],['N',31]],PITY=100,TIER=['UR','SSR','SR','R','N'],ORDER=RATES.map(r=>r[0]);
 const STARS={N:1,R:2,SR:3,SSR:4,UR:5};
 // 加工：N〜SRはシャイン10%まで／SSR以上はシャイン15%・ロイヤル3%
 const FIN={N:[['S',20]],R:[['S',20]],SR:[['S',20]],SSR:[['R',3],['S',15]],UR:[['R',3],['S',15]],C:[['R',3],['S',15]]};
@@ -810,10 +852,16 @@ GROUPS.forEach(g=>{
   });
 });
 const MEMS=GROUPS.flatMap(g=>g.m.map(n=>({g,n}))),HASC=MEMS.filter(m=>BY[m.g.id+'|'+m.n+'|C']);
+// コンプ特典：そのメンバーの通常カード（加工違いは問わない）を全種そろえるともらえる。ガチャからは出ない（CARDS・BYに入れない）
+// 3グループ合同曲『トリプルデート』・全員センター（C）・ロイヤル加工。所持キーは「カードID|R」
+const COMP_SONG='トリプルデート';
+const SPC=MEMS.map((m,i)=>({id:`${m.g.id}|${m.n}|${COMP_SONG}|C`,g:m.g,n:m.n,s:COMP_SONG,r:'C',no:CARDS.length+1+i,sp:1}));
+const MCARDS={};CARDS.forEach(c=>{const k=c.g.id+'|'+c.n;(MCARDS[k]=MCARDS[k]||[]).push(c)});
 const poolOf=pk=>pk&&pk!=='all'?MEMS.filter(m=>m.g.id===pk):MEMS;
 const KEY='iconoijoy-gacha-v2';
 let st={own:{},oshi:{},top:'',asked:false,pity:0,groups:[],pack:'all'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.own)st=Object.assign(st,s)}catch(e){}
+if(!st.cp||typeof st.cp!=='object')st.cp={}; // 分解・生成のポイント（レアごと）
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -835,12 +883,12 @@ function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
   const top=isTop(c.r);
   return `<div class="card r-${c.r}${top?' lux':''}${o.oshi?' oshi':''}${o.top1?' top1':''}${o.fin?' fin-'+o.fin:''}" style="--c1:${c1};--c2:${c2};--gc:${GC[c.g.id]}">
-  <div class="art">${o.fin?`<i class="fin">${'<b></b>'.repeat(o.fin==='R'?7:3)}</i>`:''}${top?'<i class="sun"></i><i class="glit"></i>':''}<i class="dots"></i><svg class="sym" viewBox="0 0 100 100">${SYM[c.g.id]}</svg>${c.r==='C'?CROWN:''}<i class="spark"></i></div>
+  <div class="art">${o.fin?`<i class="fin">${o.fin==='R'?'<b></b>'.repeat(12)+'<i class="rbeam"></i>':'<b></b>'.repeat(3)}</i>`:''}${top?'<i class="sun"></i><i class="glit"></i>':''}<i class="dots"></i><svg class="sym" viewBox="0 0 100 100">${SYM[c.g.id]}</svg>${c.r==='C'?CROWN:''}<i class="spark"></i></div>
   ${top?LUX:''}
   <i class="holo"></i>
   <span class="rar"><b>${c.r}</b>${c.r==='C'?'':`<i>${'★'.repeat(STARS[c.r])}</i>`}</span>
   <span class="bd">${o.coll?(o.cnt>1?`<span class="dp">×${o.cnt}</span>`:''):o.before?`<span class="dp">×${o.cnt}</span>`:'<span class="nw">NEW</span>'}${o.fin?`<span class="fs ${o.fin}">${FINNAME[o.fin]}</span>`:''}${o.top1?'<span class="os t1">♛ 最推し</span>':o.oshi?'<span class="os">推し</span>':''}</span>
-  <div class="plate">${top?`<span class="tab">${c.r==='C'?'CENTER':'ULTRA RARE'}</span>`:''}<div class="song">『${esc(c.s)}』</div><div class="nm">${esc(c.n)}</div><div class="gp"><span class="gt">${c.g.name}</span><span>No.${pad(c.no)}</span></div></div>
+  <div class="plate">${top?`<span class="tab">${c.sp?'COMPLETE':c.r==='C'?'CENTER':'ULTRA RARE'}</span>`:''}<div class="song">『${esc(c.s)}』</div><div class="nm">${esc(c.n)}</div><div class="gp"><span class="gt">${c.g.name}</span><span>No.${pad(c.no)}</span></div></div>
   <i class="shine"></i></div>`;
 }
 /* ---------- particles ---------- */
@@ -1054,21 +1102,25 @@ async function finish(){
     for(let i=0;i<out.length;i++){const o=out[i];if(!o.fin||cur!==C)continue;
       const b=$('grid').querySelector(`[data-i="${i}"]`);if(!b)continue;
       // その場でくるっと回転＋ズームして、裏返る瞬間に加工付きに差し替える
-      const fl=b.querySelector('.flip'),big=o.fin==='R'?1.28:1.2;b.classList.remove('settled');b.classList.add('finfx');
+      const fl=b.querySelector('.flip'),big=o.fin==='R'?1.34:1.2;b.classList.remove('settled');b.classList.add('finfx');
       await fl.animate([{transform:'rotateY(180deg) scale(1)'},{transform:`rotateY(270deg) scale(${big})`}],{duration:RM?10:170,easing:'ease-in'}).finished.catch(()=>{});
       if(cur!==C)return;b.querySelector('.cfront').innerHTML=cardHTML(o);
       fl.animate([{transform:`rotateY(90deg) scale(${big})`},{transform:`rotateY(180deg) scale(${big})`,offset:.45},{transform:`rotateY(180deg) scale(${big})`,offset:.7},{transform:'rotateY(180deg) scale(1)'}],{duration:RM?10:o.fin==='R'?900:560,easing:'cubic-bezier(.2,.9,.3,1)'});
       setTimeout(()=>{b.classList.add('settled');b.classList.remove('finfx')},o.fin==='R'?900:560);
       const r=b.getBoundingClientRect();b.classList.add(o.fin==='R'?'royalpop':'gleam');
-      burst(o.fin==='R'?'C':'S',r.left+r.width/2,r.top+r.height/2,o.fin==='R'?110:30);
-      if(o.fin==='R')flash('rgba(255,240,210,.7)');
+      burst(o.fin==='R'?'C':'S',r.left+r.width/2,r.top+r.height/2,o.fin==='R'?140:30);
+      if(o.fin==='R'){flash('rgba(255,240,210,.8)');setTimeout(()=>{flash('rgba(220,200,255,.55)');burst('C',r.left+r.width/2,r.top+r.height*.3,90)},300)}
       setTimeout(()=>b.classList.remove('royalpop'),900);setTimeout(()=>b.classList.remove('gleam'),1500);
       await wait(o.fin==='R'?1000:520);
     }
     if(cur!==C)return;await wait(300);$('sbar').style.visibility='';
   }
-  C.finShown=true;setPity('pityShow',st.pity);st.pending=null;save();
-  $('sum').innerHTML=`NEW<b>${nw}</b>${top?`　UR+<b>${top}</b>`:''}${os?`　推し<b>${os}</b>`:''}${ry?`　ROYAL<b>${ry}</b>`:''}${sh?`　SHINE<b>${sh}</b>`:''}　<span style="opacity:.7">タップで拡大</span>`;
+  C.finShown=true;setPity('pityShow',st.pity);const got=compAward();st.pending=null;save();
+  // コンプ特典：結果がそろったあとに1枚ずつ特別演出
+  if(got.length){$('sbar').style.visibility='hidden';await wait(400);
+    for(const s of got){if(cur!==C)return;await compShow({c:s,fin:'R',before:0,cnt:1,oshi:st.oshi[s.g.id]===s.n,top1:st.oshi[s.g.id]===s.n&&st.top===s.n})}
+    if(cur!==C)return;$('sbar').style.visibility=''}
+  $('sum').innerHTML=`${got.length?`COMPLETE<b>${got.length}</b>　`:''}NEW<b>${nw}</b>${top?`　UR+<b>${top}</b>`:''}${os?`　推し<b>${os}</b>`:''}${ry?`　ROYAL<b>${ry}</b>`:''}${sh?`　SHINE<b>${sh}</b>`:''}　<span style="opacity:.7">タップで拡大</span>`;
   $('sbar').innerHTML=`<button class="btn glass" id="close" type="button">とじる</button><button class="btn gold" id="again" type="button">もう一度${C.n===10?'10連':'1回'}</button>`;
   $('close').onclick=closeShow;$('again').onclick=()=>start(C.n);
 }
@@ -1127,6 +1179,39 @@ function hero(o,slot,fast){
     setTimeout(end,RM?1500:fast?1900:7000);
   });
 }
+// コンプ特典の演出：「COMPLETE!」→ カードが回りながら登場（最初からロイヤル）
+function compShow(o){
+  return new Promise(async res=>{
+    const el=$('hero'),cs=colors(o.c.n);el.style.setProperty('--c1',cs[0]);
+    const W=Math.min(innerWidth*.66,300,(innerHeight-320)/1.4),H=W*1.4,tx=(innerWidth-W)/2,ty=Math.max(90,innerHeight*.46-H/2);
+    el.innerHTML=`<i class="rays"></i><i class="rays2"></i><i class="ring"></i><i class="ring r2"></i>
+      <div class="ctl" style="top:${Math.max(14,ty-80)}px"><small>${esc(o.c.n)}のカードを全種そろえた！</small><b>COMPLETE!</b></div>
+      <div class="hc" id="hc" style="left:${tx}px;top:${ty}px;width:${W}px;height:${H}px;opacity:0">${cardHTML(o)}</div>
+      <div class="info" style="top:${ty+H+18}px"><span class="hlab">♛ MEMBER COMPLETE</span><div class="hsong">『${esc(o.c.s)}』</div><div class="hnm">${esc(o.c.n)}</div><div class="hsub">コンプ特典・カード一覧に追加しました</div></div>
+      <div class="tap">TAP TO CONTINUE</div>`;
+    el.classList.add('on');flash('rgba(255,240,210,.8)');burstHearts(cs);
+    el.querySelector('.rays').classList.add('on');el.querySelector('.rays2').classList.add('on');
+    await wait(80);el.querySelector('.ctl').classList.add('on');
+    await wait(1100);
+    const hc=$('hc');
+    const a=hc.animate([
+      {transform:'perspective(1000px) translate(0,60px) scale(.15) rotateY(0deg)',opacity:0},
+      {transform:'perspective(1000px) translate(0,-14px) scale(1.15) rotateY(700deg)',opacity:1,offset:.75},
+      {transform:'perspective(1000px) translate(0,0) scale(1) rotateY(720deg)',opacity:1}],{duration:RM?10:1300,easing:'cubic-bezier(.25,.8,.25,1)',fill:'forwards'});
+    await a.finished;
+    hc.classList.add('lit');
+    el.querySelectorAll('.ring').forEach(x=>x.classList.add('go'));flash('rgba(255,235,255,.9)');burst('C',innerWidth/2,ty+H/2,130);
+    setTimeout(()=>burst('C',innerWidth/2,ty+H*.3),450);
+    el.querySelector('.info').classList.add('on');
+    tilt(hc.querySelector('.card'),20);
+    let done=false;
+    const end=async()=>{if(done)return;done=true;el.onclick=null;
+      await hc.animate([{opacity:1,transform:'perspective(1000px) scale(1)'},{opacity:0,transform:'perspective(1000px) scale(.9)'}],{duration:RM?10:300,fill:'forwards'}).finished;
+      el.classList.remove('on');el.innerHTML='';res()};
+    setTimeout(()=>{el.querySelector('.tap')?.classList.add('on');el.onclick=end},700);
+    setTimeout(end,RM?1500:9000);
+  });
+}
 // コールでの呼び方（ライブで実際に呼ぶ愛称）
 const CALL={大谷映美里:'みりにゃ',大場花菜:'はなちゃん',音嶋莉沙:'りさちゃん',齋藤樹愛羅:'きあら',佐々木舞香:'まいか',髙松瞳:'ひとみ',瀧脇笙古:'しょこちゃん',野口衣織:'いおり',諸橋沙夏:'さなつん',山本杏奈:'あんな',
  尾木波菜:'はにゃたん',落合希来里:'きらりん',蟹沢萌子:'もえこ',河口夏音:'なっちゃん',川中子奈月心:'なつみん',櫻井もも:'ももきゅん',鈴木瞳美:'ひぃちゃん',谷崎早耶:'さややん',冨田菜々風:'ななか',永田詩央里:'しおりん',本田珠由記:'みるてん',
@@ -1157,10 +1242,10 @@ async function penlight(o,fast,hide){
   if(T&&!RM){burstHearts(cs);setTimeout(()=>burstHearts(cs),600)}
   await wait(fast?1000:T?3000:2000);el.classList.remove('on');
 }
-function zoom(o){const z=$('zoom');z.innerHTML=`<div class="zc">${cardHTML(cur&&!cur.finShown?{...o,fin:''}:o)}</div><p>なぞるとカードが傾きます・タップでとじる</p>`;z.classList.add('on');
+function zoom(o,act=''){const z=$('zoom');z.innerHTML=`<div class="zc">${cardHTML(cur&&!cur.finShown?{...o,fin:''}:o)}</div>${act}<p>なぞるとカードが傾きます・タップでとじる</p>`;z.classList.add('on');
   const card=z.querySelector('.card');tilt(card,22);z.onclick=e=>{if(e.target===z||e.target.tagName==='P')z.classList.remove('on')};card.onclick=()=>z.classList.remove('on')}
 /* ---------- オリジナルグループ ---------- */
-const CMAP={};CARDS.forEach(c=>CMAP[c.id]=c);
+const CMAP={};CARDS.forEach(c=>CMAP[c.id]=c);SPC.forEach(c=>CMAP[c.id]=c);
 const RS={N:10,R:20,SR:35,SSR:60,UR:100,C:150},FM={'':1,S:1.2,R:1.5};
 const GCOL=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fd06c','#ff8a2a','#ff3346','#f4f2fa'];
 const MAXM=MEMS.length;
@@ -1238,29 +1323,68 @@ function renderG(){
 }
 /* ---------- カード一覧 ---------- */
 // 所持している種類（加工違いは同じ種類として数える）
-function ownKinds(){const s=new Set();for(const k in st.own){if(!st.own[k])continue;const p=k.split('|');if(p.length===5)p.pop();const id=p.join('|');if(CMAP[id])s.add(id)}return s}
-let colView={tab:'all',r:'all',lim:48};
+function ownKinds(){const s=new Set();for(const k in st.own){if(!st.own[k])continue;const p=k.split('|');if(p.length===5)p.pop();const id=p.join('|');if(CMAP[id]&&!CMAP[id].sp)s.add(id)}return s}
+// コンプ特典の判定：通常カードを全種そろえたのに特典をまだ持っていないメンバーに付与して、付与した特典カードを返す
+function compAward(){const k=ownKinds(),got=[];SPC.forEach(s=>{const key=s.id+'|R';if(st.own[key])return;
+  if((MCARDS[s.g.id+'|'+s.n]||[]).every(c=>k.has(c.id))){st.own[key]=1;got.push(s)}});return got}
+const spOwned=()=>SPC.filter(s=>st.own[s.id+'|R']).length;
+/* ---------- 分解・生成（マスターデュエル風） ---------- */
+// ポイント（CP）はレアごと。分解で+CP_DIS、生成で-CP_CRAFT。生成したカードは加工なし。コンプ特典は分解・生成できない
+const CP_DIS=10,CP_CRAFT=30;
+const cpOf=r=>st.cp[r]||0;
+function dropFromGroups(key){(st.groups||[]).forEach(g=>{g.cards=g.cards.filter(k=>k!==key);if(g.center===key)g.center=''})}
+function dismantle(key,n=1){const e=ownEntry(key);if(!e||e.c.sp||e.cnt<n||n<1)return 0;
+  st.own[key]-=n;if(!st.own[key]){delete st.own[key];dropFromGroups(key)}st.cp[e.c.r]=cpOf(e.c.r)+CP_DIS*n;return CP_DIS*n}
+function craft(c){if(!c||c.sp||cpOf(c.r)<CP_CRAFT)return false;st.cp[c.r]-=CP_CRAFT;st.own[c.id]=(st.own[c.id]||0)+1;return true}
+// ダブり：同じカード・同じ加工の2枚目以降
+function extras(){const sum={};let n=0;ownedList().forEach(e=>{if(e.c.sp||e.cnt<2)return;sum[e.c.r]=(sum[e.c.r]||0)+(e.cnt-1)*CP_DIS;n+=e.cnt-1});return{sum,n}}
+const cpBar=()=>`<div class="cpbar">${ORDER.map(r=>`<span class="cpi"><i class="rt ${r}">${r}</i><b>${cpOf(r).toLocaleString()}</b></span>`).join('')}</div>`;
+const twoTap=(b,label,fn)=>{let armed=0;b.onclick=e=>{e.stopPropagation();if(!armed){armed=1;const t=b.innerHTML;b.innerHTML=label;b.classList.add('armed');setTimeout(()=>{if(b.isConnected){armed=0;b.innerHTML=t;b.classList.remove('armed')}},3000);return}fn()}};
+function zoomOwn(key){const e=ownEntry(key);if(!e||!e.cnt)return $('zoom').classList.remove('on');
+  const o={c:e.c,fin:e.fin,coll:1,cnt:e.cnt,oshi:st.oshi[e.c.g.id]===e.c.n,top1:st.top===e.c.n};
+  if(e.c.sp)return zoom(o,'<div class="zact"><p class="zinfo">コンプ特典のカードは分解できません</p></div>');
+  zoom(o,`<div class="zact"><p class="zinfo">所持 ×${e.cnt}${e.fin?`（${FINNAME[e.fin]}）`:''}　<span class="rt ${e.c.r}">${e.c.r}</span> CP ${cpOf(e.c.r)}</p>
+    <button class="btn glass" type="button" id="zDis">分解する<small>+${CP_DIS} ${e.c.r} CP</small></button></div>`);
+  twoTap($('zDis'),`${e.cnt===1?'最後の1枚です。':''}もう一度押すと分解<small>${e.fin?FINNAME[e.fin]+'の加工も消えます':'+'+CP_DIS+' '+e.c.r+' CP'}</small>`,()=>{dismantle(key);save();renderCol();zoomOwn(key)});
+}
+function zoomMiss(id){const c=CMAP[id];if(!c)return;const ok=cpOf(c.r)>=CP_CRAFT;
+  zoom({c,fin:'',coll:1,cnt:0,oshi:st.oshi[c.g.id]===c.n,top1:st.top===c.n},`<div class="zact"><p class="zinfo">未所持　<span class="rt ${c.r}">${c.r}</span> CP ${cpOf(c.r)} / ${CP_CRAFT}</p>
+    <button class="btn ${ok?'gold':'glass'}" type="button" id="zCraft"${ok?'':' disabled'}>${ok?'生成する':'CPが足りません'}<small>−${CP_CRAFT} ${c.r} CP（加工なし）</small></button></div>`);
+  if(ok)twoTap($('zCraft'),'もう一度押すと生成<small>−'+CP_CRAFT+' '+c.r+' CP</small>',async()=>{if(!craft(c))return;const got=compAward();save();renderCol();zoomOwn(c.id);
+    if(got.length){$('zoom').classList.remove('on');document.body.classList.add('comptop');for(const s of got)await compShow({c:s,fin:'R',before:0,cnt:1,oshi:st.oshi[s.g.id]===s.n,top1:st.oshi[s.g.id]===s.n&&st.top===s.n});document.body.classList.remove('comptop');renderCol()}});
+}
+let colView={tab:'all',r:'all',lim:48,mode:'own'};
 const FO={R:0,S:1,'':2};
-function openCol(){colView={tab:'all',r:'all',lim:48};renderCol();$('shCol').classList.add('on')}
+function openCol(){colView={tab:'all',r:'all',lim:48,mode:'own'};renderCol();$('shCol').classList.add('on')}
 function renderCol(){
   const P=$('colPanel'),kinds=ownKinds(),all=ownedList().filter(e=>e.cnt>0);
   const tot={all:CARDS.length},hav={all:kinds.size};GROUPS.forEach(g=>{tot[g.id]=CARDS.filter(c=>c.g.id===g.id).length;hav[g.id]=[...kinds].filter(id=>id.startsWith(g.id+'|')).length});
-  const L=all.filter(e=>(colView.tab==='all'||e.c.g.id===colView.tab)&&(colView.r==='all'||e.c.r===colView.r))
-    .sort((a,b)=>ORDER.indexOf(a.c.r)-ORDER.indexOf(b.c.r)||FO[a.fin]-FO[b.fin]||a.c.no-b.c.no);
+  const fit=c=>(colView.tab==='all'||c.g.id===colView.tab)&&(colView.r==='all'||c.r===colView.r),miss=colView.mode==='miss';
+  const L=miss?CARDS.filter(c=>fit(c)&&!kinds.has(c.id)).sort((a,b)=>ORDER.indexOf(a.r)-ORDER.indexOf(b.r)||a.no-b.no)
+    :all.filter(e=>fit(e.c)).sort((a,b)=>ORDER.indexOf(a.c.r)-ORDER.indexOf(b.c.r)||FO[a.fin]-FO[b.fin]||a.c.no-b.c.no);
+  const ex=extras(),gt=colView.tab;
   const pct=(hav.all/tot.all*100);
   P.innerHTML=`<span class="en">Collection</span><h2>カード一覧</h2>
     <div class="colsum"><b>${hav.all.toLocaleString()}</b><span>/ ${tot.all.toLocaleString()}種　コンプ率 ${pct<10&&pct>0?pct.toFixed(1):Math.floor(pct)}%</span></div>
     <div class="colbar"><i style="width:${pct}%"></i></div>
+    <p class="colsp">♛ コンプ特典『${COMP_SONG}』 <b>${spOwned()}</b> / ${SPC.length}<small>メンバーのカードを全種そろえるともらえます</small></p>
+    <div class="cpbox"><div class="cphd"><b>分解・生成</b><small>分解 +${CP_DIS} CP ／ 生成 −${CP_CRAFT} CP（同じレアのCPを使います）</small></div>${cpBar()}
+      ${ex.n?`<button class="btn glass bulk" type="button" id="bulkDis">ダブりをまとめて分解（${ex.n}枚）<small>${ORDER.filter(r=>ex.sum[r]).map(r=>`${r} +${ex.sum[r]}`).join('　')}</small></button>`:''}</div>
+    <div class="chips colmode"><button type="button" class="chip" data-m="own" aria-pressed="${!miss}">持っているカード</button><button type="button" class="chip" data-m="miss" aria-pressed="${miss}">未所持（生成） <small>${tot[gt]-hav[gt]}</small></button></div>
     <div class="chips coltabs">${[{id:'all',name:'すべて'},...GROUPS].map(x=>`<button type="button" class="chip" data-t="${x.id}" aria-pressed="${colView.tab===x.id}">${x.name}${x.id==='all'?'':` <small>${hav[x.id]}/${tot[x.id]}</small>`}</button>`).join('')}</div>
     <div class="chips colrar">${['all',...ORDER].map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${colView.r===r}">${r==='all'?'全レア':r}</button>`).join('')}</div>
-    ${L.length?`<div class="pgrid">${L.slice(0,colView.lim).map(e=>`<button type="button" class="pick view" data-k="${esc(e.key)}" aria-label="${esc(e.c.r+' '+e.c.n+'『'+e.c.s+'』')}">${miniHTML(e)}</button>`).join('')}</div>
+    ${L.length?`<div class="pgrid">${miss?L.slice(0,colView.lim).map(c=>`<button type="button" class="pick miss" data-id="${esc(c.id)}" aria-label="${esc('未所持 '+c.r+' '+c.n+'『'+c.s+'』')}"><div class="mc no">${cardHTML({c,fin:'',coll:1,cnt:0})}</div><span class="pscore${cpOf(c.r)>=CP_CRAFT?' can':''}">生成 ${CP_CRAFT}</span></button>`).join('')
+      :L.slice(0,colView.lim).map(e=>`<button type="button" class="pick view" data-k="${esc(e.key)}" aria-label="${esc(e.c.r+' '+e.c.n+'『'+e.c.s+'』')}">${miniHTML(e)}</button>`).join('')}</div>
       ${L.length>colView.lim?`<button class="btn glass more" type="button" id="colMore">もっと見る（のこり${L.length-colView.lim}枚）</button>`:''}`
-      :`<p class="empty">${all.length?'この条件のカードはまだありません':'まだカードがありません。ガチャを引いてみよう！'}</p>`}
+      :`<p class="empty">${miss?'この条件の未所持カードはありません':all.length?'この条件のカードはまだありません':'まだカードがありません。ガチャを引いてみよう！'}</p>`}
     <div class="pfoot"><button class="btn gold" data-close type="button">とじる</button></div>`;
+  P.querySelectorAll('.colmode .chip').forEach(b=>b.onclick=()=>{colView.mode=b.dataset.m;colView.lim=48;renderCol()});
+  P.querySelectorAll('.pick.miss').forEach(b=>b.onclick=()=>zoomMiss(b.dataset.id));
+  if($('bulkDis'))twoTap($('bulkDis'),`もう一度押すと${ex.n}枚を分解<small>各カード1枚ずつは残ります</small>`,()=>{ownedList().forEach(e=>{if(!e.c.sp&&e.cnt>1)dismantle(e.key,e.cnt-1)});save();renderCol()});
   P.querySelectorAll('.coltabs .chip').forEach(b=>b.onclick=()=>{colView.tab=b.dataset.t;colView.lim=48;renderCol()});
   P.querySelectorAll('.colrar .chip').forEach(b=>b.onclick=()=>{colView.r=b.dataset.r;colView.lim=48;renderCol()});
   if($('colMore'))$('colMore').onclick=()=>{colView.lim+=48;renderCol()};
-  P.querySelectorAll('.pick.view').forEach(b=>b.onclick=()=>{const e=ownEntry(b.dataset.k);if(e)zoom({c:e.c,fin:e.fin,coll:1,cnt:e.cnt,oshi:st.oshi[e.c.g.id]===e.c.n,top1:st.top===e.c.n})});
+  P.querySelectorAll('.pick.view').forEach(b=>b.onclick=()=>zoomOwn(b.dataset.k));
 }
 /* ---------- sheets ---------- */
 let tmp={},tmpTop='';
@@ -1291,7 +1415,7 @@ function openRate(){
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.hasAttribute('data-close')){if(s.id==='shOshi'){st.asked=true;save()}s.classList.remove('on')}}));
 let rs=0;$('resetOwn').onclick=()=>{const b=$('resetOwn');if(!rs){rs=1;b.textContent='もう一度押すとリセット';setTimeout(()=>{rs=0;b.textContent='所持記録をリセット'},3000);return}
   // 所持カードが消えるので、マイグループのメンバーも空にする（グループ名・色は残す）
-  st.own={};st.pity=0;(st.groups||[]).forEach(g=>{g.cards=[];g.center=''});save();rs=0;b.textContent='リセットしました';renderHome()};
+  st.own={};st.cp={};st.pity=0;(st.groups||[]).forEach(g=>{g.cards=[];g.center=''});save();rs=0;b.textContent='リセットしました';renderHome()};
 $('bOshi').onclick=openOshi;$('bCol').onclick=openCol;$('bRate').onclick=openRate;$('bGrp').onclick=openGroups;
 $('b1').onclick=()=>start(1);$('b10').onclick=()=>start(10);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('zoom').classList.contains('on'))$('zoom').classList.remove('on');else document.querySelectorAll('.sheet.on').forEach(s=>{if(s.id==='shOshi'){st.asked=true;save()}s.classList.remove('on')})}});
