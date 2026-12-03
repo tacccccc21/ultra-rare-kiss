@@ -171,6 +171,7 @@ body.showing .stage *{animation-play-state:paused}
 .flash.on{animation:fl .9s ease-out}
 @keyframes fl{12%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 /* grid */
+.stack.one{touch-action:none}
 .grid{width:100%;max-width:540px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 7px;padding:12px 0;touch-action:none;user-select:none;-webkit-user-select:none}
 .grid.n10 .slot{width:calc((100% - 28px)/5)}
 .grid.n1 .slot{width:min(56vw,230px)}
@@ -645,7 +646,7 @@ body.showing .sbar{display:flex}
 @keyframes quake{10%,50%,90%{translate:-7px 4px}30%,70%{translate:7px -5px}}
 /* penlights */
 .pl{position:fixed;inset:0;z-index:28;pointer-events:none;display:none}
-.pl.on{display:block}
+.pl.on{display:block;pointer-events:auto} /* 演出中のタップを後ろのカードに通さない */
 .pl .stick{position:absolute;bottom:calc(var(--sbh,90px) - 50px);width:11px;height:130px;border-radius:7px;background:linear-gradient(#fff 0,var(--c) 18%,var(--c));box-shadow:0 0 14px var(--c),0 0 40px var(--c),0 0 80px color-mix(in srgb,var(--c) 50%,transparent);transform-origin:50% 100%;animation:wave .5s ease-in-out infinite alternate,rise .5s cubic-bezier(.2,1.3,.4,1) backwards}
 .pl .stick::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-16px;height:40px;border-radius:5px;background:linear-gradient(90deg,#222,#444,#222)}
 .pl .msg{position:absolute;top:12%;left:0;right:0;text-align:center;animation:pop .45s}
@@ -1054,7 +1055,9 @@ function loop(t){
 requestAnimationFrame(loop);
 /* tilt */
 function tilt(el,amp){
-  const mv=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  // 中心から少し動かすだけで最大の角度になるように、指の位置を約2倍に増幅する
+  const G=2,cl=v=>Math.max(0,Math.min(1,.5+(v-.5)*G));
+  const mv=e=>{const r=el.getBoundingClientRect(),x=cl((e.clientX-r.left)/r.width),y=cl((e.clientY-r.top)/r.height);
     el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');el.style.setProperty('--ry',(x-.5)*amp+'deg');el.style.setProperty('--rx',(.5-y)*amp+'deg');el.style.setProperty('--tx',x-.5);el.style.setProperty('--ty',y-.5)};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');el.style.setProperty('--tx',0);el.style.setProperty('--ty',0)});
 }
@@ -1197,17 +1200,25 @@ function dealStrip(){
   ph.scrollTop=0;
   ph.innerHTML=`<div class="stack one" id="stk" role="button" tabindex="0" aria-label="パックを開ける"><i class="stkfx"></i><i class="pbeam"></i><div class="spack${a?' a'+a:''} first" style="--k:0;z-index:100"><div class="pack top${pc}">${packHTML(cur.pack)}</div><div class="pack bod${pc}">${packHTML(cur.pack)}</div><i class="tear"></i></div></div>
     <p class="count" id="cnt">${C.all?`<b>${C.pg+1}</b> / ${C.all.length/10} パック目<button class="skipall" id="skipAll" type="button">結果まで飛ばす ›</button>`:`${out.length}枚入り`}</p>`;
-  const stk=$('stk');stk.onclick=chain;stk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chain()}};
-  $('sbar').innerHTML=`<p class="tapcue">パックをタップして開封</p><button class="btn glass" id="skip" type="button">スキップ</button>`;
+  const stk=$('stk');stk.onclick=()=>{if(stk.dataset.slid)return;chain()};
+  // 封（切り取り線）を横になぞっても開けられる。なぞった分だけ切り取り線が光る
+  {let x0=null,y0=0,tr=null;const sp=stk.querySelector('.spack.first'),tear=sp?.querySelector('.tear');
+   const reset=()=>{if(tear){tear.style.transition='transform .25s,opacity .25s';tear.style.transform='';tear.style.opacity=''}x0=null};
+   stk.addEventListener('pointerdown',e=>{if(chaining)return;x0=e.clientX;y0=e.clientY;tr=stk.getBoundingClientRect();try{stk.setPointerCapture(e.pointerId)}catch(_){}});
+   stk.addEventListener('pointermove',e=>{if(x0===null||chaining||!tear)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
+     const pr=Math.min(1,Math.abs(dx)/(tr.width*.55));tear.style.transition='none';tear.style.transformOrigin=dx>0?'0 50%':'100% 50%';tear.style.opacity='1';tear.style.transform=`scaleX(${pr})`;
+     if(pr>=1){x0=null;stk.dataset.slid='1';tear.style.transition='';tear.style.transform='';tear.style.opacity='';sp.classList.add('cut');chain(true)}});
+   stk.addEventListener('pointerup',()=>{if(x0!==null)reset()});stk.addEventListener('pointercancel',reset)}stk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chain()}};
+  $('sbar').innerHTML=`<p class="tapcue">パックをタップ or 封をなぞって開封</p><button class="btn glass" id="skip" type="button">スキップ</button>`;
   $('sbar').style.flexWrap='wrap';
   $('skip').onclick=()=>{if(chaining)return;dealCards();revealAll(true)};
   if($('skipAll'))$('skipAll').onclick=e=>{e.stopPropagation();if(!chaining)skipAll(C)};
   stk.focus({preventScroll:true});
 }
-async function chain(){
+async function chain(slid){
   if(chaining||!cur)return;chaining=true;
   $('sbar').style.visibility='hidden';const packs=[...$('stk').querySelectorAll('.spack')];
-  if(packs.length===1)return openOne(packs[0]);
+  if(packs.length===1)return openOne(packs[0],slid);
   for(let i=0;i<packs.length;i++){
     const p=packs[i],a=packs.length===1?packAura(cur.out):aura(cur.out[i]);
     const stk=$('stk'),cnt=$('cnt'),cntHTML=cnt.innerHTML;
@@ -1227,7 +1238,7 @@ async function chain(){
   await wait(320);chaining=false;$('sbar').style.visibility='';dealCards();
 }
 // 1パックの開封：揺れる → 切り取り線に光が走る → 上が飛ぶ → 光の柱 → 中からカードが飛び出す（dealCardsに続く）
-async function openOne(p){
+async function openOne(p,slid){
   const C=cur,a=packAura(C.out),stk=$('stk'),cnt=$('cnt');
   if(a){ // 中にUR・Cがあれば、いったん止めて光らせて揺らす
     stk.classList.add('hold'+a,'rumble');p.classList.add('front');
@@ -1235,11 +1246,11 @@ async function openOne(p){
     flash(a==='C'?'rgba(240,210,255,.45)':'rgba(255,215,120,.45)');
     await wait(950);stk.classList.remove('rumble');
   }
-  p.classList.add('wob');await wait(380);p.classList.remove('wob');
+  if(!slid){p.classList.add('wob');await wait(380);p.classList.remove('wob')} // なぞって開けたときは揺らさない
   const r=stk.getBoundingClientRect();
   p.classList.add('cut'); // 切り取り線を光が走る
   for(let k=0;k<5;k++)setTimeout(()=>burst('S',r.left+r.width*(.08+.21*k),r.top+r.height*.11,5),RM?0:k*80);
-  await wait(430);
+  await wait(slid?220:430);
   p.classList.add('open');stk.classList.add('beam');if(a)stk.classList.add('b'+a);
   if(a)flash(a==='C'?'rgba(240,215,255,.38)':'rgba(255,225,150,.38)');
   burst(a||'S',r.left+r.width/2,r.top+r.height*.12,a?120:36);
@@ -1495,9 +1506,13 @@ async function penlight(o,fast,hide){
     (T?`<i class="tint"></i><div class="msg t1" style="--c:${cs[0]}"><span class="cr">♛</span><small>MY No.1</small>${hide?'':`<b>${esc(o.c.n)}</b>`}</div>`:`<div class="msg" style="--c:${cs[0]}"><small>MY FAVORITE</small><b>${esc(o.c.n)}</b></div>`);
   el.classList.add('on');
   if(T&&!RM){burstHearts(cs);setTimeout(()=>burstHearts(cs),600)}
-  await wait(fast?1000:T?3000:2000);el.classList.remove('on');
+  // タップで少し早く終われる（最初の0.8秒は受け付けない）
+  const t0=Date.now(),D=fast?1000:T?3000:2000;let tapped=false;el.onclick=()=>{if(Date.now()-t0>800)tapped=true};
+  while(!tapped&&Date.now()-t0<D)await wait(40);
+  el.onclick=null;el.classList.remove('on');
 }
-function zoom(o,act=''){const z=$('zoom');z.innerHTML=`<div class="zc">${cardHTML(cur&&!cur.finShown?{...o,fin:''}:o)}</div>${act}<p>なぞるとカードが傾きます・タップでとじる</p>`;z.classList.add('on');
+const fxOn=()=>!!document.querySelector('.kojo.on,.pl.on,.hero.on,.urp.on');
+function zoom(o,act=''){if(fxOn())return;const z=$('zoom');z.innerHTML=`<div class="zc">${cardHTML(cur&&!cur.finShown?{...o,fin:''}:o)}</div>${act}<p>なぞるとカードが傾きます・タップでとじる</p>`;z.classList.add('on');
   const card=z.querySelector('.card');tilt(card,32);z.onclick=e=>{if(e.target===z||e.target.tagName==='P')z.classList.remove('on')};card.onclick=()=>z.classList.remove('on')}
 /* ---------- オリジナルグループ ---------- */
 const CMAP={};CARDS.forEach(c=>CMAP[c.id]=c);SPC.forEach(c=>CMAP[c.id]=c);
