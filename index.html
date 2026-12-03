@@ -1359,7 +1359,7 @@ async function flipOne(i,fast){
   const run=cur.run;
   const pl=o.oshi&&!pre&&isHigh(o.c.r); // 推しのペンライトはSSR以上のときだけ
   // UR・C：画面を止めずに、その場で少し飛び出して光る（シャドバ／マスターデュエル風）。他のカードはそのままめくれる
-  if(o.c.r==='C'||o.c.r==='UR')setTimeout(()=>{if(cur?.run===run)inPop(o,b,fast)},RM?0:380);
+  if(o.c.r==='C'||o.c.r==='UR')setTimeout(()=>{if(cur?.run===run)inPop(o,b,fast)},RM?0:40); // めくると同時に大きくなる
   if(pl){
     showQ=showQ.then(async()=>{if(cur?.run!==run)return;await swipeDone();await wait(o.c.r==='C'||o.c.r==='UR'?900:90);await penlight(o,fast)});
     await showQ;
