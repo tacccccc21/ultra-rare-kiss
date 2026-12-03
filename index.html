@@ -191,15 +191,15 @@ body.showing .stage *{animation-play-state:paused}
  background:linear-gradient(90deg,rgba(255,255,255,.6),#fff 70%,#fffbe0);box-shadow:0 0 2cqw 1cqw rgba(255,255,255,.95),0 0 7cqw 2cqw rgba(255,210,235,.75)}
 .spack.cut .tear{opacity:1;transform:scaleX(1);transition:transform .4s cubic-bezier(.6,0,.35,1),opacity .08s}
 .spack.open .tear{opacity:0;transition:opacity .35s}
-.stack.one .spack.open .top{animation:peel2 .62s cubic-bezier(.3,.6,.4,1) forwards}
+:is(.stack.one,.cpk) .spack.open .top{animation:peel2 .62s cubic-bezier(.3,.6,.4,1) forwards}
 @keyframes peel2{0%{transform:none;opacity:1}25%{transform:perspective(300px) translate(1%,-5%) rotate(5deg) rotateX(-22deg);opacity:1}100%{transform:perspective(300px) translate(55%,-150%) rotate(62deg) rotateX(-70deg);opacity:0}}
-.stack.one .spack.open .bod{transform:none;opacity:1;transition:none}
-.stack .pbeam{position:absolute;left:-45%;right:-45%;bottom:89%;height:120%;z-index:120;pointer-events:none;opacity:0;transform:scaleY(.15);transform-origin:50% 100%;
- background:radial-gradient(45% 100% at 50% 100%,rgba(255,255,255,.95),rgba(255,228,244,.55) 40%,transparent 72%),repeating-conic-gradient(from -40deg at 50% 100%,rgba(255,255,255,.45) 0 2.5deg,transparent 2.5deg 8deg);
- -webkit-mask:radial-gradient(70% 100% at 50% 100%,#000 35%,transparent 75%);mask:radial-gradient(70% 100% at 50% 100%,#000 35%,transparent 75%)}
-.stack.bUR .pbeam{background:radial-gradient(45% 100% at 50% 100%,#fff,rgba(255,214,110,.7) 40%,transparent 72%),repeating-conic-gradient(from -40deg at 50% 100%,rgba(255,236,170,.6) 0 2.5deg,transparent 2.5deg 8deg)}
-.stack.bC .pbeam{background:radial-gradient(45% 100% at 50% 100%,#fff,rgba(255,170,215,.6) 30%,rgba(150,240,225,.5) 50%,transparent 72%),repeating-conic-gradient(from -40deg at 50% 100%,rgba(255,200,230,.6) 0 2.5deg,transparent 2.5deg 5deg,rgba(170,240,230,.6) 5deg 7.5deg,transparent 7.5deg 10deg)}
-.stack.beam .pbeam{opacity:1;transform:scaleY(1);transition:transform .55s cubic-bezier(.2,.9,.3,1),opacity .18s}
+:is(.stack.one,.cpk) .spack.open .bod{transform:none;opacity:1;transition:none}
+:is(.stack,.cpk) .pbeam{position:absolute;left:-40%;right:-40%;bottom:60%;height:150%;z-index:120;pointer-events:none;opacity:0;transform:scaleY(.1);transform-origin:50% 80.7%;
+ -webkit-mask:linear-gradient(to top,transparent 11%,#000 21%);mask:linear-gradient(to top,transparent 11%,#000 21%); /* 口（切り取り線）の少し下まで、ぼかしながら光らせる */
+ background:radial-gradient(40% 9% at 50% 80.7%,#fff,rgba(255,244,250,.75) 45%,transparent 100%),radial-gradient(12% 70% at 50% 80.7%,rgba(255,255,255,.7),rgba(255,236,246,.25) 55%,transparent 100%),radial-gradient(30% 50% at 50% 80.7%,rgba(255,220,240,.35),transparent 100%)}
+:is(.stack,.cpk).bUR .pbeam{background:radial-gradient(40% 9% at 50% 80.7%,#fff,rgba(255,232,170,.85) 45%,transparent 100%),radial-gradient(12% 70% at 50% 80.7%,rgba(255,250,225,.8),rgba(255,214,120,.3) 55%,transparent 100%),radial-gradient(32% 52% at 50% 80.7%,rgba(255,206,100,.4),transparent 100%)}
+:is(.stack,.cpk).bC .pbeam{background:radial-gradient(40% 9% at 50% 80.7%,#fff,rgba(255,236,250,.85) 45%,transparent 100%),radial-gradient(12% 70% at 50% 80.7%,rgba(255,255,255,.8),rgba(220,210,255,.3) 55%,transparent 100%),radial-gradient(34% 52% at 50% 80.7%,rgba(255,170,215,.32),rgba(150,240,225,.22) 60%,transparent 100%)}
+:is(.stack,.cpk).beam .pbeam{opacity:1;transform:scaleY(1);transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .25s}
 .stack.ghost .pbeam{transition:opacity .6s}
 .stack{position:relative;width:min(40vw,160px,25vh);aspect-ratio:5/8.6;margin-top:70px;translate:-28px 0;cursor:pointer}
 .spack{position:absolute;inset:0;transform-origin:50% 100%;transform:translate(calc(var(--k)*7px),calc(var(--k)*-10px)) rotate(calc(var(--k)*1.6deg)) scale(calc(1 - var(--k)*.03));transition:transform .2s cubic-bezier(.2,1.2,.4,1)}
@@ -218,9 +218,10 @@ body.showing .stage *{animation-play-state:paused}
 .spack.open{box-shadow:none}
 .stack{isolation:isolate}
 .stkfx{position:absolute;left:50%;top:50%;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;
- background:repeating-conic-gradient(from 0deg,var(--rc1,rgba(255,215,110,.5)) 0 6deg,transparent 6deg 16deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 100%);mask:radial-gradient(closest-side,#000 20%,transparent 100%);animation:spin 5s linear infinite}
-.stack.holdUR .stkfx{opacity:1;--rc1:rgba(255,215,110,.6)}
-.stack.holdC .stkfx{opacity:1;background:repeating-conic-gradient(from 0deg,rgba(255,170,210,.6) 0 6deg,transparent 6deg 16deg,rgba(255,236,150,.6) 16deg 22deg,transparent 22deg 32deg,rgba(150,240,225,.6) 32deg 38deg,transparent 38deg 48deg,rgba(170,185,255,.6) 48deg 54deg,transparent 54deg 64deg)}
+ background:radial-gradient(closest-side,rgba(255,236,180,.75),rgba(255,206,100,.32) 38%,rgba(255,190,80,.08) 62%,transparent 80%);animation:halo 1.6s ease-in-out infinite alternate}
+@keyframes halo{from{scale:.86}to{scale:1.04}}
+.stack.holdUR .stkfx{opacity:1}
+.stack.holdC .stkfx{opacity:1;background:conic-gradient(from 0deg,rgba(255,170,210,.6),rgba(255,236,160,.6),rgba(160,240,225,.6),rgba(175,190,255,.6),rgba(240,175,255,.6),rgba(255,170,210,.6));-webkit-mask:radial-gradient(closest-side,#000 15%,rgba(0,0,0,.5) 45%,transparent 80%);mask:radial-gradient(closest-side,#000 15%,rgba(0,0,0,.5) 45%,transparent 80%);animation:halo 1.6s ease-in-out infinite alternate,spin 9s linear infinite}
 .spack.front.aUR:not(.open){box-shadow:0 0 24px 8px rgba(255,212,90,1),0 0 64px 18px rgba(255,185,40,.75)}
 .spack.front.aC:not(.open){box-shadow:0 0 24px 8px rgba(255,170,215,1),0 0 64px 18px rgba(140,230,225,.75)}
 .spack.front::after{content:"";position:absolute;inset:0;z-index:6;border-radius:7px;pointer-events:none;animation:breath .45s ease-in-out infinite alternate}
@@ -1196,8 +1197,8 @@ async function openOne(p){
   for(let k=0;k<5;k++)setTimeout(()=>burst('S',r.left+r.width*(.08+.21*k),r.top+r.height*.11,5),RM?0:k*80);
   await wait(430);
   p.classList.add('open');stk.classList.add('beam');if(a)stk.classList.add('b'+a);
-  flash(a==='C'?'rgba(245,220,255,.95)':a==='UR'?'rgba(255,225,140,.95)':'rgba(255,246,250,.55)');
-  burst(a||'S',r.left+r.width/2,r.top+r.height*.12,a?150:46);
+  if(a)flash(a==='C'?'rgba(240,215,255,.38)':'rgba(255,225,150,.38)');
+  burst(a||'S',r.left+r.width/2,r.top+r.height*.12,a?120:36);
   await wait(a?650:480);if(a)stk.classList.remove('hold'+a);
   if(cur!==C){chaining=false;return}
   // パックをその場に残したまま（ghost）、カードを中から飛び出させる
@@ -1375,7 +1376,7 @@ function compShow(o){
     const PW=W*.8,PH=PW*1.72,px=(innerWidth-PW)/2,py=ty+(H-PH)/2;
     el.innerHTML=`<i class="rays"></i><i class="rays2"></i><i class="ring"></i><i class="ring r2"></i>
       <div class="ctl" style="top:${Math.max(14,ty-80)}px"><small>${esc(o.c.n)}のカードを全種そろえた！</small><b>COMPLETE!</b></div>
-      <div class="cpk" id="cpk" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px"><div class="spack front aC cp" style="--k:0"><div class="pack top pk-cp">${cpPackHTML()}</div><div class="pack bod pk-cp">${cpPackHTML()}</div></div></div>
+      <div class="cpk bC" id="cpk" style="left:${px}px;top:${py}px;width:${PW}px;height:${PH}px"><i class="pbeam"></i><div class="spack front aC cp" style="--k:0"><div class="pack top pk-cp">${cpPackHTML()}</div><div class="pack bod pk-cp">${cpPackHTML()}</div><i class="tear"></i></div></div>
       <div class="hc" id="hc" style="left:${tx}px;top:${ty}px;width:${W}px;height:${H}px;opacity:0">${cardHTML(o)}</div>
       <div class="info" style="top:${ty+H+18}px"><span class="hlab">♛ MEMBER COMPLETE</span><div class="hsong">『${esc(o.c.s)}』</div><div class="hnm">${esc(o.c.n)}</div><div class="hsub">コンプ特典・カード一覧に追加しました</div></div>
       <div class="tap" id="cptap">TAP TO OPEN</div>`;
@@ -1388,15 +1389,20 @@ function compShow(o){
     // タップで開封（放っておいても少しすると開く）
     await new Promise(r=>{let d=false;const go=()=>{if(d)return;d=true;el.onclick=null;r()};el.onclick=go;setTimeout(go,RM?800:8000)});
     tap.classList.remove('on');
+    // 通常のパックと同じ開け方：揺れる → 切り取り線に光 → 上が飛ぶ → 口元の光 → 口からカードが出てくる
     sp.classList.add('wob');await wait(380);sp.classList.remove('wob');
-    sp.classList.add('open');flash('rgba(255,245,230,.95)');burst('C',innerWidth/2,py+PH*.2,140);
-    await wait(260);
-    cpk.animate([{opacity:1},{opacity:0,transform:'translateY(30px) scale(.94)'}],{duration:RM?10:500,delay:RM?0:250,fill:'forwards',easing:'ease-in'});
+    sp.classList.add('cut');for(let k=0;k<5;k++)setTimeout(()=>burst('S',px+PW*(.08+.21*k),py+PH*.11,5),RM?0:k*80);
+    await wait(430);
+    sp.classList.add('open');cpk.classList.add('beam');flash('rgba(240,215,255,.38)');burst('C',innerWidth/2,py+PH*.12,110);
+    await wait(520);
+    // カードはパックの口から、中心を基準に大きくなりながら出てくる
+    hc.style.transformOrigin='50% 50%';const mx=innerWidth/2-(tx+W/2),my=py+PH*.12-(ty+H/2);
+    cpk.animate([{opacity:1,transform:'none'},{opacity:1,transform:'translateY(8%)',offset:.4},{opacity:0,transform:'translateY(30%) scale(.92)'}],{duration:RM?10:1100,delay:RM?0:200,fill:'forwards',easing:'ease-in'});
     await hc.animate([
-      {transform:'perspective(1000px) translate(0,50px) scale(.3) rotateY(0deg)',opacity:0},
-      {opacity:1,offset:.18},
-      {transform:'perspective(1000px) translate(0,-14px) scale(1.15) rotateY(700deg)',opacity:1,offset:.75},
-      {transform:'perspective(1000px) translate(0,0) scale(1) rotateY(720deg)',opacity:1}],{duration:RM?10:1300,easing:'cubic-bezier(.25,.8,.25,1)',fill:'forwards'}).finished;
+      {transform:`perspective(1000px) translate(${mx}px,${my+30}px) scale(.3)`,opacity:0},
+      {transform:`perspective(1000px) translate(${mx}px,${my-50}px) scale(.42)`,opacity:1,offset:.22},
+      {transform:'perspective(1000px) translate(0,-14px) scale(1.12) rotateY(360deg)',opacity:1,offset:.78},
+      {transform:'perspective(1000px) translate(0,0) scale(1) rotateY(360deg)',opacity:1}],{duration:RM?10:1300,easing:'cubic-bezier(.25,.8,.25,1)',fill:'forwards'}).finished;
     hc.classList.add('lit');
     el.querySelectorAll('.ring').forEach(x=>x.classList.add('go'));flash('rgba(255,235,255,.9)');burst('C',innerWidth/2,ty+H/2,130);
     setTimeout(()=>burst('C',innerWidth/2,ty+H*.3),450);
