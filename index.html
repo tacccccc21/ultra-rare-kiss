@@ -329,6 +329,9 @@ body.showing .stage *{animation-play-state:paused}
 .art .crown{position:absolute;left:50%;top:24cqw;translate:-50% 0;width:20cqw;z-index:1}
 .card.lux .art .sym{top:20cqw;width:54cqw;height:54cqw}
 .card.r-C .art .sym{top:35cqw;width:44cqw;height:44cqw}
+/* ロゴ（グループの記号）と王冠は、加工の光より上に出す（加工が入っても見えるように） */
+.art .sym{z-index:6}.art .crown{z-index:7}
+.card.fin-S .art .sym,.card.fin-R .art .sym{opacity:1;stroke-width:3.5}
 .card .tab{position:absolute;left:50%;top:0;translate:-50% -58%;white-space:nowrap;font:600 4.4cqw/1 var(--serif);letter-spacing:.2em;padding:1.5cqw 3.6cqw 1.5cqw 4.2cqw;border-radius:99px;color:#fff;box-shadow:0 0 0 .5cqw #fff,0 1.2cqw 3cqw rgba(80,20,60,.25)}
 .card.r-UR .tab{background:linear-gradient(90deg,#e59a3a,#ff8ab6,#e59a3a)}
 .card.r-C .tab{background:linear-gradient(90deg,#ff7aa8,#ffc23a,#3fc7b8,#7b8cff,#c77bff)}
