@@ -351,9 +351,12 @@ body.showing .stage *{animation-play-state:paused}
 /* ロゴの砂：普段は下に積もっていて、傾けた方向へ流れる（速さがばらばらなので「サーっ」と流れて見える） */
 .card .sand{position:absolute;inset:0;z-index:1;pointer-events:none}
 .card .sand b{position:absolute;font:900 3.6cqw/1 system-ui,sans-serif;rotate:var(--r);text-shadow:0 0 .25cqw #fff,0 0 .25cqw #fff,0 0 .5cqw #fff,0 .4cqw .6cqw rgba(90,30,110,.4);
- translate:calc(var(--tx,0)*var(--k)*70cqw) calc(var(--ty,0)*var(--k)*110cqw);transition:translate var(--d) cubic-bezier(.2,.75,.25,1),rotate var(--d) ease-out}
+ translate:calc(var(--tx,0)*var(--k)*44cqw) calc(var(--ty,0)*var(--k)*66cqw);transition:translate var(--d) cubic-bezier(.2,.75,.25,1),rotate var(--d) ease-out}
 .zc .card .sand b,.hero .card .sand b{rotate:calc(var(--r) + var(--tx,0)*var(--k)*300deg)}
 .mc .card .sand{display:none}
+/* 普段はふわふわ漂う（傾けたときの流れは translate、ふわふわは transform で別々に動かす） */
+:is(.slot.settled,.zc,.hero,.urp) .card .sand b{opacity:.88;animation:sandF var(--fd) ease-in-out var(--fl) infinite}
+@keyframes sandF{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(calc(var(--fx)*1.6cqw),-1.8cqw) rotate(calc(var(--fx)*25deg))}66%{transform:translate(calc(var(--fx)*-1.2cqw),-.6cqw) rotate(calc(var(--fx)*-15deg))}}
 /* URもほんのり浮かせる（センターレアより控えめ） */
 :is(.slot.settled,.zc,.urp.lit) .card.r-UR .art .sym{opacity:1;translate:calc(-50% + var(--tx,0)*4cqw) calc(var(--ty,0)*4cqw);transition:translate .25s ease-out;
  filter:drop-shadow(0 .6cqw 0 color-mix(in srgb,var(--gc) 55%,#5a3010)) drop-shadow(0 2.6cqw 2cqw rgba(80,40,10,.35));animation:urFloat 3.6s ease-in-out infinite}
@@ -1030,8 +1033,11 @@ const pad=n=>String(n).padStart(4,'0');
 function sandHTML(c){
   const gs=c.sp?['=','≠','≒']:[c.g.sym],cols=['#ff5fa2','#38b6f0','#ffc21a','#a77bff','#2fcfa8','#ff8ac0','var(--gc)','var(--gc)'];
   let h=c.no*9301+49297,rnd=()=>(h=(h*9301+49297)%233280)/233280,out='';
-  for(let i=0;i<52;i++){const dot=i%4===3,k=(.55+rnd()*.9).toFixed(2),d=(.45+rnd()*1.1).toFixed(2);
-    out+=`<b style="left:${(4+rnd()*88).toFixed(1)}%;top:${(57+rnd()*9).toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;color:${cols[Math.floor(rnd()*cols.length)]};font-size:${dot?2.4:(4+rnd()*2.6).toFixed(1)}cqw">${dot?'✦':gs[i%gs.length]}</b>`}
+  // 普段はカード全体にバランスよく散らばる（6列×7段のマスに1粒ずつ、マスの中で少しずらす）
+  const CO=6,RO=7;
+  for(let i=0;i<CO*RO;i++){const dot=i%4===3,k=(.55+rnd()*.9).toFixed(2),d=(.45+rnd()*1.1).toFixed(2),cx=i%CO,cy=Math.floor(i/CO);
+    const x=3+(cx+.15+rnd()*.7)*(88/CO),y=5+(cy+.15+rnd()*.7)*(60/RO);
+    out+=`<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k};--d:${d}s;--r:${Math.round(rnd()*360)}deg;--fd:${(3+rnd()*3).toFixed(1)}s;--fl:-${(rnd()*6).toFixed(1)}s;--fx:${(rnd()*2-1).toFixed(2)};color:${cols[Math.floor(rnd()*cols.length)]};font-size:${dot?2.2:(3.2+rnd()*2).toFixed(1)}cqw">${dot?'✦':gs[i%gs.length]}</b>`}
   return `<i class="sand">${out}</i>`}
 function cardHTML(o){
   const c=o.c,[c1,c2=c1]=colors(c.n);
@@ -1508,13 +1514,13 @@ function kojo(o,fast){
     // 口上は飛ばせない（最後まで流す）
     const skip=false;let done=false;el.onclick=null;
     const end=()=>{if(done)return;done=true;el.onclick=null;el.classList.remove('on');el.innerHTML='';res()};
-    const step=RM?40:fast?220:560;
+    const step=RM?40:fast?220:360;
     for(let i=0;i<L.length;i++){
       if(skip&&i<L.length-1)continue;
       el.querySelectorAll('.ln').forEach((x,k,a)=>{x.classList.add('old');if(a.length-k>3)x.remove()});
       const d=document.createElement('div');d.className='ln'+(i===L.length-1?' fin':'');d.textContent=L[i];el.appendChild(d);
       if(i===L.length-1){el.querySelectorAll('.ln.old').forEach(x=>x.remove());flash('rgba(255,200,230,.8)');burstHearts(cs);burst('C');setTimeout(()=>burstHearts(cs),500)}
-      if(i===L.length-1)await wait(skip?1400:fast?1100:2600);
+      if(i===L.length-1)await wait(skip?1400:fast?1100:1700);
       else{const t=Date.now();while(!skip&&Date.now()-t<step)await wait(30)}
     }
     end();
