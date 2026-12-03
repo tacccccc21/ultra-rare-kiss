@@ -189,6 +189,13 @@ body.showing .stage *{animation-play-state:paused}
 .show .phase{position:relative;z-index:1}
 .stack.ghost{z-index:0;pointer-events:none;animation:none!important}
 .grid.fly .slot{animation:none;opacity:1}
+/* UR・Cがその場で飛び出すときの光（.slot自体にはアニメーションを付けない。疑似要素とカードの影だけ） */
+.slot.popUR .card{box-shadow:0 0 0 2px #ffe3a3,0 0 18px rgba(255,216,120,.95),0 0 46px rgba(255,190,80,.7)}
+.slot.popC .card{box-shadow:0 0 0 2px #fff,0 0 18px #ff9cc4,0 0 34px #a6ffe6,0 0 60px #b5c8ff}
+.slot.popUR::before,.slot.popC::before{content:"";position:absolute;inset:-18%;z-index:-1;border-radius:50%;pointer-events:none;animation:popRing .9s ease-out forwards}
+.slot.popUR::before{background:radial-gradient(closest-side,rgba(255,230,150,.9),rgba(255,200,90,.35) 55%,transparent)}
+.slot.popC::before{background:radial-gradient(closest-side,#fff,rgba(255,170,215,.6) 35%,rgba(150,240,225,.4) 60%,transparent);animation:popRing 1.2s ease-out forwards}
+@keyframes popRing{from{opacity:0;transform:scale(.4)}25%{opacity:1}to{opacity:0;transform:scale(1.6)}}
 /* 1BOX：100枚を並べる。縦にスクロールでき、横になぞってめくれる。カードが小さいので重い効果は止める */
 .phase.tall{justify-content:flex-start} /* 中央寄せだと上の段がスクロールで見えなくなる */
 .grid.n100{touch-action:pan-y;padding-bottom:20px}
@@ -1344,10 +1351,10 @@ async function flipOne(i,fast){
   b.dataset.t=Date.now();setTimeout(()=>b.classList.add('settled'),750);
   const run=cur.run;
   const pl=o.oshi&&!pre&&isHigh(o.c.r); // 推しのペンライトはSSR以上のときだけ
-  if(o.c.r==='C'||o.c.r==='UR'||pl){
-    showQ=showQ.then(async()=>{if(cur?.run!==run)return;await swipeDone();await wait(o.c.r==='C'||o.c.r==='UR'?420:90);
-      if(o.c.r==='C')await hero(o,b,fast);else if(o.c.r==='UR')await urPop(o,b,fast);
-      if(pl)await penlight(o,fast)});
+  // UR・C：画面を止めずに、その場で少し飛び出して光る（シャドバ／マスターデュエル風）。他のカードはそのままめくれる
+  if(o.c.r==='C'||o.c.r==='UR')setTimeout(()=>{if(cur?.run===run)inPop(o,b,fast)},RM?0:380);
+  if(pl){
+    showQ=showQ.then(async()=>{if(cur?.run!==run)return;await swipeDone();await wait(o.c.r==='C'||o.c.r==='UR'?900:90);await penlight(o,fast)});
     await showQ;
   }else await wait(fast?0:200);
   flipping.delete(i);
@@ -1369,7 +1376,7 @@ async function revealAll(fast){
   const big=cur.out.length>10,C=cur;
   for(let i=0;i<C.out.length;i++){if(cur!==C)break;const s=$('grid')?.querySelector(`[data-i="${i}"]`);if(!s)continue;
     if(s.classList.contains('open'))continue;
-    if(big){const o=C.out[i],sp=o.c.r==='C'||o.c.r==='UR'||o.promo||(o.oshi&&isHigh(o.c.r));
+    if(big){const o=C.out[i],sp=o.promo||(o.c.r==='C'&&o.top1)||(o.oshi&&isHigh(o.c.r));
       if(i%5===0||sp)s.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
       if(sp){await wait(250);await flipOne(i,fast)}else{flipOne(i,true);await wait(fast?12:45)}}
     else{await flipOne(i,fast);if(!fast)await wait(80)}}
@@ -1429,6 +1436,17 @@ new ResizeObserver(()=>{const h=$('sbar').offsetHeight;if(h)document.documentEle
 // 演出中に下のボタンを押したら、出ているUR・Cのズームを閉じてから処理する
 let popEnd=null;$('sbar').addEventListener('click',()=>{if(popEnd)popEnd()},true);
 function closeShow(){$('show').classList.remove('on');document.body.classList.remove('showing');cur=null;renderHome();$('b10').focus()}
+// その場で飛び出す演出（流れを止めない）。.slot にCSSアニメーションは足さず、el.animate() で動かす
+function inPop(o,slot,fast){
+  const C=o.c.r==='C',g=slot.closest('.grid');if(!g)return;
+  const r=slot.getBoundingClientRect(),gr=g.getBoundingClientRect();
+  // 端のカードは画面からはみ出さないよう、少し内側へ寄せる
+  const dx=((gr.left+gr.width/2)-(r.left+r.width/2))*.12,big=g.classList.contains('n100')?1.55:1.42,D=RM?10:fast?700:C?1350:1000;
+  slot.classList.add('pop'+o.c.r);slot.style.zIndex='30';slot.style.pointerEvents='none';
+  if(!RM){burst(C?'C':'UR',r.left+r.width/2,r.top+r.height/2,C?120:70);if(C)flash('rgba(255,235,255,.28)')}
+  slot.animate([{transform:'none'},{transform:`translate(${dx}px,-8%) scale(${big}) rotate(${C?-3:-2}deg)`,offset:.22},{transform:`translate(${dx}px,-6%) scale(${big*.96}) rotate(${C?2:1}deg)`,offset:.6},{transform:'none'}],
+    {duration:D,easing:'cubic-bezier(.25,1.2,.4,1)'}).finished.catch(()=>{}).then(()=>{slot.classList.remove('pop'+o.c.r);slot.style.zIndex='';slot.style.pointerEvents=''});
+}
 function urPop(o,slot,fast){
   return new Promise(async res=>{
     const el=$('urp'),W=Math.min(innerWidth*.62,280,(innerHeight-180)/1.4),H=W*1.4,tx=(innerWidth-W)/2,ty=Math.max(24,(innerHeight-H)/2-10);
