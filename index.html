@@ -79,7 +79,7 @@ header{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
 /* ===== パックごとの固有デザイン =====
    全体：3色のリボン／=LOVE：ハート柄＋アーチ窓／≠ME：星柄＋斜めの線（≠）＋カット窓／≒JOY：水玉＋放射光＋2つの点（≒）＋丸窓
    ※ 柄は background だけで描く（スタックで重くならないように、filter・blendは使わない） */
-.pack:not(.pk-el):not(.pk-nm):not(.pk-nj):not(.pk-cp){background:
+.pack:not(.pk-el):not(.pk-nm):not(.pk-nj):not(.pk-cp):not(.pk-shine):not(.pk-royal){background:
  linear-gradient(118deg,transparent 0 30%,rgba(255,95,162,.42) 30% 37%,transparent 37% 39.5%,rgba(56,182,240,.42) 39.5% 46.5%,transparent 46.5% 49%,rgba(255,194,26,.48) 49% 56%,transparent 56%),
  repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.22) 3cqw 3.4cqw),radial-gradient(120% 70% at 20% 10%,#ffe2ee,transparent 60%),radial-gradient(90% 60% at 90% 90%,#fff0c2,transparent 60%),linear-gradient(160deg,#ffc8df 0%,#f6d4ff 35%,#c9ecff 62%,#d8fff3 80%,#fff1c9 100%)}
 .pack.pk-el{background:
@@ -747,6 +747,34 @@ body.showing .sbar{display:flex}
 .pack.pk-cp .mk{font-size:10cqw;margin:1.6cqw 0 2cqw}
 .pack.pk-cp .tt{color:#7a4bc4;font-size:7.2cqw;letter-spacing:.16em}
 .pack.pk-cp .sm{color:#c48a00}
+/* 全種コンプで解放：シャインパック（銀箔）・ロイヤルパック（虹色の箔＋金のふち）。柄は background だけ（束で重くならないように） */
+.pack.pk-shine{background:
+ radial-gradient(circle,rgba(255,255,255,.95) 0 .5cqw,transparent .9cqw) 0 0/7cqw 8cqw,
+ repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.45) 3cqw 3.6cqw),
+ linear-gradient(135deg,#f6f8fc,#c3cad8 22%,#fdfdff 40%,#a9b2c3 58%,#eef1f7 76%,#b8c0ce);
+ box-shadow:0 0 0 .9cqw #e8ecf3 inset,0 0 0 1.7cqw rgba(255,255,255,.8) inset}
+.pack.pk-royal{background:
+ radial-gradient(circle,rgba(255,255,255,.95) 0 .5cqw,transparent .9cqw) 0 0/7cqw 8cqw,
+ radial-gradient(circle,rgba(255,246,190,.9) 0 .45cqw,transparent .8cqw) 3.5cqw 4cqw/9cqw 7cqw,
+ repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 3cqw,rgba(255,255,255,.32) 3cqw 3.5cqw),
+ linear-gradient(135deg,#ff7fb6,#ffd96a 18%,#7ff0cf 36%,#7fb8ff 54%,#c88cff 72%,#ff7fb6 90%);
+ box-shadow:0 0 0 .9cqw #ffd36a inset,0 0 0 1.7cqw rgba(255,255,255,.75) inset}
+.pack.pk-shine .face,.pack.pk-royal .face{top:27%;bottom:27%}
+.pack.pk-shine .face{border:.8cqw solid #dfe4ec}.pack.pk-royal .face{border:.8cqw solid #ffe08a}
+.pack.pk-shine .cpcr,.pack.pk-royal .cpcr{font:normal 13cqw/1 system-ui}
+.pack.pk-shine .cpcr{color:#9aa6ba;text-shadow:0 0 3cqw rgba(200,215,240,.9)}.pack.pk-royal .cpcr{color:#f2b72e;text-shadow:0 0 3cqw rgba(255,210,90,.8)}
+.pack.pk-shine .mk,.pack.pk-royal .mk{font-size:10cqw;margin:1.6cqw 0 2cqw}
+.pack.pk-shine .tt,.pack.pk-royal .tt{font-size:8cqw;letter-spacing:.2em}
+.pack.pk-shine .tt{color:#4d5567}.pack.pk-royal .tt{color:#7a4bc4}
+.pack.pk-shine .sm{color:#8a94a6}.pack.pk-royal .sm{color:#c48a00}
+.bx-shine .bx3{--a:#f3f5fa;--b:#c3cad8;--c:#eef1f7;--in:#9aa3b4;--ink:#4d5567}
+.bx-royal .bx3{--a:#ffc6e0;--b:#c8a8ff;--c:#a8f0dc;--in:#b08ad8;--ink:#7a4bc4}
+/* 解放の演出のパック */
+.hero .ulk{position:fixed;container-type:inline-size;pointer-events:none}
+.hero .ulk .pack{width:100%;height:100%;aspect-ratio:auto;animation:none;transform:none}
+.hero .ulk.lit .pack{animation:ulkGlow 1.8s ease-in-out infinite alternate}
+.hero .ulk.u0.lit .pack{--g:rgba(220,230,255,.95)}.hero .ulk.u1.lit .pack{--g:rgba(230,180,255,.95)}
+@keyframes ulkGlow{from{box-shadow:0 0 0 .9cqw rgba(255,255,255,.8) inset,0 0 18px 2px var(--g)}to{box-shadow:0 0 0 .9cqw rgba(255,255,255,.8) inset,0 0 46px 10px var(--g)}}
 .hero .ctl{position:absolute;left:0;right:0;text-align:center;opacity:0;transform:scale(.7);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 .hero .ctl.on{opacity:1;transform:none}
 .hero .ctl small{display:block;font:700 12px var(--maru);letter-spacing:.08em;color:#fff;opacity:.85;margin-bottom:4px}
@@ -1088,6 +1116,11 @@ const CROWN='<svg class="crown" viewBox="0 0 64 40"><path d="M6 32L4 10l15 11L32
 const GC={el:'#ff5fa2',nm:'#38b6f0',nj:'#ffc21a'}; // 公式のグループカラー：=LOVEピンク・≠ME水色・≒JOY黄色
 // パックの種類：all＝全体、el/nm/nj＝そのグループのメンバーだけ
 const PACKS=[{id:'all',ja:'全体パック',en:'ALL MEMBERS'},{id:'el',ja:'イコラブパック',en:'=LOVE'},{id:'nm',ja:'ノイミーパック',en:'≠ME'},{id:'nj',ja:'ニアジョイパック',en:'≒JOY'}];
+// 全種コンプ（通常カード全種）で解放される特別パック。中身は全メンバーから、10枚すべてその加工（S=シャイン／R=ロイヤル）。レアの出方は通常と同じ
+const SPECIAL=[{id:'shine',ja:'シャインパック',en:'ALL SHINE',fin:'S',col:'#cfd6e2'},{id:'royal',ja:'ロイヤルパック',en:'ALL ROYAL',fin:'R',col:'#e9b6ff'}];
+const PFIN={shine:'S',royal:'R'};
+const isGrp=pk=>GROUPS.some(g=>g.id===pk); // パックIDがグループ（el/nm/nj）か
+function syncPacks(){if(st.fullComp&&!PACKS.some(x=>x.id==='royal'))PACKS.push(...SPECIAL)} // 解放済みならパック選択に足す
 const BARS='<rect x="12" y="30" width="76" height="11" rx="5"/><rect x="12" y="59" width="76" height="11" rx="5"/>';
 const SYM={el:BARS,nm:BARS+'<rect x="44" y="8" width="11" height="84" rx="5" transform="rotate(28 50 50)"/>',nj:BARS+'<circle cx="24" cy="14" r="7"/><circle cx="76" cy="86" r="7"/>'};
 const sp=x=>x?x.split('・').filter(Boolean):[];
@@ -1107,7 +1140,7 @@ const MEMS=GROUPS.flatMap(g=>g.m.map(n=>({g,n}))),HASC=MEMS.filter(m=>BY[m.g.id+
 const COMP_SONG='トリプルデート';
 const SPC=MEMS.map((m,i)=>({id:`${m.g.id}|${m.n}|${COMP_SONG}|C`,g:m.g,n:m.n,s:COMP_SONG,r:'C',no:CARDS.length+1+i,sp:1}));
 const MCARDS={};CARDS.forEach(c=>{const k=c.g.id+'|'+c.n;(MCARDS[k]=MCARDS[k]||[]).push(c)});
-const poolOf=pk=>pk&&pk!=='all'?MEMS.filter(m=>m.g.id===pk):MEMS;
+const poolOf=pk=>isGrp(pk)?MEMS.filter(m=>m.g.id===pk):MEMS;
 const KEY='iconoijoy-gacha-v2';
 let st={own:{},oshi:{},top:'',asked:false,pity:0,groups:[],pack:'all'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.own)st=Object.assign(st,s)}catch(e){}
@@ -1126,7 +1159,7 @@ function one(force,pool=MEMS){let c;if(st.pity+1>=PITY){const hc=pool.filter(m=>
   else c=cardFor(pick(pool),force?wpick(RATES.filter(x=>isHigh(x[0]))):wpick(RATES));st.pity=c.r==='C'?0:st.pity+1;return c}
 function draw(n,pk){
   const pool=poolOf(pk),out=[];for(let i=0;i<n;i++)out.push({c:one(n>=10&&i%10===9&&!out.slice(i-9).some(o=>isHigh(o.c.r)),pool)}); // 10枚ごとにSSR以上1枚保証
-  out.forEach(o=>{o.fin=rollFin(o.c.r);const key=o.c.id+(o.fin?'|'+o.fin:'');o.before=st.own[key]||0;st.own[key]=o.before+1;o.cnt=st.own[key];o.oshi=st.oshi[o.c.g.id]===o.c.n;o.top1=o.oshi&&st.top===o.c.n;const q=Math.random();o.promo=isTop(o.c.r)&&q<.2;o.stealth=isTop(o.c.r)&&q>=.2&&q<.3});
+  out.forEach(o=>{o.fin=PFIN[pk]||rollFin(o.c.r);const key=o.c.id+(o.fin?'|'+o.fin:'');o.before=st.own[key]||0;st.own[key]=o.before+1;o.cnt=st.own[key];o.oshi=st.oshi[o.c.g.id]===o.c.n;o.top1=o.oshi&&st.top===o.c.n;const q=Math.random();o.promo=isTop(o.c.r)&&q<.2;o.stealth=isTop(o.c.r)&&q>=.2&&q<.3});
   save();preArt(out);return out;
 }
 /* イラスト（img/art/。tools/art.py で作る）。メンバーに絵があれば、ロゴの代わりにカードにはめる。同じカードはいつも同じ絵（曲名で選ぶ） */
@@ -1250,7 +1283,7 @@ function layoutCar(anim=true){
   const P=PACKS[k],g=GROUPS.find(x=>x.id===P.id);
   $('pkName').innerHTML=`${P.ja}<small>${P.en}</small>`;
   $('pkDots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k));
-  $('pkDots').style.setProperty('--pc',g?GC[g.id]:'#fff');
+  $('pkDots').style.setProperty('--pc',g?GC[g.id]:P.col||'#fff');
 }
 // 天井表示（v＝いまのカウント）
 function setPity(id,v){const el=$(id),left=PITY-v;el.classList.toggle('near',left<=10);
@@ -1267,13 +1300,13 @@ function renderHome(){
   homeCount();
 }
 // ホームの所持数：選んでいるパックのグループだけ数える（全体パックは全部）
-function homeCount(){if(typeof ownKinds!=='function')return;const pk=st.pack,inP=id=>pk==='all'||id.startsWith(pk+'|');
+function homeCount(){if(typeof ownKinds!=='function')return;const pk=st.pack,inP=id=>!isGrp(pk)||id.startsWith(pk+'|');
   let n=0;for(const id of ownKinds())if(inP(id))n++;
   $('colN').textContent=n.toLocaleString();$('colN').nextElementSibling.textContent=`/ ${CARDS.filter(c=>inP(c.id)).length.toLocaleString()}種`}
 /* ---------- show ---------- */
 let cur=null,revealing=false;const flipping=new Set();
 function flash(c){const f=$('flash');f.style.setProperty('--fc',c);f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
-const packFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return g
+const packFace=pk=>{const g=GROUPS.find(x=>x.id===pk);if(PFIN[pk])return `<div class="face"><span class="cpcr">${pk==='royal'?'♛':'✦'}</span><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">${pk==='royal'?'ROYAL':'SHINE'}</span><span class="sm">ALL ${pk==='royal'?'ROYAL':'SHINE'} PACK</span></div>`;return g
   ?`<div class="face"><span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="tt">${g.name}</span><span class="sm">MEMBER CARD</span></div>`
   :`<div class="face"><span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="tt">MEMBER CARD</span><span class="sm">BOOSTER PACK</span></div>`};
 const packHTML=pk=>`<i class="crimp t"></i><i class="crimp b"></i><i class="notch"></i>${packFace(pk)}<i class="star" style="left:12%;top:15%">✦</i><i class="star" style="right:14%;bottom:14%;font-size:12cqw">✦</i>`;
@@ -1297,7 +1330,7 @@ const aura=o=>isTop(o.c.r)&&!o.promo&&!o.stealth?o.c.r:''; // パックの予告
 const backAura=o=>o.c.r==='SSR'?'SSR':aura(o); // カード裏のオーラ（SSRはやわらかいピンク）
 let chaining=false;
 /* ---------- 100連：BOX ---------- */
-const boxFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return `<div class="bxface"><span class="bxt">BOOSTER BOX</span>${g?`<span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="bxn">${g.name}</span>`:'<span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="bxn">MEMBER CARD</span>'}<span class="bxc">100 CARDS</span></div>`};
+const boxFace=pk=>{const g=GROUPS.find(x=>x.id===pk);return `<div class="bxface"><span class="bxt">${PFIN[pk]?(pk==='royal'?'♛ ROYAL BOX':'✦ SHINE BOX'):'BOOSTER BOX'}</span>${g?`<span class="mk one"><i class="${{el:'p',nm:'m',nj:'y'}[pk]}">${g.sym}</i></span><span class="bxn">${g.name}</span>`:'<span class="mk"><i class="p">=</i> <i class="m">≠</i> <i class="y">≒</i></span><span class="bxn">MEMBER CARD</span>'}<span class="bxc">100 CARDS</span></div>`};
 function dealBox(){
   const ph=$('phase');
   ph.innerHTML=`<div class="box100${cur.pack!=='all'?' bx-'+cur.pack:''}" id="box" role="button" tabindex="0" aria-label="BOXを開ける"><i class="shd"></i><div class="bx3"><div class="bf bin bbk"></div><div class="bf bin blf"></div><div class="bf bin bfi"></div><div class="bf bin bri"></div>${[0,1,2,3,4].map(k=>`<div class="bpk" style="--d:${4-k};--z:${-14+k*6.8}cqw"><i></i><i></i></div>`).join('')}<div class="bf bfr"><i class="perf"></i>${boxFace(cur.pack)}<i class="star" style="left:4%;top:15%">✦</i><i class="star" style="right:4%;bottom:10%">✦</i></div><div class="bf bsd"></div><div class="blid"><div class="lo"><span>OPEN</span></div><div class="li"></div><div class="fl ff"><b class="o"></b><b class="i"></b></div><div class="fl fr"><b class="o"></b><b class="i"></b></div><div class="fl fL"><b class="o"></b><b class="i"></b></div></div></div><i class="bxglow"></i></div>
@@ -1507,6 +1540,8 @@ async function wrapUp(C){
   if(got.length){$('sbar').style.visibility='hidden';await wait(400);
     for(const s of got){if(cur!==C)return;await compShow({c:s,fin:'R',before:0,cnt:1,oshi:st.oshi[s.g.id]===s.n,top1:st.oshi[s.g.id]===s.n&&st.top===s.n})}
     if(cur!==C)return}
+  // 全種コンプ：ロイヤル・シャインパック解放の演出（コンプ特典の演出のあと）
+  if(fullCompCheck()){$('sbar').style.visibility='hidden';await wait(300);await unlockShow();buildCar();if(cur!==C)return}
   $('sbar').style.visibility='';
   $('sum').innerHTML=`${got.length?`COMPLETE<b>${got.length}</b>　`:''}NEW<b>${nw}</b>${top?`　UR+<b>${top}</b>`:''}${os?`　推し<b>${os}</b>`:''}${ry?`　ROYAL<b>${ry}</b>`:''}${sh?`　SHINE<b>${sh}</b>`:''}　<span style="opacity:.7">タップで拡大</span>`;
   $('sbar').innerHTML=`<button class="btn glass" id="close" type="button">とじる</button><button class="btn gold" id="again" type="button">もう一度${C.n===100?'1BOX':C.n===10?'1パック':'1回'}</button>`;
@@ -1628,6 +1663,35 @@ function compShow(o){
       el.classList.remove('on');el.innerHTML='';guardTaps();res()};
     setTimeout(()=>{tap.textContent='TAP TO CONTINUE';tap.classList.add('on');el.onclick=end},700);
     setTimeout(end,RM?1500:9000);
+  });
+}
+// 全種コンプの演出：「ALL COMPLETE!」→ シャインパックとロイヤルパックが左右から登場 →「解放！」
+function unlockShow(){
+  return new Promise(async res=>{
+    const el=$('hero');el.style.setProperty('--c1','#e9b6ff');
+    const PW=Math.min(innerWidth*.36,170),PH=PW*1.72,gap=Math.min(innerWidth*.06,26),py=Math.max(120,innerHeight*.44-PH/2),x0=innerWidth/2-PW-gap/2,x1=innerWidth/2+gap/2;
+    el.innerHTML=`<i class="rays"></i><i class="rays2"></i><i class="ring"></i><i class="ring r2"></i>
+      <div class="ctl" style="top:${Math.max(14,py-96)}px"><small>${CARDS.length.toLocaleString()}種類すべてそろえた！</small><b>ALL COMPLETE!</b></div>
+      ${SPECIAL.map((x,i)=>`<div class="ulk u${i}" style="left:${i?x1:x0}px;top:${py}px;width:${PW}px;height:${PH}px"><div class="pack pk-${x.id}">${packHTML(x.id)}</div></div>`).join('')}
+      <div class="info" style="top:${py+PH+22}px"><span class="hlab">✦ NEW PACK ♛</span><div class="hnm">シャインパック・ロイヤルパック 解放！</div><div class="hsub">10枚すべてシャイン／すべてロイヤル。ホームのパック選択から引けます</div></div>
+      <div class="tap" id="ultap">TAP TO CONTINUE</div>`;
+    el.classList.add('on');flash('rgba(255,245,225,.9)');burst('C',innerWidth/2,innerHeight*.35,160);
+    el.querySelector('.rays').classList.add('on');el.querySelector('.rays2').classList.add('on');
+    await wait(80);el.querySelector('.ctl').classList.add('on');await wait(RM?0:700);
+    const us=[...el.querySelectorAll('.ulk')];
+    for(let i=0;i<us.length;i++){const u=us[i],d=i?1:-1,r=u.getBoundingClientRect();
+      u.animate([{transform:`translate(${d*60}vw,10px) rotate(${d*25}deg) scale(.6)`,opacity:0},{transform:`translate(${-d*3}%,-12px) rotate(${-d*4}deg) scale(1.06)`,opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:RM?10:750,easing:'cubic-bezier(.2,.9,.3,1)',fill:'both'});
+      setTimeout(()=>{burst(i?'C':'S',r.left+r.width/2,r.top+r.height/2,i?120:60);flash(i?'rgba(240,215,255,.55)':'rgba(235,240,255,.55)')},RM?0:520);
+      await wait(RM?0:650)}
+    us.forEach(u=>u.classList.add('lit'));
+    el.querySelectorAll('.ring').forEach(x=>x.classList.add('go'));await wait(RM?0:300);
+    el.querySelector('.info').classList.add('on');
+    let done=false;const tap=$('ultap');
+    const end=async()=>{if(done)return;done=true;el.onclick=null;
+      await Promise.all(us.map(u=>u.animate([{opacity:1},{opacity:0,transform:'scale(.9)'}],{duration:RM?10:300,fill:'forwards'}).finished));
+      el.classList.remove('on');el.innerHTML='';guardTaps();res()};
+    setTimeout(()=>{tap.classList.add('on');el.onclick=end},RM?0:900);
+    setTimeout(end,RM?1500:12000);
   });
 }
 // コールでの呼び方（ライブで実際に呼ぶ愛称）
@@ -1759,6 +1823,8 @@ function ownKinds(){const s=new Set();for(const k in st.own){if(!st.own[k])conti
 function compAward(){const k=ownKinds(),got=[];SPC.forEach(s=>{const key=s.id+'|R';if(st.own[key])return;
   if((MCARDS[s.g.id+'|'+s.n]||[]).every(c=>k.has(c.id))){st.own[key]=1;got.push(s)}});return got}
 const spOwned=()=>SPC.filter(s=>st.own[s.id+'|R']).length;
+// 全種コンプ（通常カード全種）：はじめて達成したら true を返して、ロイヤル・シャインパックを解放する（解放は一度きり。所持リセットしても残る）
+function fullCompCheck(){if(st.fullComp||ownKinds().size<CARDS.length)return false;st.fullComp=true;syncPacks();save();return true}
 /* ---------- 分解・生成（マスターデュエル風） ---------- */
 // ポイント（CP）はレアごと。分解で+CP_DIS、生成で-CP_CRAFT（加工チェックあり）。ブースト生成は-CP_BOOSTで加工率アップ。
 // 下のレアのCP CP_RATE で、1つ上のレアのCP 1と交換できる。コンプ特典は分解・生成できない
@@ -1816,10 +1882,11 @@ async function doCraft(c,boost){
   }
   crafting=false;const got=compAward();save();renderCol();zoomOwn(res.key);
   if(got.length){$('zoom').classList.remove('on');document.body.classList.add('comptop');for(const s of got)await compShow({c:s,fin:'R',before:0,cnt:1,oshi:st.oshi[s.g.id]===s.n,top1:st.oshi[s.g.id]===s.n&&st.top===s.n});document.body.classList.remove('comptop');renderCol()}
+  if(fullCompCheck()){$('zoom').classList.remove('on');document.body.classList.add('comptop');await unlockShow();document.body.classList.remove('comptop');buildCar();renderHome()}
 }
 let colView={tab:'all',r:'all',lim:48,mode:'own'};
 const FO={R:0,S:1,'':2};
-function openCol(){colView={tab:st.pack||'all',r:'all',lim:48,mode:'own'}; // ホームで選んでいるパックのグループで開く
+function openCol(){colView={tab:isGrp(st.pack)?st.pack:'all',r:'all',lim:48,mode:'own'}; // ホームで選んでいるパックのグループで開く
 renderCol();$('shCol').classList.add('on')}
 function renderCol(){
   const P=$('colPanel'),kinds=ownKinds(),all=ownedList().filter(e=>e.cnt>0);
@@ -1887,9 +1954,12 @@ let rs=0;$('resetOwn').onclick=()=>{const b=$('resetOwn');if(!rs){rs=1;b.textCon
 $('bOshi').onclick=openOshi;$('bCol').onclick=openCol;$('bRate').onclick=openRate;$('bGrp').onclick=openGroups;
 $('b10').onclick=()=>start(10);$('b100').onclick=()=>start(100);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('zoom').classList.contains('on'))$('zoom').classList.remove('on');else document.querySelectorAll('.sheet.on').forEach(s=>{if(s.id==='shOshi'){st.asked=true;save()}s.classList.remove('on')})}});
+syncPacks();
+const ulkNow=fullCompCheck(); // すでに全種そろっている人（この機能より前に達成した人）にも、一度だけ解放の演出を出す
 buildCar();
 renderHome();
 if(!resumePending()&&!st.asked)openOshi();
+if(ulkNow&&!st.pending)setTimeout(()=>unlockShow().then(()=>{buildCar();renderHome()}),600);
 }
 </script>
 </body>

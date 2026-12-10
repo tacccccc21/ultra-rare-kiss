@@ -25,7 +25,8 @@
 | `RN()` | レアの表示名。センターレアは内部・保存キーでは `C`、画面では `CR` と表示する（表示するところは `RN(r)` を通す） |
 | `SPC` / `MCARDS` | コンプ特典『トリプルデート』（33人分・C）と、メンバーごとの通常カード。`SPC` は `CARDS`・`BY` に入れない（ガチャから出さない）。`CMAP` には入れる |
 | `KEY` / `st` | 保存データ（下記） |
-| `PACKS` / `poolOf()` | パックの種類と、そのパックで引けるメンバー |
+| `PACKS` / `poolOf()` | パックの種類と、そのパックで引けるメンバー。`isGrp(pk)` はグループのパックかどうか |
+| `SPECIAL` / `PFIN` / `syncPacks()` / `fullCompCheck()` / `unlockShow()` | 全カード（`CARDS` 全種類、特典は除く）をそろえると `st.fullComp=true` になり、シャインパック（`shine`）・ロイヤルパック（`royal`）が `PACKS` に追加される。中身は全メンバーから、レア分布は通常どおりで、10枚すべてその加工（`PFIN`）。解放の演出は `unlockShow()`（`#hero` を使う）。`wrapUp()`・`doCraft()`・起動時に `fullCompCheck()` を呼ぶ |
 | `one()` / `draw()` | 抽選ロジック（`draw(n, pack)`） |
 | `buildCar()` / `setPack()` / `layoutCar()` | ホームのパック選択（左右スワイプ） |
 | `ART` / `artOf(c)` / `preArt()` | イラスト。`img/art/art.js`（`window.ART={'グループid|名前':[パス…]}`）を読む。メンバーに絵があればロゴ（`.sym`）の代わりに `<img class="chara">` を入れ、カードに `.has-art` が付く。同じカードはいつも同じ絵（曲名から選ぶ）。引いた時点で `preArt()` で先読み |
@@ -95,14 +96,15 @@ CP_RATE=10                                       // CP交換：下のレア10 �
 - キー：`iconoijoy-gacha-v2`
 - 中身：
   ```js
-  st={own:{}, oshi:{}, top:'', asked:false, pity:0, groups:[], pack:'all', cp:{}}
+  st={own:{}, oshi:{}, top:'', asked:false, pity:0, groups:[], pack:'all', cp:{}, fullComp:false}
   ```
   - `own`：所持カード。キーは `グループid|名前|曲名|レア`。加工違いは末尾に `|S` または `|R` を付けます。値は枚数。
   - `oshi`：`{el:'名前', nm:'名前', nj:'名前'}`
   - `top`：最推しの名前
   - `asked`：初回の推し選択を済ませたか
   - `pity`：天井カウント（全パック共通）
-  - `pack`：選んでいるパック（`all` / `el` / `nm` / `nj`）
+  - `pack`：選んでいるパック（`all` / `el` / `nm` / `nj`、解放後は `shine` / `royal` も）
+  - `fullComp`：全カードコンプ済みか（シャイン・ロイヤルパック解放）。一度 true になったら戻さない
   - `pending`：開封途中の結果（`{n, pack, pb:引く前の天井, pg:1BOXの何パック目か, out:[{k:カードID, fin, before, cnt, oshi, top1, promo, stealth}]}`）。`finish()` で `null` に戻す。リロード時に残っていれば `resumePending()` で開封を再開する
   - コンプ特典の所持キーは `グループid|名前|トリプルデート|C|R`（常にロイヤル）
   - `cp`：分解・生成のポイント。`{C:数, UR:数, …}`（レアごと）
