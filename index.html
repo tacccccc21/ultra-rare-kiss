@@ -572,6 +572,15 @@ header .ib{width:40px;height:40px;flex:none}
 .mc .card .fin,.mc .card .fin *,.mc .card .fin::before,.mc .card .fin::after{mix-blend-mode:normal!important}
 .mc .card .plate{background:rgba(255,255,255,.94)}
 .mc .card .bd .dp{background:rgba(42,22,48,.72)}
+/* 一覧の小さいカード：星・タグの文字で上がごちゃつく（重なる）ので、星は出さず、加工・推しはアイコンだけにする */
+.mc .card .rar i{display:none}
+.mc .card .bd{gap:1cqw}
+.mc .card .bd span{font-size:6cqw;padding:1.4cqw 2.4cqw;letter-spacing:.04em}
+.mc .card .bd .fs{font-size:0!important;padding:1.6cqw 2.4cqw!important}
+.mc .card .bd .fs::before{font-size:7cqw;margin:0!important;animation:none!important}
+.mc .card .bd .fs::after{display:none}
+.mc .card .bd .os{font-size:0!important;padding:1.4cqw 2.2cqw!important}
+.mc .card .bd .os::before{content:"♡";font-size:6.5cqw}.mc .card .bd .os.t1::before{content:"♛"}
 /* 推しの光は枠の外で切れて角が四角くなるので、一覧では内側の縁取りにする */
 .mc .card.oshi,.mc .card.top1{box-shadow:none}
 .mc .card.oshi::after{content:"";position:absolute;inset:0;z-index:9;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px #ff6fa3}
@@ -1573,24 +1582,22 @@ let popEnd=null;$('sbar').addEventListener('click',()=>{if(popEnd)popEnd()},true
 function closeShow(){$('show').classList.remove('on');document.body.classList.remove('showing');cur=null;renderHome();$('b10').focus()}
 // その場で飛び出す演出（流れを止めない）。.slot にCSSアニメーションは足さず、el.animate() で動かす
 function shake(px=12,ms=520){if(RM)return;const el=$('show'),k=[];for(let i=0;i<=8;i++){const a=px*(1-i/8);k.push({translate:i===8?'0 0':`${(i%2?-1:1)*a}px ${(i%3-1)*a*.6}px`})}el.animate(k,{duration:ms,easing:'linear'})}
-function cPop(o,slot,fast){ // センターレア：めくれたら、画面の真ん中まで大きく飛び出す（大きく描き直したカードで、ぼやけない）＋放射光・連続バースト・画面ゆれ
-  const run=cur?.run,show=$('show'),W=Math.min(innerWidth*.68,320,innerHeight*.56/1.4),H=W*1.4,tx=(innerWidth-W)/2,ty=innerHeight*.44-H/2,D=fast?1200:2700;
+function cPop(o,slot,fast){ // センターレア：めくれた場所で大きく飛び出す（大きく描き直したカードで、ぼやけない）＋放射光・バースト・画面ゆれ。止まらずに動き続けて戻る
+  const run=cur?.run,show=$('show'),D=fast?1000:1800;
   setTimeout(()=>{if(cur?.run!==run||!slot.isConnected)return;
-    const r=slot.getBoundingClientRect(),from=`translate(${r.left-tx}px,${r.top-ty}px) scale(${r.width/W})`;
-    const R2=Math.max(innerWidth,innerHeight)*1.1,ray=document.createElement('i');ray.className='crays';
-    Object.assign(ray.style,{left:innerWidth/2-R2/2+'px',top:ty+H/2-R2/2+'px',width:R2+'px',height:R2+'px'});
+    const r=slot.getBoundingClientRect(),k=Math.min(2,innerWidth*.62/r.width,innerHeight*.5/r.height),W=r.width*k,H=W*1.4,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const tx=cl(r.left+r.width/2-W/2,8,innerWidth-W-8),ty=cl(r.top+r.height/2-H/2,8,innerHeight-H-8),from=`translate(${r.left-tx}px,${r.top-ty}px) scale(${1/k})`;
+    const cx=tx+W/2,cy=ty+H/2,R2=W*3.2,ray=document.createElement('i');ray.className='crays';
+    Object.assign(ray.style,{left:cx-R2/2+'px',top:cy-R2/2+'px',width:R2+'px',height:R2+'px'});
     const z=document.createElement('div');z.className='zc cpz';Object.assign(z.style,{left:tx+'px',top:ty+'px',width:W+'px',height:H+'px'});
     z.innerHTML=cardHTML({...o,fin:''});show.append(ray,z);slot.style.visibility='hidden';
-    const cx=innerWidth/2,cy=ty+H/2;
-    z.animate([{transform:from},{transform:'translate(0,-10px) scale(1.1) rotate(-4deg)',offset:.17},{transform:'scale(.97) rotate(2deg)',offset:.27},{transform:'none',offset:.36},{transform:'scale(1.02)',offset:.8},{transform:from}],
-      {duration:D,easing:'cubic-bezier(.3,1.1,.4,1)'}).finished.catch(()=>{}).then(()=>{slot.style.visibility='';z.remove()});
-    ray.animate([{opacity:0,transform:'rotate(0) scale(.3)'},{opacity:1,transform:'rotate(40deg) scale(1)',offset:.2},{opacity:.85,transform:'rotate(120deg) scale(1.05)',offset:.78},{opacity:0,transform:'rotate(160deg) scale(1.1)'}],{duration:D,easing:'ease-out'}).finished.catch(()=>{}).then(()=>ray.remove());
-    tilt(z.querySelector('.card'),24);
-    const t1=D*.16;
-    setTimeout(()=>{flash('rgba(255,240,255,.7)');shake(fast?8:14,fast?380:600);burst('C',cx,cy,180);burstHearts(colors(o.c.n))},t1);
-    if(!fast){setTimeout(()=>{burst('C',cx-innerWidth*.3,cy-60,80);burst('UR',cx+innerWidth*.3,cy+40,80)},t1+260);
-      setTimeout(()=>{flash('rgba(220,200,255,.45)');burst('C',cx,cy-H*.4,110);shake(6,320)},t1+650)}
-  },RM?0:fast?120:420); // めくれ終わるのを少し待ってから飛び出す
+    z.animate([{transform:from},{transform:'translate(0,-6px) scale(1.06) rotate(-4deg)',offset:.2},{transform:'translate(0,-2px) scale(1.02) rotate(3deg)',offset:.38},{transform:'scale(1.04) rotate(-2deg)',offset:.55},{transform:'scale(1) rotate(1deg)',offset:.72},{transform:from}],
+      {duration:D,easing:'ease-in-out'}).finished.catch(()=>{}).then(()=>{slot.style.visibility='';z.remove()});
+    ray.animate([{opacity:0,transform:'rotate(0) scale(.3)'},{opacity:1,transform:'rotate(50deg) scale(1)',offset:.2},{opacity:.8,transform:'rotate(150deg) scale(1.05)',offset:.75},{opacity:0,transform:'rotate(200deg) scale(.6)'}],{duration:D,easing:'ease-out'}).finished.catch(()=>{}).then(()=>ray.remove());
+    const t1=D*.18;
+    setTimeout(()=>{flash('rgba(255,235,255,.45)');shake(fast?8:14,fast?380:600);burst('C',cx,cy,170);if(!fast)burstHearts(colors(o.c.n))},t1);
+    if(!fast)setTimeout(()=>{burst('C',cx,cy-H*.3,90);shake(6,300)},t1+500);
+  },RM?0:fast?120:300); // めくりの途中から飛び出す
 }
 function inPop(o,slot,fast){
   const C=o.c.r==='C',g=slot.closest('.grid');if(!g)return;
