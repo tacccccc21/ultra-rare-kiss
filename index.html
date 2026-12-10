@@ -612,7 +612,8 @@ body.comptop .hero{z-index:65}body.comptop .flash{z-index:66}body.comptop #fgfx{
 .colsum{display:flex;align-items:baseline;gap:8px;margin:6px 0 4px}.colsum b{font:700 30px/1 var(--serif)}.colsum span{color:var(--sub);font:600 13px var(--serif)}
 .colbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:14px}.colbar i{display:block;height:100%;background:linear-gradient(90deg,#ff8ab6,#ffe36e,#7ee8de)}
 .coltabs{margin-bottom:8px}.coltabs .chip small{color:var(--sub);font:600 11px var(--serif)}
-.colrar{margin-bottom:8px;gap:6px}.colfin{margin-bottom:14px;gap:6px}.colmem{margin-bottom:8px;gap:5px}.colmem .chip{padding:5px 10px;min-height:32px;font-size:12px}.colfin .chip{padding:6px 10px;min-height:34px}
+.colrar{margin-bottom:8px;gap:6px}.colfin{margin-bottom:14px;gap:6px}.colq{margin:0 0 10px}.colq input{width:100%;box-sizing:border-box;height:40px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;padding:0 16px;font:600 16px var(--maru);outline:none}.colq input:focus{border-color:rgba(255,255,255,.4)}.colq input::placeholder{color:var(--sub);font-size:14px}
+.colmem{margin-bottom:8px;gap:5px}.colmem .chip{padding:5px 10px;min-height:32px;font-size:12px}.colfin .chip{padding:6px 10px;min-height:34px}
 .rstat{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:10px 0 12px;background:rgba(255,255,255,.035)}
 .rstat summary{cursor:pointer;font:700 13px var(--maru);color:var(--sub)}
 .rstat table{width:100%;border-collapse:collapse;margin-top:8px;font:600 12px var(--serif);font-variant-numeric:tabular-nums}
@@ -1928,14 +1929,14 @@ async function doCraft(c,boost){
   if(got.length){$('zoom').classList.remove('on');document.body.classList.add('comptop');for(const s of got)await compShow({c:s,fin:'R',before:0,cnt:1,oshi:st.oshi[s.g.id]===s.n,top1:st.oshi[s.g.id]===s.n&&st.top===s.n});document.body.classList.remove('comptop');renderCol()}
   if(fullCompCheck()){$('zoom').classList.remove('on');document.body.classList.add('comptop');await unlockShow();document.body.classList.remove('comptop');buildCar();renderHome()}
 }
-let colView={tab:'all',m:'',r:'all',f:'all',lim:48,mode:'own'};
+let colView={tab:'all',m:'',q:'',r:'all',f:'all',lim:48,mode:'own'};
 const FO={R:0,S:1,'':2};
-function openCol(){colView={tab:isGrp(st.pack)?st.pack:'all',m:'',r:'all',f:'all',lim:48,mode:'own',rs:!!st.fullComp}; // ホームで選んでいるパックのグループで開く
+function openCol(){colView={tab:isGrp(st.pack)?st.pack:'all',m:'',q:'',r:'all',f:'all',lim:48,mode:'own',rs:!!st.fullComp}; // ホームで選んでいるパックのグループで開く
 renderCol();$('shCol').classList.add('on')}
 function renderCol(){
   const P=$('colPanel'),kinds=ownKinds(),all=ownedList().filter(e=>e.cnt>0);
   const tot={all:CARDS.length},hav={all:kinds.size};GROUPS.forEach(g=>{tot[g.id]=CARDS.filter(c=>c.g.id===g.id).length;hav[g.id]=[...kinds].filter(id=>id.startsWith(g.id+'|')).length});
-  const mOK=c=>!colView.m||c.n===colView.m,fit=c=>(colView.tab==='all'||c.g.id===colView.tab)&&mOK(c)&&(colView.r==='all'||c.r===colView.r),miss=colView.mode==='miss';
+  const q=(colView.q||'').trim().toLowerCase(),mOK=c=>(!colView.m||c.n===colView.m)&&(!q||c.s.toLowerCase().includes(q)),fit=c=>(colView.tab==='all'||c.g.id===colView.tab)&&mOK(c)&&(colView.r==='all'||c.r===colView.r),miss=colView.mode==='miss';
   const L=miss?CARDS.filter(c=>fit(c)&&!kinds.has(c.id)).sort((a,b)=>ORDER.indexOf(a.r)-ORDER.indexOf(b.r)||a.no-b.no)
     :all.filter(e=>fit(e.c)&&(colView.f==='all'||e.fin===colView.f)).sort((a,b)=>ORDER.indexOf(a.c.r)-ORDER.indexOf(b.c.r)||FO[a.fin]-FO[b.fin]||a.c.no-b.c.no);
   const ex=extras(),gt=colView.tab;
@@ -1958,6 +1959,7 @@ function renderCol(){
       <details class="cpx"${colView.cpx?' open':''}><summary>CPを交換（下のレア ${CP_RATE} → 1つ上のレア 1）</summary>${['N','R','SR','SSR','UR'].map(r=>{const u=upR(r),m=Math.floor(cpOf(r)/CP_RATE);return `<div class="cpxr"><span><i class="rt ${r}">${r}</i> ${CP_RATE} → <i class="rt ${u}">${RN(u)}</i> 1</span><button class="btn glass" type="button" data-x="${r}" data-n="1"${m?'':' disabled'}>1回</button><button class="btn glass" type="button" data-x="${r}" data-n="${m}"${m>1?'':' disabled'}>全部${m>1?`（${m}）`:''}</button></div>`}).join('')}</details>
       ${ex.n?`<button class="btn glass bulk" type="button" id="bulkDis">ダブりをまとめて分解（${ex.n}枚）<small>${ORDER.filter(r=>ex.sum[r]).map(r=>`${RN(r)} +${ex.sum[r]}`).join('　')}</small></button>`:''}</div>
     <div class="chips colmode"><button type="button" class="chip" data-m="own" aria-pressed="${!miss}">持っているカード</button><button type="button" class="chip" data-m="miss" aria-pressed="${miss}">未所持（生成） <small>${tot[gt]-hav[gt]}</small></button></div>
+    <div class="colq"><input type="search" id="colQ" placeholder="曲名でしぼりこむ" value="${esc(colView.q||'')}" enterkeyhint="search" autocomplete="off"></div>
     <div class="chips coltabs">${[{id:'all',name:'すべて'},...GROUPS].map(x=>`<button type="button" class="chip" data-t="${x.id}" aria-pressed="${colView.tab===x.id}">${x.name}${x.id==='all'?'':` <small>${hav[x.id]}/${tot[x.id]}</small>`}</button>`).join('')}</div>
     ${gt==='all'?'':`<div class="chips colmem">${[['','全員'],...GROUPS.find(g=>g.id===gt).m.map(n=>[n,n])].map(([n,l])=>`<button type="button" class="chip" data-m="${esc(n)}" aria-pressed="${colView.m===n}">${n?`<span class="dots">${colors(n).map(c=>`<i style="background:${c};color:${c}"></i>`).join('')}</span>`:''}${esc(l)}</button>`).join('')}</div>`}
     <div class="chips colrar">${['all',...ORDER].map(r=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${colView.r===r}">${r==='all'?'全レア':RN(r)}</button>`).join('')}</div>
@@ -1975,6 +1977,8 @@ function renderCol(){
   P.querySelectorAll('.cpxr .btn').forEach(b=>b.onclick=()=>{if(exchangeCP(b.dataset.x,+b.dataset.n)){save();renderCol()}});
   if($('bulkDis'))twoTap($('bulkDis'),`もう一度押すと${ex.n}枚を分解<small>各カード1枚ずつは残ります</small>`,()=>{ownedList().forEach(e=>{if(!e.c.sp&&e.cnt>1)dismantle(e.key,e.cnt-1)});save();renderCol()});
   P.querySelectorAll('.coltabs .chip').forEach(b=>b.onclick=()=>{colView.tab=b.dataset.t;colView.m='';colView.lim=48;renderCol()});
+  const qi=$('colQ');qi.oninput=()=>{clearTimeout(renderCol.qt);renderCol.qt=setTimeout(()=>{colView.q=qi.value;colView.lim=48;const a=qi.selectionStart;renderCol();const n=$('colQ');n.focus({preventScroll:true});try{n.setSelectionRange(a,a)}catch(_){}},250)};
+  qi.onkeydown=e=>{if(e.key==='Enter')qi.blur()};
   P.querySelectorAll('.colmem .chip').forEach(b=>b.onclick=()=>{colView.m=b.dataset.m;colView.lim=48;renderCol()});
   P.querySelectorAll('.colrar .chip').forEach(b=>b.onclick=()=>{colView.r=b.dataset.r;colView.lim=48;renderCol()});
   if($('colMore'))$('colMore').onclick=()=>{colView.lim+=48;renderCol()};
