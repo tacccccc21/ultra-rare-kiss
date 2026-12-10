@@ -26,7 +26,7 @@
 | `SPC` / `MCARDS` | コンプ特典『トリプルデート』（33人分・C）と、メンバーごとの通常カード。`SPC` は `CARDS`・`BY` に入れない（ガチャから出さない）。`CMAP` には入れる |
 | `KEY` / `st` | 保存データ（下記） |
 | `PACKS` / `poolOf()` | パックの種類と、そのパックで引けるメンバー。`isGrp(pk)` はグループのパックかどうか |
-| `SPECIAL` / `PFIN` / `syncPacks()` / `fullCompCheck()` / `unlockShow()` | 全カード（`CARDS` 全種類、特典は除く）をそろえると `st.fullComp=true` になり、シャインパック（`shine`）・ロイヤルパック（`royal`）が `PACKS` に追加される。中身は全メンバーから、レア分布は通常どおりで、10枚すべてその加工（`PFIN`）。解放の演出は `unlockShow()`（`#hero` を使う）。`wrapUp()`・`doCraft()`・起動時に `fullCompCheck()` を呼ぶ |
+| `SPECIAL` / `PFIN` / `syncPacks()` / `fullCompCheck()` / `unlockShow()` | 全カード（`CARDS` 全種類、特典は除く）をそろえると `st.fullComp=true` になり、シャインパック（`shine`）・ロイヤルパック（`royal`）が `PACKS` に追加される。中身は全メンバーから、ロイヤル加工のあるレア（SSR・UR・C＝`ROYAL_R`、`PONLY`）だけで、排出率はその3つの中で比べた割合。10枚すべてその加工（`PFIN`）。解放の演出は `unlockShow()`（`#hero` を使う）。`wrapUp()`・`doCraft()`・起動時に `fullCompCheck()` を呼ぶ |
 | `one()` / `draw()` | 抽選ロジック（`draw(n, pack)`） |
 | `buildCar()` / `setPack()` / `layoutCar()` | ホームのパック選択（左右スワイプ） |
 | `ART` / `artOf(c)` / `preArt()` | イラスト。`img/art/art.js`（`window.ART={'グループid|名前':[パス…]}`）を読む。メンバーに絵があればロゴ（`.sym`）の代わりに `<img class="chara">` を入れ、カードに `.has-art` が付く。同じカードはいつも同じ絵（曲名から選ぶ）。引いた時点で `preArt()` で先読み |
@@ -37,12 +37,13 @@
 | `flipOne()` / `bindSwipe()` / `revealAll()` | カードをめくる（タップ・なぞる・すべてめくる／スキップ） |
 | `finish()` / `wrapUp()` | 加工チェック（スキップ可）→ 結果サマリー（1BOXは `showList100()` の一覧） |
 | `dealBox()` / `openBox()` / `skipAll()` / `showList100()` | 1BOX。BOXを開けたらパック開封なしで100枚を並べる（`cur.all` と `cur.out` はどちらも100枚、`.grid.n100`）。100枚の並びでは重い効果を止めている。`n` は 10＝1パック／100＝1BOX（1＝旧単発、再開用に残す） |
+| `cPop()` / `shake()` | CRをめくったとき：めくれた後、大きく描き直したカード（`.cpz`、`#show` の中）が画面の真ん中まで飛び出し、放射光（`.crays`）・連続バースト・画面ゆれ（`#show` を `animate`）。流れは止めない。`inPop()` から呼ぶ（1BOXの高速めくりでは従来の小さいポップ） |
 | `inPop()` / `hero()` / `compShow()` / `kojo()` / `penlight()` | UR・Cはめくった場所で少し飛び出して光る（`inPop()`、流れを止めない）／ 1BOXを飛ばしたときの最推しCズームアップ（`hero()`）／ コンプ特典の演出／ ガチ恋口上／ ペンライト。`urPop()` は今は使っていない |
 | `CALL` | ガチ恋口上で使う愛称（現場での呼び名） |
 | `zoom()` / `tilt()` | 拡大表示と、指でなぞって傾ける処理 |
 | `/* オリジナルグループ */` 以降 | `RS`（レア点）、`gScore()`（スコア）、`renderG()`（一覧・編集・カード選択） |
-| `/* カード一覧 */` 以降 | `ownKinds()`（所持種類数・特典は数えない）、`compAward()`（コンプ特典の付与）、`renderCol()`（カード一覧） |
-| `/* 分解・生成 */`（`compAward()` の下） | `dismantle()` / `craft()` / `extras()`（ダブり）/ `zoomOwn()`（分解ボタン付き拡大）/ `zoomMiss()`（生成・ブースト生成ボタン付き拡大）/ `doCraft()`（生成アニメ＋加工チェック）/ `exchangeCP()`（下のレア10→上のレア1）/ `twoTap()`（2回押しで確定） |
+| `/* カード一覧 */` 以降 | `ownKinds()`（所持種類数・特典は数えない）、`compAward()`（コンプ特典の付与）、`renderCol()`（カード一覧。グループ・メンバー（`colView.m`、グループを選んだときだけ表示）・レア・加工（`colView.f`）で絞り込み、レア別の所持表 `.rstat` は種類・枚数・SHINE／ROYALの種類を表示し、全コンプ後は最初から開く） |
+| `/* 分解・生成 */`（`compAward()` の下） | `dismantle()` / `craft()` / `extras()`（ダブり）/ `zoomOwn()`（分解・もう1枚生成・ブースト生成ボタン付き拡大。持っているカードも生成できる＝加工ガチャ用）/ `zoomMiss()`（生成・ブースト生成ボタン付き拡大）/ `doCraft()`（生成アニメ＋加工チェック）/ `exchangeCP()`（下のレア10→上のレア1）/ `twoTap()`（2回押しで確定） |
 | `/* sheets */` 以降 | 推し設定・確率表などのシート |
 
 ## イラスト（`img/`）
@@ -89,7 +90,7 @@ CP_RATE=10                                       // CP交換：下のレア10 �
 - 1パック＝10枚で、SSR以上を1枚保証。1BOX＝10パックで、パックごとに同じ保証。
 - 分解は2枚以上のときだけ（`dismantle()` が1枚は必ず残す）。
 - 生成は確認なし、ブースト生成は `twoTap()` で確認あり。生成したカードにも加工チェックが入る（通常は `FIN` と同じ確率）。
-- 推し・最推しは確率に影響しません（演出だけ）。推しのペンライトはSSR以上（SSR・UR・C）のときだけ出ます。
+- 推し・最推しは確率に影響しません（演出だけ）。推しのペンライトはSSR以上（SSR・UR・C）のときだけ出ます。推しのペンライトはめくるのを止めない（`.pl.pass` でタップ・なぞりを後ろのカードに通す）。止めるのは最推しCの口上→ペンライト（`hide`）だけ。
 
 ## 保存データ（localStorage）
 
